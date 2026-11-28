@@ -589,7 +589,7 @@
     .mini-layer {
       position: absolute;
       inset: 0;
-      z-index: 2;
+      z-index: 1;
       pointer-events: none;
     }
 
@@ -1774,7 +1774,7 @@
       },
       {
         staff: "mango", kind: "chick", w: "3.8%",
-        path: [[53.4, 38.2], [55.4, 38.7], [57.4, 39.2]],
+        path: [[67.2, 38.6], [69.4, 39.2], [71.6, 39.8]],
         speed: 3.0, rest: [1.1, 2.7],
       },
       {
@@ -1784,7 +1784,7 @@
       },
       {
         staff: "pepper", kind: "otter", w: "4.2%",
-        path: [[58.9, 81.2], [61.2, 80.5], [63.4, 81.3]],
+        path: [[60.2, 81.4], [62.0, 80.8], [64.2, 81.6]],
         speed: 2.6, rest: [1.6, 3.4],
       },
     ];
@@ -1978,26 +1978,31 @@
     }
 
     let lastFrame = performance.now();
+    let frameTick = 0;
 
     function aliveLoop(now) {
       const dt = Math.min((now - lastFrame) / 1000, 0.06);
       lastFrame = now;
+      frameTick += 1;
       const illustrationVisible = !document.getElementById("view-illustration").hidden;
       if (illustrationVisible && !document.hidden) {
         stepMinis(dt);
         if (!reduceMotion && tiltCard) {
           const t = now / 1000;
+          const idle = now - lastPointerAt > 2600;
           let goalX = targetTiltX;
           let goalY = targetTiltY;
-          if (now - lastPointerAt > 2600) {
+          if (idle) {
             goalX = Math.sin(t * 0.55) * 0.5;
             goalY = Math.cos(t * 0.42) * 0.65;
           }
           tiltX += (goalX - tiltX) * 0.085;
           tiltY += (goalY - tiltY) * 0.085;
           const scale = 1.035 + Math.sin(t * 0.8) * 0.0022;
-          tiltCard.style.transform =
-            `perspective(1100px) rotateX(${tiltX.toFixed(3)}deg) rotateY(${tiltY.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+          if (!idle || frameTick % 3 === 0) {
+            tiltCard.style.transform =
+              `perspective(1100px) rotateX(${tiltX.toFixed(3)}deg) rotateY(${tiltY.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+          }
         }
       }
       requestAnimationFrame(aliveLoop);

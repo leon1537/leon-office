@@ -1228,10 +1228,10 @@
       { id: "toto", name: "토토", kind: "rabbit", fur: 0xfdfaf4, belly: 0xffffff, suit: 0x4d5f73, accent: 0x86b0cd, earInner: 0xf2c3c5, tail: "puff", x: -6.9, z: -3.6, rot: 2.2, anim: "idle", phase: 0.4 },
       { id: "cinnamon", name: "시나몬", kind: "fox", fur: 0xd8884a, belly: 0xfbeada, suit: 0x3f5265, accent: 0xd9a765, earInner: 0xf6d9c4, tail: "bushy", x: -2.9, z: -3.3, rot: -2.4, anim: "type", phase: 1.7 },
       { id: "bamboo", name: "밤부", kind: "panda", fur: 0xf8f5ef, belly: 0xffffff, suit: 0x45525f, accent: 0x8fb59f, earColor: 0x2f2b29, patch: true, x: -7.3, z: -2.0, anim: "walk", speed: 0.34, path: [[-7.4, -1.9], [-2.4, -1.9]], phase: 0.9 },
-      { id: "coco", name: "코코", kind: "bear", fur: 0x9a6a45, belly: 0xd9b48e, suit: 0x3d4a58, accent: 0x8c7a5e, earColor: 0x8a5c3c, tail: "puff", x: 2.1, z: -5.85, rot: Math.PI, anim: "type", phase: 2.6 },
-      { id: "latte", name: "라떼", kind: "shiba", fur: 0xd9a45f, belly: 0xfdf1e0, suit: 0x44515f, accent: 0xd2b184, earInner: 0xf3ddc6, tail: "curl", x: 4.3, z: -5.85, rot: Math.PI, anim: "type", phase: 0.2 },
+      { id: "coco", name: "코코", kind: "bear", fur: 0x9a6a45, belly: 0xd9b48e, suit: 0x3d4a58, accent: 0x8c7a5e, earColor: 0x8a5c3c, tail: "puff", x: 2.1, z: -5.72, rot: Math.PI, anim: "type", phase: 2.6 },
+      { id: "latte", name: "라떼", kind: "shiba", fur: 0xd9a45f, belly: 0xfdf1e0, suit: 0x44515f, accent: 0xd2b184, earInner: 0xf3ddc6, tail: "curl", x: 4.3, z: -5.72, rot: Math.PI, anim: "type", phase: 0.2 },
       { id: "mango", name: "망고", kind: "chick", fur: 0xf5d65e, belly: 0xfff3b8, suit: 0x4a5a6a, accent: 0xe8a33c, x: 6.5, z: -2.8, anim: "walk", speed: 0.42, path: [[2.0, -2.9], [7.6, -2.9]], phase: 1.3 },
-      { id: "cream", name: "크림", kind: "hamster", fur: 0xd9a97c, belly: 0xfbeedd, suit: 0x4b5b6b, accent: 0xbfa07a, earColor: 0xcf9d72, tail: "tiny", x: -4.1, z: 5.72, rot: 0.0, anim: "type", phase: 3.1 },
+      { id: "cream", name: "크림", kind: "hamster", fur: 0xd9a97c, belly: 0xfbeedd, suit: 0x4b5b6b, accent: 0xbfa07a, earColor: 0xcf9d72, tail: "tiny", x: -4.1, z: 5.5, rot: 0.0, anim: "type", phase: 3.1 },
       { id: "hodu", name: "호두", kind: "hedgehog", fur: 0xc8a381, belly: 0xf6e6d3, suit: 0x53525a, accent: 0xb08a62, earColor: 0x8a6446, tail: "tiny", x: -6.9, z: 4.2, anim: "walk", speed: 0.3, path: [[-7.0, 4.2], [-1.9, 4.2]], phase: 2.1 },
       { id: "mocha", name: "모카", kind: "cat", fur: 0x9aa6b2, belly: 0xdde4ea, suit: 0x3f4a57, accent: 0xb1bcc6, earInner: 0xe4b6b6, tail: "slim", x: 3.3, z: 5.6, rot: 0.1, anim: "idle", phase: 1.1 },
       { id: "pepper", name: "페퍼", kind: "otter", fur: 0x9b6f4c, belly: 0xe0c2a2, suit: 0x45525e, accent: 0xc0a075, earColor: 0x8a6042, tail: "thick", x: 1.9, z: 2.2, anim: "walk", speed: 0.36, path: [[1.8, 2.2], [7.4, 2.2]], phase: 0.7 }
@@ -1302,7 +1302,7 @@
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMappingExposure = 0.98;
       renderer.setClearColor(0x000000, 0);
       renderer.domElement.setAttribute("aria-label", "실시간 3D 오피스텔 · 동물 직원 10마리");
       renderer.domElement.setAttribute("role", "img");
@@ -1312,26 +1312,26 @@
 
       const w = Math.max(stage.clientWidth, 320);
       const h = Math.max(stage.clientHeight, 320);
-      camera = new THREE.PerspectiveCamera(w / h < 1.15 ? 56 : 42, w / h, 0.1, 200);
-      camera.position.set(15.2, 16.4, 19.6);
+      camera = new THREE.PerspectiveCamera(w / h < 1.15 ? 58 : 42, w / h, 0.1, 200);
+      camera.position.set(12.2, 17.4, 12.8);
 
       controls = new OrbitControls(camera, renderer.domElement);
-      controls.target.set(0, 0.9, 0);
+      controls.target.set(0, 0.85, 0);
       controls.enableDamping = true;
       controls.dampingFactor = 0.075;
       controls.enablePan = false;
-      controls.minDistance = 11;
-      controls.maxDistance = 42;
-      controls.minPolarAngle = 0.18;
-      controls.maxPolarAngle = 1.44;
+      controls.minDistance = 12;
+      controls.maxDistance = 40;
+      controls.minPolarAngle = 0.22;
+      controls.maxPolarAngle = 1.36;
       controls.rotateSpeed = 0.65;
       controls.zoomSpeed = 0.8;
       controls.update();
 
       // lights
-      scene.add(new THREE.HemisphereLight(0xfff6e9, 0x8a7660, 1.05));
+      scene.add(new THREE.HemisphereLight(0xfff4e4, 0x7d6a56, 0.62));
 
-      const key = new THREE.DirectionalLight(0xfff1dc, 2.1);
+      const key = new THREE.DirectionalLight(0xfff3e0, 2.5);
       key.position.set(9, 15, 10);
       key.castShadow = true;
       key.shadow.mapSize.set(2048, 2048);
@@ -1345,11 +1345,11 @@
       key.shadow.normalBias = 0.02;
       scene.add(key);
 
-      const fill = new THREE.DirectionalLight(0xd9e7f2, 0.55);
+      const fill = new THREE.DirectionalLight(0xd3e2ee, 0.34);
       fill.position.set(-11, 9, -8);
       scene.add(fill);
 
-      const rim = new THREE.DirectionalLight(0xffe6c2, 0.35);
+      const rim = new THREE.DirectionalLight(0xffe2b8, 0.26);
       rim.position.set(-6, 4, 14);
       scene.add(rim);
 
@@ -1386,11 +1386,11 @@
       const woodDark = smat(0x8d6740, 0.64);
       const creamMat = smat(0xf0e5d3, 0.9);
       const glassMat = new THREE.MeshPhysicalMaterial({
-        color: 0xd7ecf2,
-        roughness: 0.08,
+        color: 0xcadfe6,
+        roughness: 0.06,
         metalness: 0,
         transparent: true,
-        opacity: 0.2,
+        opacity: 0.26,
         side: THREE.DoubleSide,
         depthWrite: false
       });
@@ -1410,10 +1410,10 @@
 
       const floorTex = plankTexture();
       const floors = [
-        { c: 0xe9d5b7, cx: -4.6, cz: -4.6 },
-        { c: 0xe4cdad, cx: 4.6, cz: -4.6 },
-        { c: 0xdfc7a6, cx: -4.6, cz: 4.6 },
-        { c: 0xeadcbf, cx: 4.6, cz: 4.6 }
+        { c: 0xdec39c, cx: -4.6, cz: -4.6 },
+        { c: 0xd8bb93, cx: 4.6, cz: -4.6 },
+        { c: 0xd2b48c, cx: -4.6, cz: 4.6 },
+        { c: 0xe2cbaa, cx: 4.6, cz: 4.6 }
       ];
       floors.forEach((f) => {
         const mat = new THREE.MeshStandardMaterial({ color: f.c, roughness: 0.8, metalness: 0, map: floorTex });
@@ -1673,7 +1673,7 @@
       g.add(bezel);
       const screen = new THREE.Mesh(
         new THREE.PlaneGeometry(w, h),
-        new THREE.MeshStandardMaterial({ color: 0x10262f, emissive: glow, emissiveIntensity: 0.75, roughness: 0.35, metalness: 0 })
+        new THREE.MeshStandardMaterial({ color: 0x0d1f27, emissive: glow, emissiveIntensity: 0.5, roughness: 0.35, metalness: 0 })
       );
       screen.position.z = 0.032;
       g.add(screen);
@@ -1701,19 +1701,20 @@
         shelf.add(board);
       }
       // books
-      const bookColors = [0xd9c6a2, 0x9c6b4b, 0x6f8672, 0xc0925c, 0x5f7186, 0xb2775f];
+      const bookMats = [0xd9c6a2, 0x9c6b4b, 0x6f8672, 0xc0925c, 0x5f7186, 0xb2775f].map((c) => smat(c, 0.8));
       for (let row = 0; row < 4; row++) {
-        let z = -2.15;
-        while (z < 2.1) {
-          const bw = 0.08 + Math.random() * 0.1;
+        let z = -2.1;
+        while (z < 1.9) {
+          if (Math.random() < 0.34) { z += 0.16 + Math.random() * 0.1; continue; }
+          const bw = 0.09 + Math.random() * 0.09;
           const bh = 0.26 + Math.random() * 0.12;
           const b = new THREE.Mesh(
             new THREE.BoxGeometry(0.32, bh, bw),
-            smat(bookColors[Math.floor(Math.random() * bookColors.length)], 0.8)
+            bookMats[Math.floor(Math.random() * bookMats.length)]
           );
           b.position.set(0.02, 0.16 + row * 0.48 + bh / 2, z + bw / 2);
           shelf.add(b);
-          z += bw + 0.02;
+          z += bw + 0.03;
         }
       }
       shelf.position.set(-8.45, 0, 3.2);
@@ -1766,7 +1767,7 @@
 
     function buildLounge() {
       // rug
-      const rug = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.8), smat(0xf3ebd9, 0.98));
+      const rug = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.8), smat(0xe9dcc2, 0.98));
       rug.rotation.x = -Math.PI / 2;
       rug.position.set(4.6, 0.016, 4.4);
       rug.receiveShadow = true;
@@ -2122,7 +2123,7 @@
         g.add(tail);
       }
 
-      g.scale.setScalar(1.16);
+      g.scale.setScalar(1.45);
       g.position.set(cfg.x, 0, cfg.z);
       if (typeof cfg.rot === "number") g.rotation.y = cfg.rot;
 
@@ -2207,7 +2208,7 @@
       const w = stageRect.width, h = stageRect.height;
       ROOM_LABELS.forEach((r) => {
         if (!r.el) return;
-        tmpVec.set(r.cx, 3.35, r.cz).project(camera);
+        tmpVec.set(r.cx, 4.15, r.cz).project(camera);
         const x = (tmpVec.x * 0.5 + 0.5) * w;
         const y = (-tmpVec.y * 0.5 + 0.5) * h;
         const visible = tmpVec.z < 1 && x > -60 && x < w + 60 && y > -40 && y < h + 40;
@@ -2353,6 +2354,8 @@
         });
         applySelection(selectedId);
         loader.classList.add("done");
+        loader.setAttribute("aria-hidden", "true");
+        setTimeout(() => { loader.style.display = "none"; }, 450);
         window.__leon3dReady = true;
         return true;
       } catch (err) {

@@ -1313,7 +1313,7 @@
       const w = Math.max(stage.clientWidth, 320);
       const h = Math.max(stage.clientHeight, 320);
       camera = new THREE.PerspectiveCamera(w / h < 1.15 ? 60 : 42, w / h, 0.1, 200);
-      camera.position.set(13.9, 21.6, 16.5);
+      camera.position.set(13.1, 20.3, 15.6);
 
       controls = new OrbitControls(camera, renderer.domElement);
       controls.target.set(0, 0.85, 0);
@@ -1508,11 +1508,20 @@
         // open glass door leaves at the gaps around ±4.6
         doorCenters.forEach((c) => {
           const leaf = new THREE.Group();
-          const frame = new THREE.Mesh(new RoundedBoxGeometry(1.5, 2.1, 0.06, 2, 0.03), woodMat);
-          frame.position.set(0.75, 0, 0);
-          const pane = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.9, 0.02), glassMat);
-          pane.position.set(0.75, 0, 0);
-          leaf.add(frame, pane);
+          const W = 1.42, H = 2.02;
+          const bar = (w, h, x, y) => {
+            const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, 0.07, 2, 0.015), woodMat);
+            m.position.set(x, y, 0);
+            m.castShadow = true;
+            leaf.add(m);
+          };
+          bar(0.09, H, 0.045, 0);
+          bar(0.09, H, W - 0.045, 0);
+          bar(W - 0.18, 0.1, W / 2, H / 2 - 0.05);
+          bar(W - 0.18, 0.1, W / 2, -H / 2 + 0.05);
+          const pane = new THREE.Mesh(new THREE.BoxGeometry(W - 0.18, H - 0.2, 0.02), glassMat);
+          pane.position.set(W / 2, 0, 0);
+          leaf.add(pane);
           leaf.position.y = 1.15;
           if (axis === "x") {
             leaf.position.set(0, 1.15, c - 0.8);
@@ -1766,10 +1775,16 @@
     }
 
     function buildLounge() {
-      // rug
-      const rug = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.8), smat(0xe9dcc2, 0.98));
+      // rug (soft rounded edges)
+      const rugEdge = new THREE.Mesh(roundedRect(4.9, 4.1, 0.42), smat(0xdcc9a4, 0.98));
+      rugEdge.rotation.x = -Math.PI / 2;
+      rugEdge.position.set(4.6, 0.014, 4.4);
+      rugEdge.receiveShadow = true;
+      scene.add(rugEdge);
+
+      const rug = new THREE.Mesh(roundedRect(4.55, 3.75, 0.36), smat(0xeee1c7, 0.98));
       rug.rotation.x = -Math.PI / 2;
-      rug.position.set(4.6, 0.016, 4.4);
+      rug.position.set(4.6, 0.02, 4.4);
       rug.receiveShadow = true;
       scene.add(rug);
 
@@ -1886,6 +1901,21 @@
       g.position.set(x, 0, z);
       scene.add(g);
       return g;
+    }
+
+    function roundedRect(w, h, r) {
+      const s = new THREE.Shape();
+      const x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y);
+      s.lineTo(x + w - r, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r);
+      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r);
+      s.quadraticCurveTo(x, y, x + r, y);
+      return new THREE.ShapeGeometry(s, 10);
     }
 
     function addPlant(x, z, scale = 1) {
@@ -2208,7 +2238,7 @@
       const w = stageRect.width, h = stageRect.height;
       ROOM_LABELS.forEach((r) => {
         if (!r.el) return;
-        tmpVec.set(r.cx, 4.15, r.cz).project(camera);
+        tmpVec.set(r.cx, 4.7, r.cz).project(camera);
         const x = (tmpVec.x * 0.5 + 0.5) * w;
         const y = (-tmpVec.y * 0.5 + 0.5) * h;
         const visible = tmpVec.z < 1 && x > -60 && x < w + 60 && y > -40 && y < h + 40;

@@ -2276,7 +2276,7 @@
         const dt = performance.now() - down.t;
         down = null;
         if (window.__pick) window.__pick.up++;
-        if (dist > 9 || dt > 700) return;
+        if (dist > 14 || dt > 1500) return;
 
         const rect = renderer.domElement.getBoundingClientRect();
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;

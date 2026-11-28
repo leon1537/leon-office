@@ -417,6 +417,16 @@
     .org-item strong { display: block; margin-bottom: 2px; font-size: 13px; }
     .org-item span { color: var(--muted); font-size: 11.5px; }
 
+    @media (min-width: 900px) {
+      .app { max-width: 1040px; }
+      .brand h1 { font-size: 24px; }
+      .animal-btn { padding: 12px 6px; }
+      .animal-emoji { font-size: 26px; }
+      .animal-name { font-size: 13.5px; }
+      .animal-fn { font-size: 11px; }
+      .hotspot { font-size: 12.5px; padding: 6px 13px; }
+    }
+
     @media (max-width: 520px) {
       .animal-grid { grid-template-columns: repeat(2, 1fr); }
       .animal-btn { flex-direction: row; justify-content: flex-start; text-align: left; padding: 8px 10px; gap: 8px; }
@@ -502,7 +512,7 @@
       { id: "mango", emoji: "🐥", name: "망고", species: "병아리", room: "command", roomName: "지휘·작업실", fn: "알림·감시", role: "타이머 · 자동 알림", desc: "예약 시간과 마감 기한, 변경 알림을 놓치지 않고 체크해요.", mode: "tasks" },
       { id: "cream", emoji: "🐹", name: "크림", species: "햄스터", room: "archive", roomName: "자료·보안실", fn: "메모", role: "기록 · 빠른 메모장", desc: "레온님이 떠올린 생각과 메모를 안전하게 기록하고 보관해요.", mode: "memos" },
       { id: "hodu", emoji: "🦔", name: "호두", species: "고슴도치", room: "archive", roomName: "자료·보안실", fn: "AI한도", role: "시스템 · 보안 & 연결", desc: "서버와 연동 상태, 비서실 가동률, 개인정보 보호를 점검해요.", mode: "limit" },
-      { id: "mocha", emoji: "🐱", name: "모카", species: "고양이", room: "lounge", roomName: "라운지", fn: "루틴케어", role: "라운지 · 생활 & 휴식", desc: "기념일, 건강 루틴, 주말 나들이처럼 챙겨야 할 일상을 돌봐요.", mode: "lounge" },
+      { id: "mocha", emoji: "🐱", name: "모카", species: "고양이", room: "lounge", roomName: "라운지", fn: "루틴케어", role: "생활 & 휴식", desc: "기념일, 건강 루틴, 주말 나들이처럼 챙겨야 할 일상을 돌봐요.", mode: "lounge" },
       { id: "pepper", emoji: "🦦", name: "페퍼", species: "수달", room: "lounge", roomName: "라운지", fn: "배송·구독", role: "배송 추적 · 구독 점검", desc: "주문 배송 흐름과 정기 구독 상태를 차분히 확인해요.", mode: "limit" }
     ];
 

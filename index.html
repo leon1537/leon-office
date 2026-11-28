@@ -585,130 +585,157 @@
       90%, 100% { opacity: 1; }
     }
 
-    /* 미니 동물 일꾼 */
-    .mini-layer {
+    /* --- 일러스트 속 동물 10마리 생동감 ---
+       원본 그림에서 동물이 있는 자리를 그대로 떠낸 조각을 아주 살짝 움직여,
+       그림 속 동물들이 제자리에서 숨 쉬고 끄덕이는 것처럼 보이게 합니다. */
+    .living-layer {
       position: absolute;
       inset: 0;
-      z-index: 1;
+      z-index: 0;
       pointer-events: none;
+      animation: ambientLight 16s ease-in-out infinite;
     }
 
-    .mini {
+    .living {
       position: absolute;
-      left: 0;
-      top: 0;
-      width: var(--w, 4%);
-      padding: 0;
-      margin: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-      pointer-events: auto;
-      transform: translate(-50%, -100%);
       transform-origin: 50% 100%;
-      filter: drop-shadow(0 3px 3px rgba(48, 36, 24, 0.24));
-      transition: filter 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
+      animation-duration: var(--swayDur, 8s);
+      animation-delay: var(--swayDelay, 0s);
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      will-change: transform;
     }
 
-    .mini:hover, .mini:focus-visible {
-      filter: drop-shadow(0 4px 5px rgba(48, 36, 24, 0.3)) brightness(1.06);
-      outline: none;
-    }
-
-    .mini-inner {
+    .living-bg {
+      position: absolute;
+      inset: 0;
       display: block;
+      background-image: url("office-3d.webp");
+      background-repeat: no-repeat;
+      background-size: var(--bgSize, 1200% 500%);
+      background-position: var(--bgPos, 0% 0%);
       transform-origin: 50% 100%;
-      transition: transform 0.18s ease;
+      -webkit-mask-image:
+        linear-gradient(90deg, transparent 0, #000 var(--mfx, 7%), #000 calc(100% - var(--mfx, 7%)), transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 var(--mfy, 7%), #000 calc(100% - var(--mfy, 7%)), transparent 100%);
+      mask-image:
+        linear-gradient(90deg, transparent 0, #000 var(--mfx, 7%), #000 calc(100% - var(--mfx, 7%)), transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 var(--mfy, 7%), #000 calc(100% - var(--mfy, 7%)), transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+      animation-duration: var(--bDur, 5s);
+      animation-delay: var(--bDelay, 0s);
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      will-change: transform;
     }
 
-    .mini-hit {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 170%;
-      height: 145%;
-      transform: translate(-50%, -50%);
+    /* 회의실 — 대화하듯 천천히 기울며 끄덕임 */
+    .m-meet { animation-name: liveMeet; }
+    .b-nod { animation-name: liveBreatheNod; }
+
+    /* 지휘·작업실 — 화면을 보며 몸을 조금씩 옮기고 키보드를 두드림 */
+    .m-shift { animation-name: liveShift; }
+    .b-tap { animation-name: liveTypeTap; }
+
+    /* 라운지 — 커피잔 들고 여유롭게 흔들림 */
+    .m-lounge { animation-name: liveLounge; }
+    .b-lounge { animation-name: liveLoungeBreath; }
+
+    /* 자료실 — 문서를 읽으며 살짝 앞으로 */
+    .m-read { animation-name: liveRead; }
+    .b-read { animation-name: liveReadBreath; }
+
+    /* 병아리 망고 — 고개를 끄덕이며 화면 확인 */
+    .b-peck { animation-name: livePeck; }
+
+    @keyframes liveMeet {
+      0% { transform: rotate(-1.55deg); }
+      16% { transform: rotate(-0.2deg); }
+      33% { transform: rotate(1.15deg); }
+      49% { transform: rotate(0.25deg); }
+      64% { transform: rotate(-0.75deg); }
+      82% { transform: rotate(0.6deg); }
+      100% { transform: rotate(-1.55deg); }
     }
 
-    .mini-inner.flip { transform: scaleX(-1); }
-
-    .mini-svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .mini-svg .mini-torso { animation: miniBob 0.44s ease-in-out infinite alternate; }
-
-    .mini-svg .mini-leg {
-      transform-box: fill-box;
-      transform-origin: 50% 8%;
-      animation: miniStep 0.44s ease-in-out infinite alternate;
+    @keyframes liveBreatheNod {
+      0% { transform: scaleY(1); }
+      20% { transform: scaleY(1.018); }
+      36% { transform: scaleY(1.004); }
+      46% { transform: scaleY(0.985); }
+      53% { transform: scaleY(1.012); }
+      61% { transform: scaleY(0.99); }
+      68% { transform: scaleY(1.016); }
+      84% { transform: scaleY(1.003); }
+      100% { transform: scaleY(1); }
     }
 
-    .mini-svg .mini-leg.r { animation-delay: -0.22s; }
-    .mini.is-resting .mini-svg .mini-torso { animation: miniIdle 2.2s ease-in-out infinite alternate; }
-    .mini.is-resting .mini-svg .mini-leg { animation-play-state: paused; }
-
-    @keyframes miniBob {
-      0% { transform: translateY(0) rotate(-1.5deg); }
-      100% { transform: translateY(-2.4px) rotate(1.5deg); }
+    @keyframes liveShift {
+      0% { transform: rotate(-0.95deg); }
+      27% { transform: rotate(0.2deg); }
+      52% { transform: rotate(0.9deg); }
+      74% { transform: rotate(-0.15deg); }
+      100% { transform: rotate(-0.95deg); }
     }
 
-    @keyframes miniStep {
-      0% { transform: rotate(-18deg); }
-      100% { transform: rotate(18deg); }
+    @keyframes liveTypeTap {
+      0% { transform: scaleY(1.008); }
+      10% { transform: scaleY(0.998); }
+      22% { transform: scaleY(1.014); }
+      34% { transform: scaleY(1.002); }
+      46% { transform: scaleY(1.016); }
+      58% { transform: scaleY(1.004); }
+      70% { transform: scaleY(1.018); }
+      84% { transform: scaleY(1); }
+      100% { transform: scaleY(1.008); }
     }
 
-    @keyframes miniIdle {
-      0% { transform: translateY(0) scaleY(1); }
-      100% { transform: translateY(-0.8px) scaleY(1.015); }
+    @keyframes liveLounge {
+      0% { transform: rotate(-1.6deg); }
+      24% { transform: rotate(0.35deg); }
+      46% { transform: rotate(1.45deg); }
+      66% { transform: rotate(0.05deg); }
+      85% { transform: rotate(-0.95deg); }
+      100% { transform: rotate(-1.6deg); }
     }
 
-    .mini.is-active { filter: drop-shadow(0 0 4px rgba(255, 228, 160, 0.95)) drop-shadow(0 3px 4px rgba(48, 36, 24, 0.3)); }
-
-    .mini.is-active::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      width: 76%;
-      height: 13%;
-      transform: translate(-50%, 42%);
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 238, 190, 0.95);
-      box-shadow: 0 0 6px rgba(255, 214, 140, 0.8);
-      animation: haloPulse 1.9s ease-in-out infinite;
+    @keyframes liveLoungeBreath {
+      0% { transform: scaleY(1); }
+      30% { transform: scaleY(1.018); }
+      54% { transform: scaleY(1.005); }
+      74% { transform: scaleY(1.022); }
+      100% { transform: scaleY(1); }
     }
 
-    @keyframes haloPulse {
-      0%, 100% { opacity: 0.55; transform: translate(-50%, 42%) scale(0.9); }
-      50% { opacity: 1; transform: translate(-50%, 42%) scale(1.08); }
+    @keyframes liveRead {
+      0% { transform: rotate(-1deg); }
+      22% { transform: rotate(-0.15deg); }
+      44% { transform: rotate(1.3deg); }
+      62% { transform: rotate(0.25deg); }
+      78% { transform: rotate(-0.5deg); }
+      100% { transform: rotate(-1deg); }
     }
 
-    .mini-tag {
-      position: absolute;
-      left: 50%;
-      bottom: calc(100% - 6px);
-      transform: translate(-50%, 0) scale(0.86);
-      transform-origin: 50% 100%;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: rgba(44, 59, 49, 0.92);
-      color: #fff;
-      font-family: inherit;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.16s ease;
+    @keyframes liveReadBreath {
+      0% { transform: scaleY(1); }
+      28% { transform: scaleY(1.016); }
+      52% { transform: scaleY(1.004); }
+      72% { transform: scaleY(1.02); }
+      100% { transform: scaleY(1); }
     }
 
-    .mini:hover .mini-tag, .mini:focus-visible .mini-tag, .mini.is-active .mini-tag {
-      opacity: 1;
-      transform: translate(-50%, -2px) scale(1);
+    @keyframes livePeck {
+      0% { transform: scaleY(1.004); }
+      10% { transform: scaleY(0.982); }
+      17% { transform: scaleY(1.014); }
+      30% { transform: scaleY(1.002); }
+      52% { transform: scaleY(0.986); }
+      59% { transform: scaleY(1.012); }
+      74% { transform: scaleY(1); }
+      88% { transform: scaleY(1.006); }
+      100% { transform: scaleY(1.004); }
     }
-
-    .mini.is-holding .mini-svg .mini-torso { animation-duration: 1.6s; }
-    .mini.is-holding .mini-svg .mini-leg { animation-play-state: paused; }
 
     /* 선택된 방 · 말풍선 톡톡 튀기 */
     .bubble.bounce { animation: bubblePop 0.62s cubic-bezier(0.3, 1.5, 0.5, 1); }
@@ -1194,8 +1221,6 @@
       .chip3d { font-size: 9.5px; padding: 3px 7px; }
       .badge3d { font-size: 9.5px; padding: 4px 8px; }
       .hint3d { font-size: 9.5px; padding: 5px 9px; }
-      .mini { width: calc(var(--w, 4%) * 1.38); }
-      .mini-tag { font-size: 8.5px; padding: 1px 5px; }
       .fx-memos .memo { width: 21%; }
     }
 
@@ -1212,7 +1237,7 @@
       .fx-screens .dash, .fx-screens .map-dot, .fx-sparks .spark, .fx-memos .memo,
       .fx-steam .wisp, .fx-cup-glow, .fx-server .led,
       .fx-lamp, .fx-lamp-core, .bubble, .map-wrap img, .dot-live,
-      .mini-svg .mini-torso, .mini-svg .mini-leg, .mini.is-active::after {
+      .living, .living-bg {
         animation: none !important;
       }
       .tilt { transform: none !important; }
@@ -1352,8 +1377,40 @@
                 <span class="dot dot-lounge"></span> 라운지
               </button>
 
-              <!-- 미니 동물 일꾼 4마리 -->
-              <div class="mini-layer" id="mini-layer"></div>
+              <!-- 일러스트 속 동물 10마리: 원본 그림 그대로 제자리에서 숨 쉬고 끄덕입니다 -->
+              <div class="living-layer" id="living-layer" aria-hidden="true">
+                <div class="living m-meet" style="left:17.1667%;top:18.5000%;width:8.1667%;height:18.0000%;--swayDur:9.2s;--swayDelay:-1.4s;">
+                  <i class="living-bg b-nod" data-staff="toto" style="--bgSize:1224.490% 555.556%;--bgPos:18.6933% 22.5610%;--bDur:6.4s;--bDelay:-0.8s;"></i>
+                </div>
+                <div class="living m-meet" style="left:27.8333%;top:17.7500%;width:7.5000%;height:18.0000%;--swayDur:7.8s;--swayDelay:-3.1s;">
+                  <i class="living-bg b-nod" data-staff="cinnamon" style="--bgSize:1333.333% 555.556%;--bgPos:30.0901% 21.6463%;--bDur:5.6s;--bDelay:-2.2s;"></i>
+                </div>
+                <div class="living m-meet" style="left:34.6667%;top:23.0000%;width:9.3333%;height:19.7500%;--swayDur:8.6s;--swayDelay:-5.2s;">
+                  <i class="living-bg b-nod" data-staff="bamboo" style="--bgSize:1071.429% 506.329%;--bgPos:38.2353% 28.6604%;--bDur:7.1s;--bDelay:-3.6s;"></i>
+                </div>
+                <div class="living m-shift" style="left:54.0000%;top:18.2500%;width:8.5000%;height:28.5000%;--swayDur:7.2s;--swayDelay:-2.4s;">
+                  <i class="living-bg b-tap" data-staff="coco" style="--bgSize:1176.471% 350.877%;--bgPos:59.0164% 25.5245%;--bDur:4.3s;--bDelay:-1.1s;"></i>
+                </div>
+                <div class="living m-shift" style="left:68.6667%;top:20.0000%;width:9.1667%;height:24.5000%;--swayDur:8.2s;--swayDelay:-0.7s;">
+                  <i class="living-bg b-tap" data-staff="latte" style="--bgSize:1090.909% 408.163%;--bgPos:75.5963% 26.4901%;--bDur:4.9s;--bDelay:-2.9s;"></i>
+                </div>
+                <div class="living m-shift" style="left:83.0000%;top:26.7500%;width:8.5000%;height:16.7500%;--swayDur:6.6s;--swayDelay:-3.8s;">
+                  <i class="living-bg b-peck" data-staff="mango" style="--bgSize:1176.471% 597.015%;--bgPos:90.7104% 32.1321%;--bDur:4.1s;--bDelay:-1.7s;"></i>
+                </div>
+                <div class="living m-shift" style="left:26.8333%;top:60.2500%;width:8.0000%;height:21.2500%;--swayDur:7.6s;--swayDelay:-1.9s;">
+                  <i class="living-bg b-tap" data-staff="cream" style="--bgSize:1250.000% 470.588%;--bgPos:29.1667% 76.5079%;--bDur:4.6s;--bDelay:-0.4s;"></i>
+                </div>
+                <div class="living m-read" style="left:15.8333%;top:70.5000%;width:10.8333%;height:21.2500%;--swayDur:9.4s;--swayDelay:-4.4s;">
+                  <i class="living-bg b-read" data-staff="hodu" style="--bgSize:923.077% 470.588%;--bgPos:17.7570% 89.5238%;--bDur:5.7s;--bDelay:-2.6s;"></i>
+                </div>
+                <div class="living m-lounge" style="left:60.8333%;top:52.5000%;width:10.8333%;height:23.7500%;--swayDur:11.2s;--swayDelay:-2.1s;">
+                  <i class="living-bg b-lounge" data-staff="mocha" style="--bgSize:923.077% 421.053%;--bgPos:68.2243% 68.8525%;--bDur:6.8s;--bDelay:-3.3s;"></i>
+                </div>
+                <div class="living m-lounge" style="left:77.6667%;top:56.5000%;width:10.5000%;height:28.2500%;--swayDur:10.4s;--swayDelay:-6s;">
+                  <i class="living-bg b-lounge" data-staff="pepper" style="--bgSize:952.381% 353.982%;--bgPos:86.7784% 78.7456%;--bDur:7.4s;--bDelay:-1.5s;"></i>
+                </div>
+              </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1648,270 +1705,12 @@
       }
     }
 
-    // --- 일러스트 뷰: 미니 동물 일꾼 · 입체 틸트 ---
-    function hedgehogShell() {
-      const cx = 32, cy = 42, half = 13;
-      const pts = [];
-      for (let i = 0; i <= half * 2; i++) {
-        const a = Math.PI * (1.06 - (i / (half * 2)) * 1.12);
-        const outer = i % 2 === 0;
-        const rx = outer ? 23.5 : 18.5;
-        const ry = outer ? 25.5 : 20.5;
-        pts.push(`${(cx + rx * Math.cos(a)).toFixed(1)} ${(cy - ry * Math.sin(a)).toFixed(1)}`);
-      }
-      return `M${pts.join(" L")}Z`;
-    }
-
-    const MINI_SVG = {
-      panda: `
-        <svg class="mini-svg" viewBox="0 0 64 78" aria-hidden="true" focusable="false">
-          <ellipse cx="32" cy="74" rx="17" ry="3.4" fill="rgba(45,34,24,.24)"/>
-          <g fill="#272320">
-            <rect class="mini-leg l" x="21" y="57" width="11" height="15" rx="5.5"/>
-            <rect class="mini-leg r" x="33" y="57" width="11" height="15" rx="5.5"/>
-          </g>
-          <g class="mini-torso">
-            <ellipse cx="16.5" cy="50" rx="5.6" ry="9" fill="#272320" transform="rotate(14 16.5 50)"/>
-            <ellipse cx="47.5" cy="50" rx="5.6" ry="9" fill="#272320" transform="rotate(-14 47.5 50)"/>
-            <ellipse cx="32" cy="50" rx="15.5" ry="15" fill="#fcfaf3"/>
-            <path d="M25.5 41h13v15.5c0 4.4-2.9 6.8-6.5 6.8s-6.5-2.4-6.5-6.8z" fill="#5f8b70"/>
-            <path d="M32 42v13" stroke="#486e57" stroke-width="1.3" stroke-linecap="round"/>
-            <circle cx="19" cy="15" r="6" fill="#272320"/>
-            <circle cx="45" cy="15" r="6" fill="#272320"/>
-            <circle cx="32" cy="27.5" r="16" fill="#fcfaf3"/>
-            <ellipse cx="25.6" cy="27.5" rx="5.3" ry="6.1" fill="#272320" transform="rotate(-14 25.6 27.5)"/>
-            <ellipse cx="38.4" cy="27.5" rx="5.3" ry="6.1" fill="#272320" transform="rotate(14 38.4 27.5)"/>
-            <circle cx="26.4" cy="26" r="1.9" fill="#fff"/>
-            <circle cx="39.2" cy="26" r="1.9" fill="#fff"/>
-            <ellipse cx="32" cy="33.6" rx="2.4" ry="1.8" fill="#272320"/>
-            <path d="M29.2 36.6q2.8 2.3 5.6 0" fill="none" stroke="#272320" stroke-width="1.4" stroke-linecap="round"/>
-          </g>
-        </svg>`,
-      chick: `
-        <svg class="mini-svg" viewBox="0 0 64 78" aria-hidden="true" focusable="false">
-          <ellipse cx="32" cy="74" rx="15" ry="3.2" fill="rgba(45,34,24,.24)"/>
-          <g stroke="#eda63b" stroke-width="3" stroke-linecap="round" fill="none">
-            <g class="mini-leg l"><path d="M27 62v7"/><path d="M27 69l-3.4 2"/><path d="M27 69l3.4 1.6"/></g>
-            <g class="mini-leg r"><path d="M37 62v7"/><path d="M37 69l-3.4 1.6"/><path d="M37 69l3.4 2"/></g>
-          </g>
-          <g class="mini-torso">
-            <ellipse cx="15.5" cy="50" rx="5.2" ry="9.4" fill="#f0cb4c" transform="rotate(12 15.5 50)"/>
-            <ellipse cx="48.5" cy="50" rx="5.2" ry="9.4" fill="#efc846" transform="rotate(-12 48.5 50)"/>
-            <ellipse cx="32" cy="50" rx="16" ry="15.5" fill="#f8db63"/>
-            <ellipse cx="32" cy="54" rx="11" ry="10" fill="#fdf0b8" opacity="0.92"/>
-            <path d="M30 14.5c-.6-4.6 3.4-7.4 7.4-5.4-2.8.9-4 3-3.4 5.4z" fill="#eec84a"/>
-            <circle cx="32" cy="28.5" r="14.6" fill="#f9de6e"/>
-            <circle cx="20" cy="33" r="2.7" fill="#f2b39f" opacity="0.8"/>
-            <circle cx="44" cy="33" r="2.7" fill="#f2b39f" opacity="0.8"/>
-            <circle cx="26.4" cy="27" r="2.5" fill="#3a2f24"/>
-            <circle cx="37.6" cy="27" r="2.5" fill="#3a2f24"/>
-            <circle cx="27.2" cy="26.2" r="0.9" fill="#fff"/>
-            <circle cx="38.4" cy="26.2" r="0.9" fill="#fff"/>
-            <path d="M32 31.6l4.6 3.4-4.6 3-4.6-3z" fill="#efa63a"/>
-          </g>
-        </svg>`,
-      hedgehog: `
-        <svg class="mini-svg" viewBox="0 0 64 78" aria-hidden="true" focusable="false">
-          <ellipse cx="32" cy="74" rx="17" ry="3.4" fill="rgba(45,34,24,.24)"/>
-          <g fill="#6d4a30">
-            <ellipse class="mini-leg l" cx="25.5" cy="70" rx="5.4" ry="3.6"/>
-            <ellipse class="mini-leg r" cx="38.5" cy="70" rx="5.4" ry="3.6"/>
-          </g>
-          <g class="mini-torso">
-            <path d="${hedgehogShell()}" fill="#7c5335"/>
-            <ellipse cx="32" cy="41" rx="18.5" ry="20.5" fill="#8a6041"/>
-            <ellipse cx="32" cy="45" rx="12" ry="11" fill="#f0dcbe"/>
-            <circle cx="23.4" cy="35.5" r="3.2" fill="#7c5335"/>
-            <circle cx="40.6" cy="35.5" r="3.2" fill="#7c5335"/>
-            <circle cx="27.8" cy="44" r="2.1" fill="#2e2620"/>
-            <circle cx="36.2" cy="44" r="2.1" fill="#2e2620"/>
-            <circle cx="28.4" cy="43.3" r="0.8" fill="#fff"/>
-            <circle cx="36.8" cy="43.3" r="0.8" fill="#fff"/>
-            <ellipse cx="32" cy="49.4" rx="2.6" ry="2" fill="#2e2620"/>
-            <path d="M20 57c0 8 5.4 12.4 12 12.4S44 65 44 57z" fill="#556f5b"/>
-            <rect x="36" y="51" width="9" height="11" rx="1.6" fill="#f7f3e8" transform="rotate(9 40.5 56.5)"/>
-            <path d="M38 55h5M38 58h4" stroke="#c4b79c" stroke-width="1"/>
-            <ellipse cx="43.5" cy="59.5" rx="3.2" ry="3.6" fill="#e8d0b0"/>
-          </g>
-        </svg>`,
-      otter: `
-        <svg class="mini-svg" viewBox="0 0 64 78" aria-hidden="true" focusable="false">
-          <ellipse cx="32" cy="74" rx="16" ry="3.2" fill="rgba(45,34,24,.24)"/>
-          <path d="M44 60c9 4 11 11 6 14-4 2.4-9-1-9.6-6z" fill="#8b5f3f"/>
-          <g fill="#7a5236">
-            <ellipse class="mini-leg l" cx="25" cy="70" rx="5.6" ry="3.8"/>
-            <ellipse class="mini-leg r" cx="38" cy="70" rx="5.6" ry="3.8"/>
-          </g>
-          <g class="mini-torso">
-            <ellipse cx="32" cy="52" rx="15.5" ry="15" fill="#9c6e4a"/>
-            <ellipse cx="32" cy="56" rx="10.5" ry="10" fill="#e8cfae"/>
-            <circle cx="20.5" cy="19.5" r="4.6" fill="#8b5f3f"/>
-            <circle cx="43.5" cy="19.5" r="4.6" fill="#8b5f3f"/>
-            <circle cx="21" cy="20" r="2.2" fill="#c79f7c"/>
-            <circle cx="43" cy="20" r="2.2" fill="#c79f7c"/>
-            <circle cx="32" cy="29.5" r="14.4" fill="#a07350"/>
-            <ellipse cx="32" cy="35" rx="9.4" ry="7.4" fill="#efdbbd"/>
-            <circle cx="26.4" cy="28" r="2.5" fill="#33291f"/>
-            <circle cx="37.6" cy="28" r="2.5" fill="#33291f"/>
-            <circle cx="27.2" cy="27.2" r="0.9" fill="#fff"/>
-            <circle cx="38.4" cy="27.2" r="0.9" fill="#fff"/>
-            <ellipse cx="32" cy="32.6" rx="2.7" ry="2" fill="#33291f"/>
-            <path d="M32 34.6v2.2M28 36.6q2 1.4 4 0M36 36.6q-2 1.4-4 0" stroke="#a98a68" stroke-width="0.9" fill="none" stroke-linecap="round"/>
-            <path d="M21.5 33.5h-5M21.5 36.6h-4.6" stroke="#cbb08f" stroke-width="0.9" stroke-linecap="round"/>
-            <path d="M42.5 33.5h5M42.5 36.6h4.6" stroke="#cbb08f" stroke-width="0.9" stroke-linecap="round"/>
-            <path d="M40 50h9v8.6a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3z" fill="#f8f3e7"/>
-            <path d="M49 52.6c3 0 3.6 5 0 5" fill="none" stroke="#efe7d6" stroke-width="1.4"/>
-            <ellipse cx="44.5" cy="50" rx="4.6" ry="1.5" fill="#e7dcc6"/>
-          </g>
-        </svg>`,
-    };
-
-    const MINI_WORKERS = [
-      {
-        staff: "bamboo", kind: "panda", w: "4.3%",
-        path: [[38.8, 42.3], [41.4, 43.0], [44.0, 43.7]],
-        speed: 3.0, rest: [1.6, 3.2],
-      },
-      {
-        staff: "mango", kind: "chick", w: "3.8%",
-        path: [[67.2, 38.6], [69.4, 39.2], [71.6, 39.8]],
-        speed: 3.0, rest: [1.1, 2.7],
-      },
-      {
-        staff: "hodu", kind: "hedgehog", w: "4.2%",
-        path: [[42.3, 83.3], [44.2, 83.9], [46.0, 84.5]],
-        speed: 2.4, rest: [1.8, 3.6],
-      },
-      {
-        staff: "pepper", kind: "otter", w: "4.2%",
-        path: [[61.0, 80.9], [62.8, 80.3], [64.6, 81.1]],
-        speed: 2.6, rest: [1.6, 3.4],
-      },
-    ];
-
-    const miniLayer = document.getElementById("mini-layer");
-    const miniRuntime = [];
-
-    function buildMinis() {
-      if (!miniLayer) return;
-      MINI_WORKERS.forEach((def) => {
-        const who = STAFF.find((s) => s.id === def.staff);
-        if (!who) return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "mini";
-        btn.dataset.staff = def.staff;
-        btn.style.setProperty("--w", def.w);
-        btn.style.left = def.path[0][0] + "%";
-        btn.style.top = def.path[0][1] + "%";
-        btn.setAttribute("aria-label", `${who.name} 미니 일꾼 · ${who.role}`);
-
-        const inner = document.createElement("span");
-        inner.className = "mini-inner";
-        inner.innerHTML = MINI_SVG[def.kind] || "";
-
-        const hit = document.createElement("span");
-        hit.className = "mini-hit";
-
-        const tag = document.createElement("span");
-        tag.className = "mini-tag";
-        tag.textContent = `${who.emoji} ${who.name}`;
-
-        btn.appendChild(inner);
-        btn.appendChild(hit);
-        btn.appendChild(tag);
-
-        const runtime = {
-          def,
-          el: btn,
-          inner,
-          i: 0,
-          j: 1,
-          dir: 1,
-          t: 0,
-          wait: 0.6 + Math.random() * 2.2,
-          x: def.path[0][0],
-          y: def.path[0][1],
-          flip: false,
-          hold: false,
-        };
-
-        const holdOn = () => {
-          runtime.hold = true;
-          btn.classList.add("is-holding");
-        };
-        const holdOff = () => {
-          runtime.hold = false;
-          btn.classList.remove("is-holding");
-        };
-
-        btn.addEventListener("pointerenter", holdOn);
-        btn.addEventListener("pointerleave", holdOff);
-        btn.addEventListener("pointerdown", holdOn);
-        btn.addEventListener("pointercancel", holdOff);
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          selectStaff(def.staff);
-        });
-        miniLayer.appendChild(btn);
-
-        miniRuntime.push(runtime);
-      });
-      syncMiniSelection();
-    }
-
-    function syncMiniSelection() {
-      miniRuntime.forEach((m) => {
-        m.el.classList.toggle("is-active", m.def.staff === selectedId);
-      });
-    }
-
-    function stepMinis(dt) {
-      miniRuntime.forEach((m) => {
-        const def = m.def;
-        if (m.hold) return;
-        if (m.wait > 0) {
-          m.wait -= dt;
-          if (m.wait <= 0) m.el.classList.remove("is-resting");
-          return;
-        }
-        const a = def.path[m.i];
-        const b = def.path[m.j];
-        const dx = b[0] - a[0];
-        const dy = (b[1] - a[1]) * 0.68;
-        const len = Math.hypot(dx, dy) || 0.001;
-        m.t += (def.speed * dt) / len;
-        if (m.t >= 1) {
-          m.t = 0;
-          m.i = m.j;
-          const last = def.path.length - 1;
-          if (m.i >= last || m.i <= 0) {
-            m.dir = m.i >= last ? -1 : 1;
-            m.wait = def.rest[0] + Math.random() * (def.rest[1] - def.rest[0]);
-            m.el.classList.add("is-resting");
-          }
-          m.j = Math.max(0, Math.min(last, m.i + m.dir));
-          m.x = def.path[m.i][0];
-          m.y = def.path[m.i][1];
-        } else {
-          m.x = a[0] + dx * m.t;
-          m.y = a[1] + (b[1] - a[1]) * m.t;
-          const goingLeft = (dx < -0.05) || (Math.abs(dx) <= 0.05 && m.dir < 0);
-          if (goingLeft !== m.flip) {
-            m.flip = goingLeft;
-            m.inner.classList.toggle("flip", goingLeft);
-          }
-        }
-        m.el.style.left = m.x.toFixed(2) + "%";
-        m.el.style.top = m.y.toFixed(2) + "%";
-      });
-    }
+    // --- 일러스트 뷰: 동물 10마리 생동감 · 입체 틸트 ---
 
     // 선택된 방의 말풍선·방 라벨이 톡톡 튀어 오르는 인터랙션
     document.addEventListener("leon:select", (e) => {
       const who = STAFF.find((s) => s.id === (e.detail && e.detail.id));
       if (!who) return;
-      syncMiniSelection();
       const targets = [bubbleEls[who.room], document.querySelector(`.hotspot[data-room="${who.room}"]`)];
       targets.forEach((el) => {
         if (!el) return;
@@ -1928,8 +1727,6 @@
         }
       });
     });
-
-    buildMinis();
 
     // --- 일러스트 카드 입체 틸트 (마우스 · 터치 드래그) ---
     const tiltWrap = document.querySelector(".map-wrap");
@@ -1985,7 +1782,6 @@
       frameTick += 1;
       const illustrationVisible = !document.getElementById("view-illustration").hidden;
       if (illustrationVisible && !document.hidden) {
-        stepMinis(dt);
         if (!reduceMotion && tiltCard) {
           const t = now / 1000;
           const idle = now - lastPointerAt > 8000;

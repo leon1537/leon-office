@@ -3,113 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>레온 비서실</title>
+  <title>레온 비서실 · 오피스텔</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f1ea;
-      --bg-soft: #efe7dc;
-      --card: #fffcf7;
-      --card-border: #e7ddd0;
-      --text: #2f2923;
-      --muted: #7c7166;
-      --accent: #558b6e;
-      --accent-dark: #3f6f55;
-      --accent-soft: #e3efe7;
-      --warm-pink: #d98276;
-      --warm-blue: #6b8cae;
-      --warm-sage: #6d987a;
-      --shadow: 0 10px 28px rgba(72, 56, 40, 0.08);
+      --bg: #f5f0e8;
+      --bg-soft: #ebe3d6;
+      --card: #fffdf9;
+      --card-border: #e4d9ca;
+      --text: #2a2520;
+      --muted: #786d62;
+      --accent: #4c7f63;
+      --accent-dark: #38644c;
+      --accent-soft: #e2efe7;
+      --shadow: 0 12px 32px rgba(58, 45, 32, 0.08);
       --radius-lg: 22px;
       --radius-md: 16px;
-      --radius-sm: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
       font-family: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background: linear-gradient(180deg, #f3ece2 0%, #f8f4ee 42%, #f4ede4 100%);
+      background: linear-gradient(180deg, #f1eadf 0%, #f7f3ec 45%, #f2ebe0 100%);
       color: var(--text);
       min-height: 100vh;
     }
 
     .app {
-      max-width: 540px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 18px 14px 44px;
     }
 
-    /* Header */
+    /* Compact Header */
     .header {
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .logo-badge {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #6ba383 0%, #487e60 100%);
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #5d9576 0%, #3d6f53 100%);
       color: #fff;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.02em;
+      font-size: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(72, 126, 96, 0.28);
+      box-shadow: 0 6px 16px rgba(61, 111, 83, 0.28);
       flex-shrink: 0;
     }
 
-    .header-text h1 {
+    .brand h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.03em;
     }
 
-    .header-text p {
-      margin: 3px 0 0;
-      font-size: 13px;
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
-    /* Status pills */
     .status-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12.5px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(72, 56, 40, 0.04);
+      box-shadow: 0 2px 8px rgba(58, 45, 32, 0.04);
     }
 
     .dot-live {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #4caf73;
-      box-shadow: 0 0 0 3px rgba(76, 175, 115, 0.2);
+      background: #48ad6f;
+      box-shadow: 0 0 0 3px rgba(72, 173, 111, 0.2);
       animation: pulse 2s infinite;
     }
 
@@ -118,115 +114,22 @@
       50% { transform: scale(1.18); opacity: 0.78; }
     }
 
-    /* 2x3 Tab Grid */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: rgba(255, 252, 247, 0.88);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 8px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: #5b5249;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 10px 6px;
-      border-radius: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      background: var(--bg-soft);
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, #629a7b 0%, #487d60 100%);
-      color: #fff;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(72, 125, 96, 0.28);
-    }
-
-    /* Panels */
-    .panel {
-      display: none;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-head p {
-      margin: 4px 0 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .action-chip {
-      flex-shrink: 0;
-      border: 1px solid var(--card-border);
-      background: var(--card);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(72, 56, 40, 0.06);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .action-chip:active {
-      transform: scale(0.96);
-    }
-
-    .card {
+    /* Large Officetel Map */
+    .map-card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 12px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
 
-    /* Office Map */
     .map-wrap {
       position: relative;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      background: #f3e8d8;
-      border: 1px solid #e7d9c6;
+      background: #efe6d8;
+      border: 1px solid #e4d8c5;
     }
 
     .map-wrap img {
@@ -245,266 +148,157 @@
       padding: 4px 9px;
       border-radius: 999px;
       border: 1.5px solid rgba(255, 255, 255, 0.92);
-      background: rgba(255, 252, 247, 0.93);
+      background: rgba(255, 253, 249, 0.93);
       color: var(--text);
       font-family: inherit;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 5px 14px rgba(47, 41, 35, 0.16);
-      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+      box-shadow: 0 4px 12px rgba(42, 37, 32, 0.16);
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
       white-space: nowrap;
     }
 
-    .hotspot:hover {
-      transform: translate(-50%, -50%) scale(1.06);
-    }
+    .hotspot:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .hotspot.active { background: #2a2520; color: #fff; border-color: #2a2520; }
 
-    .hotspot.active {
-      background: #2f2923;
-      color: #fff;
-      border-color: #2f2923;
-    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-meeting { background: #d97c70; }
+    .dot-command { background: #5c84ad; }
+    .dot-archive { background: #c59648; }
+    .dot-lounge { background: #5a9673; }
 
-    .hotspot-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .dot-meeting { background: var(--warm-pink); }
-    .dot-command { background: var(--warm-blue); }
-    .dot-lounge { background: var(--warm-sage); }
-
-    .map-footer {
+    .map-hint {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-      padding: 0 4px;
+      gap: 6px;
+      padding: 10px 4px 2px;
       font-size: 12px;
       color: var(--muted);
     }
 
-    .legend {
+    /* 10 Animal Staff Selector */
+    .roster-head {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      margin: 0 2px 8px;
     }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text);
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 12px;
-      padding: 2px 4px;
-      border-radius: 6px;
-    }
-
-    .legend-item.active {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-    }
-
-    /* Zone Detail Box */
-    .zone-box {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      box-shadow: 0 4px 14px rgba(72, 56, 40, 0.05);
-    }
-
-    .zone-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      margin-bottom: 8px;
-    }
-
-    .zone-box h3 {
-      margin: 0 0 6px;
-      font-size: 15.5px;
+    .roster-head h2 {
+      margin: 0;
+      font-size: 15px;
       font-weight: 800;
     }
 
-    .zone-box p {
-      margin: 0;
-      font-size: 13px;
+    .roster-head span {
+      font-size: 12px;
       color: var(--muted);
-      line-height: 1.5;
     }
 
-    /* Lists & Cards */
-    .item-list {
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .animal-btn {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .list-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 14px;
-      background: var(--card);
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      padding: 10px 4px;
+      border-radius: 15px;
       border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      box-shadow: 0 3px 10px rgba(72, 56, 40, 0.04);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(58, 45, 32, 0.04);
+      transition: all 0.16s ease;
     }
 
-    .list-item.done {
-      opacity: 0.62;
+    .animal-btn:hover { transform: translateY(-2px); background: #fcf8f1; }
+
+    .animal-btn.active {
+      background: linear-gradient(135deg, #568d6f 0%, #3d6f53 100%);
+      color: #fff;
+      border-color: #3d6f53;
+      box-shadow: 0 6px 16px rgba(61, 111, 83, 0.26);
     }
 
-    .list-item.done .item-title {
-      text-decoration: line-through;
-    }
-
-    .item-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-title {
-      font-size: 14px;
+    .animal-emoji { font-size: 22px; line-height: 1.1; }
+    .animal-name { font-size: 12px; font-weight: 800; }
+    .animal-fn {
+      font-size: 10.5px;
       font-weight: 700;
-      margin-bottom: 3px;
-      word-break: keep-all;
-    }
-
-    .item-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
+      padding: 2px 6px;
       border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background: var(--bg-soft);
+      color: var(--muted);
     }
 
-    .tag-green { background: #e3efe7; color: #36694b; }
-    .tag-amber { background: #faefd8; color: #8c6114; }
-    .tag-blue { background: #e4eef7; color: #385e82; }
-    .tag-pink { background: #f9e6e4; color: #9b4840; }
-
-    /* Staff cards */
-    .staff-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .animal-btn.active .animal-fn {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
     }
 
-    .staff-card {
+    /* Active Animal Workspace Drawer */
+    .workspace-card {
       background: var(--card);
       border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 13px;
-      box-shadow: 0 4px 12px rgba(72, 56, 40, 0.05);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.2s ease;
     }
 
-    .staff-top {
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ws-header {
       display: flex;
       align-items: center;
-      gap: 9px;
-      margin-bottom: 6px;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--bg-soft);
+      margin-bottom: 14px;
     }
 
-    .staff-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+    .ws-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--bg-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      background: var(--bg-soft);
+      font-size: 26px;
       flex-shrink: 0;
     }
 
-    .staff-zone-tag {
-      font-size: 10.5px;
+    .ws-meta { flex: 1; }
+    .ws-badge {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-dark);
-      display: inline-block;
-      margin-top: 3px;
+      margin-bottom: 4px;
     }
 
-    .staff-name {
-      font-size: 14.5px;
-      font-weight: 800;
-    }
+    .ws-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .ws-desc { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
-    .staff-role {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent-dark);
-      margin-top: 2px;
-    }
-
-    .staff-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.4;
-    }
-
-    /* Progress bar for AI limit / status */
-    .meter-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .meter-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .bar-bg {
-      height: 9px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #6ba383, #487e60);
-    }
-
-    /* Input bar */
+    /* Interactive Lists */
     .input-row {
       display: flex;
       gap: 8px;
@@ -514,18 +308,16 @@
     .input-row input {
       flex: 1;
       border: 1px solid var(--card-border);
-      background: var(--card);
+      background: #faf6ef;
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       font-family: inherit;
       font-size: 13.5px;
       color: var(--text);
       outline: none;
     }
 
-    .input-row input:focus {
-      border-color: var(--accent);
-    }
+    .input-row input:focus { border-color: var(--accent); background: #fff; }
 
     .btn-primary {
       border: none;
@@ -534,10 +326,43 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      padding: 0 16px;
+      padding: 0 15px;
       border-radius: 12px;
       cursor: pointer;
     }
+
+    .item-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .list-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      background: #faf6ef;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+    }
+
+    .list-item.done { opacity: 0.58; }
+    .list-item.done .item-title { text-decoration: line-through; }
+
+    .item-main { flex: 1; min-width: 0; }
+    .item-title { font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
+    .item-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-green { background: #e2efe7; color: #36694b; }
+    .tag-blue { background: #e4eef7; color: #385e82; }
+    .tag-pink { background: #f9e6e4; color: #9b4840; }
 
     .btn-icon {
       border: none;
@@ -545,240 +370,111 @@
       color: var(--muted);
       border-radius: 8px;
       padding: 5px 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
       font-family: inherit;
       font-weight: 700;
     }
 
-    .btn-icon:hover {
-      background: #e5dacb;
-      color: var(--text);
+    .btn-icon:hover { background: #dfd4c3; color: var(--text); }
+
+    /* Meter & Org cards */
+    .meter-card {
+      background: #faf6ef;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
     }
 
-    @media (max-width: 400px) {
-      .staff-grid { grid-template-columns: 1fr; }
-      .hotspot { font-size: 11px; padding: 5px 9px; }
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .bar-bg { height: 9px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #659d7e, #3d6f53); }
+
+    .org-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .org-item {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: #faf6ef;
+      border: 1px solid var(--card-border);
+      font-size: 12.5px;
+    }
+
+    .org-item strong { display: block; margin-bottom: 2px; font-size: 13px; }
+    .org-item span { color: var(--muted); font-size: 11.5px; }
+
+    @media (max-width: 520px) {
+      .animal-grid { grid-template-columns: repeat(2, 1fr); }
+      .animal-btn { flex-direction: row; justify-content: flex-start; text-align: left; padding: 8px 10px; gap: 8px; }
+      .animal-btn .animal-fn { margin-left: auto; }
+      .org-grid { grid-template-columns: 1fr; }
+      .hotspot { font-size: 10.5px; padding: 3px 8px; }
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Header -->
     <header class="header">
-      <div class="logo-badge">☕</div>
-      <div class="header-text">
-        <h1>레온 비서실</h1>
-        <p>레온 님 전용 · 귀여운 동물 직원 10명이 함께하는 카페형 비서실</p>
+      <div class="brand">
+        <div class="logo-badge">🏢</div>
+        <div>
+          <h1>레온 비서실</h1>
+          <p>레온 님 전용 · 4개 방에서 동물 직원 10명이 일하는 오피스텔</p>
+        </div>
+      </div>
+      <div class="status-row">
+        <div class="pill"><span class="dot-live"></span> 10명 가동 중</div>
+        <div class="pill" id="live-clock">11월 28일 (토) --:--</div>
       </div>
     </header>
 
-    <!-- Status Pills -->
-    <div class="status-row">
-      <div class="pill"><span class="dot-live"></span> 동물 비서 10명 가동 중</div>
-      <div class="pill" id="live-clock">11월 28일 (토) --:--</div>
+    <!-- Large Officetel Map -->
+    <section class="map-card">
+      <div class="map-wrap">
+        <img src="office-3d.jpg" alt="레온 오피스텔 3D 사무실" />
+        <button class="hotspot active" style="left: 25%; top: 41%;" data-room="meeting">
+          <span class="dot dot-meeting"></span> 회의실
+        </button>
+        <button class="hotspot" style="left: 59%; top: 43%;" data-room="command">
+          <span class="dot dot-command"></span> 지휘·작업실
+        </button>
+        <button class="hotspot" style="left: 33%; top: 84%;" data-room="archive">
+          <span class="dot dot-archive"></span> 자료·보안실
+        </button>
+        <button class="hotspot" style="left: 71%; top: 76%;" data-room="lounge">
+          <span class="dot dot-lounge"></span> 라운지
+        </button>
+      </div>
+      <div class="map-hint">
+        <span>방이나 아래 동물 직원을 누르면 담당 기능이 열려요</span>
+        <span>4개 독립실 · 10인 체제</span>
+      </div>
+    </section>
+
+    <!-- 10 Animal Staff Bar -->
+    <div class="roster-head">
+      <h2>동물 직원 10명</h2>
+      <span>직원을 눌러 업무 열기</span>
     </div>
+    <div class="animal-grid" id="animal-grid"></div>
 
-    <!-- Navigation Tabs -->
-    <nav class="tabs" aria-label="비서실 메뉴">
-      <button class="tab-btn active" data-tab="map">카페 맵</button>
-      <button class="tab-btn" data-tab="meeting">회의실</button>
-      <button class="tab-btn" data-tab="work">작업실</button>
-      <button class="tab-btn" data-tab="staff">비서현황</button>
-      <button class="tab-btn" data-tab="limit">AI한도</button>
-      <button class="tab-btn" data-tab="memo">메모</button>
-    </nav>
-
-    <!-- TAB 1: 카페 맵 -->
-    <section class="panel active" id="panel-map">
-      <div class="section-head">
-        <div>
-          <h2>카페 오피스 맵</h2>
-          <p>창가 테이블 · 에스프레소 바 · 소파 라운지, 세 공간에서 10마리 동물 직원이 일해요.</p>
-        </div>
-        <button class="action-chip" id="btn-command-jump">☕ 바에서 지시하기</button>
-      </div>
-
-      <div class="card">
-        <div class="map-wrap">
-          <img src="office-3d.jpg" alt="레온 비서실 클레이 3D 카페 오피스" />
-          <button class="hotspot" style="left: 25%; top: 73%;" data-zone="meeting">
-            <span class="hotspot-dot dot-meeting"></span> 창가 테이블
-          </button>
-          <button class="hotspot active" style="left: 61%; top: 43%;" data-zone="command">
-            <span class="hotspot-dot dot-command"></span> 에스프레소 바
-          </button>
-          <button class="hotspot" style="left: 58%; top: 76%;" data-zone="lounge">
-            <span class="hotspot-dot dot-lounge"></span> 소파 라운지
-          </button>
-        </div>
-        <div class="map-footer">
-          <span>클레이 3D 카페 · 공간을 눌러 모드를 바꿔 보세요</span>
-          <div class="legend">
-            <button class="legend-item" data-zone="meeting"><span class="hotspot-dot dot-meeting"></span> 창가 테이블</button>
-            <button class="legend-item active" data-zone="command"><span class="hotspot-dot dot-command"></span> 에스프레소 바</button>
-            <button class="legend-item" data-zone="lounge"><span class="hotspot-dot dot-lounge"></span> 소파 라운지</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="zone-box" id="zone-detail"></div>
-    </section>
-
-    <!-- TAB 2: 회의실 -->
-    <section class="panel" id="panel-meeting">
-      <div class="section-head">
-        <div>
-          <h2>회의실</h2>
-          <p>오늘 챙겨야 할 안건과 결정을 기다리는 일들을 모아뒀어요.</p>
-        </div>
-      </div>
-      <div class="input-row">
-        <input type="text" id="agenda-input" placeholder="새 회의 안건 추가하기..." />
-        <button class="btn-primary" id="agenda-add">추가</button>
-      </div>
-      <div class="item-list" id="agenda-list"></div>
-    </section>
-
-    <!-- TAB 3: 작업실 -->
-    <section class="panel" id="panel-work">
-      <div class="section-head">
-        <div>
-          <h2>작업실</h2>
-          <p>아리가 지금 처리 중이거나 준비해 둔 작업 현황이에요.</p>
-        </div>
-      </div>
-      <div class="input-row">
-        <input type="text" id="task-input" placeholder="할 일이나 지시사항 적기..." />
-        <button class="btn-primary" id="task-add">등록</button>
-      </div>
-      <div class="item-list" id="task-list"></div>
-    </section>
-
-    <!-- TAB 4: 비서현황 -->
-    <section class="panel" id="panel-staff">
-      <div class="section-head">
-        <div>
-          <h2>동물 직원 현황 (10명)</h2>
-          <p>레온 카페 비서실에서 각자 자리를 지키며 일하는 10마리 동물 직원들이에요.</p>
-        </div>
-      </div>
-      <div class="staff-grid">
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🐰</div><div><div class="staff-name">토토 (토끼)</div><span class="staff-zone-tag">창가 테이블</span></div></div>
-          <div class="staff-role">비서실장 · 총괄 &amp; 브리핑</div>
-          <div class="staff-desc">클립보드를 들고 9마리 동료들과 오늘 일정을 조율해요.</div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🐻</div><div><div class="staff-name">코코 (곰)</div><span class="staff-zone-tag">에스프레소 바</span></div></div>
-          <div class="staff-role">수석 바리스타 · 지휘실</div>
-          <div class="staff-desc">헤드셋을 끼고 커피를 내리며 실시간 모니터를 지켜봐요.</div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🐶</div><div><div class="staff-name">라떼 (시바견)</div><span class="staff-zone-tag">에스프레소 바</span></div></div>
-          <div class="staff-role">리서치 · 가격 비교</div>
-          <div class="staff-desc">바 카운터에서 가장 빠른 정보와 최저가 조건을 찾아요.</div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🐥</div><div><div class="staff-name">망고 (병아리)</div><span class="staff-zone-tag">에스프레소 바</span></div></div>
-          <div class="staff-role">알림 · 타이머 체크</div>
-          <div class="staff-desc">태블릿으로 마감 시간과 중요한 알림을 놓치지 않게 알려줘요.</div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🦊</div><div><div class="staff-name">시나몬 (여우)</div><span class="staff-zone-tag">창가 테이블</span></div></div>
-          <div class="staff-role">기획 · 회의 안건 정리</div>
-          <div class="staff-desc">노트북 앞에서 복잡한 선택지를 보기 쉽게 표로 정리해요.</div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🐹</div><div><div class="staff-name">크림 (햄스터)</div><span class="staff-zone-tag">창가 테이블</span></div></div>
-          <div class="staff-role">메모 · 빠른 기록</div>
-          <div class="staff-desc">따뜻한 라떼 한 잔과 함께 작은 메모도 꼼꼼히 분류해요.</div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🐼</div><div><div class="staff-name">밤부 (판다)</div><span class="staff-zone-tag">창가 테이블</span></div></div>
-          <div class="staff-role">문서 · 파일 &amp; 요약</div>
-          <div class="staff-desc">긴 메일과 서류들을 한눈에 들어오게 차분히 요약해요.</div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🐱</div><div><div class="staff-name">모카 (고양이)</div><span class="staff-zone-tag">소파 라운지</span></div></div>
-          <div class="staff-role">라운지 매니저 · 루틴 케어</div>
-          <div class="staff-desc">라떼 아트를 즐기며 레온님의 휴식과 생활 루틴을 챙겨요.</div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🦦</div><div><div class="staff-name">페퍼 (수달)</div><span class="staff-zone-tag">소파 라운지</span></div></div>
-          <div class="staff-role">배송 · 구매 추적</div>
-          <div class="staff-desc">소파에서 태블릿으로 주문과 택배 흐름을 끝까지 따라가요.</div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-top"><div class="staff-avatar">🦔</div><div><div class="staff-name">호두 (고슴도치)</div><span class="staff-zone-tag">소파 라운지</span></div></div>
-          <div class="staff-role">보안 · 개인정보 지킴이</div>
-          <div class="staff-desc">구석 암체어에서 계정 보안과 개인정보 노출이 없는지 살펴봐요.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: AI한도 -->
-    <section class="panel" id="panel-limit">
-      <div class="section-head">
-        <div>
-          <h2>AI한도 & 연결 상태</h2>
-          <p>연결된 계정과 비서실 가동 상태를 한눈에 확인해요.</p>
-        </div>
-      </div>
-      <div class="meter-card">
-        <div class="meter-top"><span>비서실 가동률</span><span>정상 가동 중</span></div>
-        <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
-      </div>
-      <div class="item-list">
-        <div class="list-item">
-          <div class="item-main">
-            <div class="item-title">메일 &amp; 캘린더</div>
-            <div class="item-sub">일정 확인 및 리마인더 연동 준비됨</div>
-          </div>
-          <span class="tag tag-green">연결됨</span>
-        </div>
-        <div class="list-item">
-          <div class="item-main">
-            <div class="item-title">모바일 기기 연동</div>
-            <div class="item-sub">위치 · 캘린더 · 미리 알림 · 음악 지원</div>
-          </div>
-          <span class="tag tag-green">연결됨</span>
-        </div>
-        <div class="list-item">
-          <div class="item-main">
-            <div class="item-title">쇼핑 &amp; 생활 자동화</div>
-            <div class="item-sub">가격 비교 · 배송 추적 · 구독 점검</div>
-          </div>
-          <span class="tag tag-blue">대기 중</span>
-        </div>
-        <div class="list-item">
-          <div class="item-main">
-            <div class="item-title">로컬 메모 저장소</div>
-            <div class="item-sub">이 기기 브라우저 안에만 안전하게 저장돼요</div>
-          </div>
-          <span class="tag tag-green">보호됨</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: 메모 -->
-    <section class="panel" id="panel-memo">
-      <div class="section-head">
-        <div>
-          <h2>메모</h2>
-          <p>떠오른 아이디어나 챙길 내용을 적어두면 브라우저에 저장돼요.</p>
-        </div>
-      </div>
-      <div class="input-row">
-        <input type="text" id="memo-input" placeholder="빠른 메모 남기기..." />
-        <button class="btn-primary" id="memo-add">저장</button>
-      </div>
-      <div class="item-list" id="memo-list"></div>
-    </section>
+    <!-- Active Workspace Drawer -->
+    <section class="workspace-card" id="workspace-card"></section>
   </div>
 
   <script>
-    // Live clock in Korean format
     function updateClock() {
       const now = new Date();
       const days = ["일", "월", "화", "수", "목", "금", "토"];
@@ -792,79 +488,40 @@
     updateClock();
     setInterval(updateClock, 15000);
 
-    // Tab switching
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".panel");
+    const STAFF = [
+      { id: "toto", emoji: "🐰", name: "토토", species: "토끼", room: "meeting", roomName: "회의실", fn: "비서현황", role: "비서실장 · 총괄 & 브리핑", desc: "오피스텔 4개 방을 총괄하며 10마리 직원의 업무와 일정을 조율해요.", mode: "staff" },
+      { id: "cinnamon", emoji: "🦊", name: "시나몬", species: "여우", room: "meeting", roomName: "회의실", fn: "회의실", role: "기획 · 회의 안건 정리", desc: "결정해야 할 안건들을 깔끔하게 정리해 회의실 테이블에 올려둬요.", mode: "agendas" },
+      { id: "bamboo", emoji: "🐼", name: "밤부", species: "판다", room: "meeting", roomName: "회의실", fn: "안건·문서", role: "문서 · 요약 브리핑", desc: "긴 자료와 회의 안건을 한눈에 들어오게 정리하고 확인해요.", mode: "agendas" },
+      { id: "coco", emoji: "🐻", name: "코코", species: "곰", room: "command", roomName: "지휘·작업실", fn: "작업실", role: "지휘실 팀장 · 실행 총괄", desc: "대형 모니터 앞에서 지금 돌아가는 작업들을 실시간으로 지휘해요.", mode: "tasks" },
+      { id: "latte", emoji: "🐶", name: "라떼", species: "시바견", room: "command", roomName: "지휘·작업실", fn: "리서치", role: "실시간 검색 · 비교", desc: "최저가 비교와 필요한 정보를 빠르게 찾아 작업실에 올려둬요.", mode: "tasks" },
+      { id: "mango", emoji: "🐥", name: "망고", species: "병아리", room: "command", roomName: "지휘·작업실", fn: "알림·감시", role: "타이머 · 자동 알림", desc: "예약 시간과 마감 기한, 변경 알림을 놓치지 않고 체크해요.", mode: "tasks" },
+      { id: "cream", emoji: "🐹", name: "크림", species: "햄스터", room: "archive", roomName: "자료·보안실", fn: "메모", role: "기록 · 빠른 메모장", desc: "레온님이 떠올린 생각과 메모를 안전하게 기록하고 보관해요.", mode: "memos" },
+      { id: "hodu", emoji: "🦔", name: "호두", species: "고슴도치", room: "archive", roomName: "자료·보안실", fn: "AI한도", role: "시스템 · 보안 & 연결", desc: "서버와 연동 상태, 비서실 가동률, 개인정보 보호를 점검해요.", mode: "limit" },
+      { id: "mocha", emoji: "🐱", name: "모카", species: "고양이", room: "lounge", roomName: "라운지", fn: "루틴케어", role: "라운지 · 생활 & 휴식", desc: "기념일, 건강 루틴, 주말 나들이처럼 챙겨야 할 일상을 돌봐요.", mode: "lounge" },
+      { id: "pepper", emoji: "🦦", name: "페퍼", species: "수달", room: "lounge", roomName: "라운지", fn: "배송·구독", role: "배송 추적 · 구독 점검", desc: "주문 배송 흐름과 정기 구독 상태를 차분히 확인해요.", mode: "limit" }
+    ];
 
-    function switchTab(tabId) {
-      tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
-      panels.forEach((p) => p.classList.toggle("active", p.id === `panel-${tabId}`));
-    }
-
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    // Zone switcher
-    const ZONES = {
-      meeting: {
-        badge: "🐰🦊🐹🐼 창가 테이블 · 회의 & 리서치",
-        title: "창가 테이블 모드 — 토토 · 시나몬 · 크림 · 밤부가 모여 있어요",
-        desc: "원목 테이블과 노트북 앞에서 오늘의 안건을 정리하고, 필요한 자료를 비교해 브리핑을 준비하고 있습니다."
-      },
-      command: {
-        badge: "🐻🐶🐥 에스프레소 바 · 실시간 지휘실",
-        title: "에스프레소 바 모드 — 코코 · 라떼 · 망고가 가동 중이에요",
-        desc: "향긋한 커피를 내리면서 실시간 모니터와 알림을 지켜보고, 레온님이 지시하시면 바로 움직일 준비를 하고 있어요."
-      },
-      lounge: {
-        badge: "🐱🦦🦔 소파 라운지 · 루틴 & 보안 케어",
-        title: "소파 라운지 모드 — 모카 · 페퍼 · 호두가 챙기고 있어요",
-        desc: "포근한 소파와 암체어에서 생활 루틴, 배송 흐름, 그리고 계정 보안까지 놓치지 않고 꼼꼼히 살펴봐요."
-      }
-    };
-
-    const hotspots = document.querySelectorAll(".hotspot");
-    const legends = document.querySelectorAll(".legend-item");
-    const zoneDetail = document.getElementById("zone-detail");
-
-    function setZone(zoneKey) {
-      const z = ZONES[zoneKey];
-      hotspots.forEach((h) => h.classList.toggle("active", h.dataset.zone === zoneKey));
-      legends.forEach((l) => l.classList.toggle("active", l.dataset.zone === zoneKey));
-      zoneDetail.innerHTML = `
-        <div class="zone-badge">${z.badge}</div>
-        <h3>${z.title}</h3>
-        <p>${z.desc}</p>
-      `;
-    }
-
-    hotspots.forEach((h) => h.addEventListener("click", () => setZone(h.dataset.zone)));
-    legends.forEach((l) => l.addEventListener("click", () => setZone(l.dataset.zone)));
-    setZone("command");
-
-    document.getElementById("btn-command-jump").addEventListener("click", () => {
-      switchTab("work");
-    });
-
-    // LocalStorage-backed lists (Agenda, Tasks, Memos)
     const DEFAULTS = {
       agendas: [
         { id: 1, title: "이번 주 주요 일정 점검하기", sub: "중요한 약속과 기념일 미리 확인", tag: "일정", tagClass: "tag-pink", done: false },
         { id: 2, title: "정기 구독 및 고정 지출 확인", sub: "필요 없는 항목 정리하기", tag: "점검", tagClass: "tag-blue", done: false }
       ],
       tasks: [
-        { id: 1, title: "레온 비서실 웹앱 운영 중", sub: "클레이 3D 오피스 맵 + 6개 탭 구성", tag: "가동 중", tagClass: "tag-green", done: false },
+        { id: 1, title: "레온 오피스텔 비서실 가동 중", sub: "4개 독립실 · 동물 직원 10명 배치 완료", tag: "가동 중", tagClass: "tag-green", done: false },
         { id: 2, title: "자동 알림 및 리마인더 체크", sub: "예약된 작업 상태 모니터링", tag: "대기 중", tagClass: "tag-blue", done: false }
       ],
       memos: [
-        { id: 1, title: "여기에 적은 메모는 내 폰에만 저장돼요", sub: "새 메모를 추가하거나 완료 표시를 해 보세요", done: false }
+        { id: 1, title: "여기에 적은 메모는 내 폰에만 저장돼요", sub: "크림이가 기록해 두는 개인 메모장", done: false }
+      ],
+      routines: [
+        { id: 1, title: "아침 브리핑 확인하기", sub: "날씨 · 일정 · 새 소식 체크", tag: "매일", tagClass: "tag-green", done: false },
+        { id: 2, title: "물 한 잔 & 잠깐 스트레칭", sub: "오피스텔 라운지 휴식 루틴", tag: "건강", tagClass: "tag-blue", done: false }
       ]
     };
 
     function loadStore(key, fallback) {
       try {
-        const raw = localStorage.getItem(`leon_office_${key}`);
+        const raw = localStorage.getItem(`leon_officetel_${key}`);
         return raw ? JSON.parse(raw) : fallback;
       } catch {
         return fallback;
@@ -872,18 +529,76 @@
     }
 
     function saveStore(key, data) {
-      try {
-        localStorage.setItem(`leon_office_${key}`, JSON.stringify(data));
-      } catch {}
+      try { localStorage.setItem(`leon_officetel_${key}`, JSON.stringify(data)); } catch {}
     }
 
-    let agendas = loadStore("agendas", DEFAULTS.agendas);
-    let tasks = loadStore("tasks", DEFAULTS.tasks);
-    let memos = loadStore("memos", DEFAULTS.memos);
+    const store = {
+      agendas: loadStore("agendas", DEFAULTS.agendas),
+      tasks: loadStore("tasks", DEFAULTS.tasks),
+      memos: loadStore("memos", DEFAULTS.memos),
+      routines: loadStore("routines", DEFAULTS.routines)
+    };
 
-    function renderList(containerId, items, storeKey, defaultTag) {
-      const el = document.getElementById(containerId);
-      el.innerHTML = "";
+    let selectedId = "toto";
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("animal-grid");
+      grid.innerHTML = "";
+      STAFF.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.className = `animal-btn ${s.id === selectedId ? "active" : ""}`;
+        btn.innerHTML = `
+          <span class="animal-emoji">${s.emoji}</span>
+          <span class="animal-name">${s.name}</span>
+          <span class="animal-fn">${s.fn}</span>
+        `;
+        btn.addEventListener("click", () => selectStaff(s.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectStaff(id) {
+      selectedId = id;
+      const s = STAFF.find((x) => x.id === id) || STAFF[0];
+      document.querySelectorAll(".hotspot").forEach((h) => {
+        h.classList.toggle("active", h.dataset.room === s.room);
+      });
+      renderGrid();
+      renderWorkspace(s);
+    }
+
+    document.querySelectorAll(".hotspot").forEach((h) => {
+      h.addEventListener("click", () => {
+        const firstInRoom = STAFF.find((s) => s.room === h.dataset.room);
+        if (firstInRoom) selectStaff(firstInRoom.id);
+      });
+    });
+
+    function renderListSection(container, key, placeholder, btnText, defaultTag) {
+      const items = store[key];
+      const inputWrap = document.createElement("div");
+      inputWrap.className = "input-row";
+      inputWrap.innerHTML = `<input type="text" placeholder="${placeholder}" /><button class="btn-primary">${btnText}</button>`;
+      const input = inputWrap.querySelector("input");
+      const addBtn = inputWrap.querySelector("button");
+
+      const add = () => {
+        const val = input.value.trim();
+        if (!val) return;
+        items.unshift({ id: Date.now(), title: val, sub: "방금 추가됨", tag: defaultTag, tagClass: "tag-blue", done: false });
+        saveStore(key, items);
+        renderWorkspace(STAFF.find((x) => x.id === selectedId));
+      };
+      addBtn.addEventListener("click", add);
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") add(); });
+      container.appendChild(inputWrap);
+
+      const list = document.createElement("div");
+      list.className = "item-list";
       items.forEach((item) => {
         const row = document.createElement("div");
         row.className = `list-item ${item.done ? "done" : ""}`;
@@ -892,65 +607,81 @@
             <div class="item-title">${escapeHtml(item.title)}</div>
             ${item.sub ? `<div class="item-sub">${escapeHtml(item.sub)}</div>` : ""}
           </div>
-          <div style="display:flex;align-items:center;gap:6px;">
+          <div style="display:flex;align-items:center;gap:5px;">
             ${item.tag ? `<span class="tag ${item.tagClass || "tag-blue"}">${escapeHtml(item.tag)}</span>` : ""}
-            <button class="btn-icon" data-toggle="${item.id}">${item.done ? "복구" : "완료"}</button>
-            <button class="btn-icon" data-del="${item.id}">삭제</button>
+            <button class="btn-icon" data-t>${item.done ? "복구" : "완료"}</button>
+            <button class="btn-icon" data-d>삭제</button>
           </div>
         `;
-        row.querySelector(`[data-toggle="${item.id}"]`).addEventListener("click", () => {
+        row.querySelector("[data-t]").addEventListener("click", () => {
           item.done = !item.done;
-          saveStore(storeKey, items);
-          renderAll();
+          saveStore(key, items);
+          renderWorkspace(STAFF.find((x) => x.id === selectedId));
         });
-        row.querySelector(`[data-del="${item.id}"]`).addEventListener("click", () => {
+        row.querySelector("[data-d]").addEventListener("click", () => {
           const idx = items.findIndex((x) => x.id === item.id);
           if (idx >= 0) items.splice(idx, 1);
-          saveStore(storeKey, items);
-          renderAll();
+          saveStore(key, items);
+          renderWorkspace(STAFF.find((x) => x.id === selectedId));
         });
-        el.appendChild(row);
+        list.appendChild(row);
       });
+      container.appendChild(list);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
+    function renderWorkspace(s) {
+      const card = document.getElementById("workspace-card");
+      card.innerHTML = `
+        <div class="ws-header">
+          <div class="ws-avatar">${s.emoji}</div>
+          <div class="ws-meta">
+            <span class="ws-badge">${s.roomName} · ${s.fn}</span>
+            <h3 class="ws-title">${s.name} (${s.species}) — ${s.role}</h3>
+            <p class="ws-desc">${s.desc}</p>
+          </div>
+        </div>
+        <div id="ws-body"></div>
+      `;
 
-    function renderAll() {
-      renderList("agenda-list", agendas, "agendas");
-      renderList("task-list", tasks, "tasks");
-      renderList("memo-list", memos, "memos");
-    }
+      const body = card.querySelector("#ws-body");
 
-    function bindAdd(inputId, btnId, items, storeKey, tag) {
-      const input = document.getElementById(inputId);
-      const btn = document.getElementById(btnId);
-      const add = () => {
-        const val = input.value.trim();
-        if (!val) return;
-        items.unshift({
-          id: Date.now(),
-          title: val,
-          sub: "방금 추가됨",
-          tag,
-          tagClass: "tag-blue",
-          done: false
+      if (s.mode === "staff") {
+        const org = document.createElement("div");
+        org.className = "org-grid";
+        STAFF.forEach((m) => {
+          const item = document.createElement("div");
+          item.className = "org-item";
+          item.style.cursor = "pointer";
+          item.innerHTML = `<strong>${m.emoji} ${m.name} (${m.species}) · ${m.fn}</strong><span>${m.roomName} · ${m.role}</span>`;
+          item.addEventListener("click", () => selectStaff(m.id));
+          org.appendChild(item);
         });
-        input.value = "";
-        saveStore(storeKey, items);
-        renderAll();
-      };
-      btn.addEventListener("click", add);
-      input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") add();
-      });
+        body.appendChild(org);
+      } else if (s.mode === "agendas") {
+        renderListSection(body, "agendas", "회의실 안건 추가하기...", "추가", "안건");
+      } else if (s.mode === "tasks") {
+        renderListSection(body, "tasks", "작업실에 새 일감 등록하기...", "등록", "진행 중");
+      } else if (s.mode === "memos") {
+        renderListSection(body, "memos", "크림이에게 빠른 메모 남기기...", "저장", null);
+      } else if (s.mode === "lounge") {
+        renderListSection(body, "routines", "챙길 루틴이나 휴식 적기...", "추가", "루틴");
+      } else if (s.mode === "limit") {
+        body.innerHTML = `
+          <div class="meter-card">
+            <div class="meter-top"><span>오피스텔 비서실 가동률</span><span>10 / 10 정상</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="item-list">
+            <div class="list-item"><div class="item-main"><div class="item-title">메일 &amp; 캘린더 연동</div><div class="item-sub">일정 확인 및 리마인더 준비됨</div></div><span class="tag tag-green">연결됨</span></div>
+            <div class="list-item"><div class="item-main"><div class="item-title">모바일 기기 데이터</div><div class="item-sub">위치 · 캘린더 · 미리 알림 · 음악 지원</div></div><span class="tag tag-green">연결됨</span></div>
+            <div class="list-item"><div class="item-main"><div class="item-title">쇼핑 &amp; 배송 모니터링</div><div class="item-sub">가격 비교 · 배송 추적 · 구독 점검</div></div><span class="tag tag-blue">대기 중</span></div>
+            <div class="list-item"><div class="item-main"><div class="item-title">로컬 메모 보호</div><div class="item-sub">모든 메모와 안건은 이 기기 브라우저에만 저장돼요</div></div><span class="tag tag-green">보호됨</span></div>
+          </div>
+        `;
+      }
     }
 
-    bindAdd("agenda-input", "agenda-add", agendas, "agendas", "안건");
-    bindAdd("task-input", "task-add", tasks, "tasks", "진행 중");
-    bindAdd("memo-input", "memo-add", memos, "memos", null);
-    renderAll();
+    selectStaff("toto");
   </script>
 </body>
 </html>

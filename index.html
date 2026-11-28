@@ -1988,7 +1988,7 @@
         stepMinis(dt);
         if (!reduceMotion && tiltCard) {
           const t = now / 1000;
-          const idle = now - lastPointerAt > 2600;
+          const idle = now - lastPointerAt > 8000;
           let goalX = targetTiltX;
           let goalY = targetTiltY;
           if (idle) {

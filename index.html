@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>레온 비서실 · 오피스텔</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://unpkg.com" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <style>
     :root {
@@ -45,7 +46,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .brand {
@@ -114,6 +115,64 @@
       50% { transform: scale(1.18); opacity: 0.78; }
     }
 
+    /* Mode toggle */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .mode-toggle {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #eae0d0;
+      border: 1px solid #ddd1be;
+      box-shadow: inset 0 1px 2px rgba(58, 45, 32, 0.06);
+      flex: 1 1 300px;
+      max-width: 420px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: #6d6154;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 9px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover { color: var(--text); }
+
+    .mode-btn.active {
+      background: #fffdf9;
+      color: var(--accent-dark);
+      box-shadow: 0 3px 10px rgba(58, 45, 32, 0.12);
+    }
+
+    .mode-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     /* Large Officetel Map */
     .map-card {
       background: var(--card);
@@ -124,12 +183,16 @@
       margin-bottom: 14px;
     }
 
+    .stage { position: relative; }
+    .view[hidden] { display: none !important; }
+
     .map-wrap {
       position: relative;
       border-radius: 16px;
       overflow: hidden;
       background: #efe6d8;
       border: 1px solid #e4d8c5;
+      isolation: isolate;
     }
 
     .map-wrap picture { display: block; }
@@ -139,6 +202,165 @@
       width: 100%;
       height: auto;
       user-select: none;
+      animation: ambientLight 16s ease-in-out infinite;
+    }
+
+    @keyframes ambientLight {
+      0%, 100% { filter: brightness(1) saturate(1); }
+      50% { filter: brightness(1.025) saturate(1.03); }
+    }
+
+    /* --- Illustration live FX --- */
+    .fx {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 지휘·작업실: 모니터 월 데이터 스캔 */
+    .fx-screens {
+      left: 54.6%;
+      top: 8%;
+      width: 39%;
+      height: 23.5%;
+      border-radius: 10px;
+      overflow: hidden;
+      mix-blend-mode: screen;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 52%, rgba(0,0,0,0.25) 78%, transparent 100%);
+      mask-image: radial-gradient(ellipse at 50% 50%, #000 52%, rgba(0,0,0,0.25) 78%, transparent 100%);
+      animation: screenGlow 7s ease-in-out infinite;
+    }
+
+    .fx-screens .sweep {
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(112deg, transparent 38%, rgba(150, 224, 255, 0.16) 46%, rgba(226, 248, 255, 0.38) 50%, rgba(150, 224, 255, 0.14) 54%, transparent 63%);
+      animation: screenSweep 6.5s linear infinite;
+    }
+
+    .fx-screens .scan {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(180deg, rgba(170, 232, 255, 0.18) 0 1px, transparent 1px 4px);
+      opacity: 0.55;
+      animation: scanMove 2.6s linear infinite;
+    }
+
+    .fx-screens .blip {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #b8f0ff;
+      box-shadow: 0 0 8px 3px rgba(140, 225, 255, 0.75);
+      animation: blip 3.4s ease-in-out infinite;
+    }
+
+    @keyframes screenSweep {
+      0% { transform: translateX(-52%); }
+      100% { transform: translateX(52%); }
+    }
+
+    @keyframes scanMove {
+      0% { background-position-y: 0; }
+      100% { background-position-y: 8px; }
+    }
+
+    @keyframes screenGlow {
+      0%, 100% { opacity: 0.7; }
+      42% { opacity: 1; }
+      55% { opacity: 0.82; }
+      70% { opacity: 0.96; }
+    }
+
+    @keyframes blip {
+      0%, 100% { opacity: 0; transform: scale(0.6); }
+      35% { opacity: 1; transform: scale(1); }
+      60% { opacity: 0.15; }
+    }
+
+    /* 라운지: 스탠드 조명의 숨쉬는 불빛 */
+    .fx-lamp {
+      left: 39%;
+      top: 40%;
+      width: 30%;
+      height: 34%;
+      background: radial-gradient(circle at 49.5% 49%, rgba(255, 214, 150, 0.52) 0%, rgba(255, 198, 122, 0.26) 30%, rgba(255, 188, 112, 0.08) 58%, rgba(255, 190, 120, 0) 76%);
+      mix-blend-mode: screen;
+      filter: blur(1.5px);
+      animation: lampBreathe 6.4s ease-in-out infinite;
+    }
+
+    .fx-lamp-core {
+      left: 52.2%;
+      top: 51.4%;
+      width: 4.6%;
+      height: 6.2%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 238, 200, 0.95) 0%, rgba(255, 214, 150, 0.55) 45%, rgba(255, 200, 130, 0) 78%);
+      mix-blend-mode: screen;
+      filter: blur(2px);
+      animation: lampCore 6.4s ease-in-out infinite;
+    }
+
+    @keyframes lampBreathe {
+      0%, 100% { opacity: 0.62; transform: scale(0.97); }
+      45% { opacity: 1; transform: scale(1.045); }
+      70% { opacity: 0.8; transform: scale(1.01); }
+    }
+
+    @keyframes lampCore {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* 동물 상태 말풍선 */
+    .bubble {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(42, 37, 32, 0.18);
+      backdrop-filter: blur(2px);
+      animation: bubbleFloat 5.2s ease-in-out infinite;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bubble:hover { box-shadow: 0 7px 18px rgba(42, 37, 32, 0.24); }
+
+    .bubble.pinned {
+      background: #2c3b31;
+      border-color: #2c3b31;
+      color: #fff;
+      box-shadow: 0 7px 18px rgba(30, 45, 36, 0.35);
+    }
+
+    .bubble .bubble-txt {
+      display: inline-block;
+      animation: bubbleIn 0.5s ease;
+    }
+
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-5px); }
+    }
+
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hotspot {
@@ -159,6 +381,7 @@
       box-shadow: 0 4px 12px rgba(42, 37, 32, 0.16);
       transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
       white-space: nowrap;
+      z-index: 2;
     }
 
     .hotspot:hover { transform: translate(-50%, -50%) scale(1.06); }
@@ -169,6 +392,125 @@
     .dot-command { background: #5c84ad; }
     .dot-archive { background: #c59648; }
     .dot-lounge { background: #5a9673; }
+
+    /* --- 3D stage --- */
+    #view-3d {
+      position: relative;
+      height: clamp(360px, 58vh, 560px);
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(125% 100% at 50% 0%, #faf5eb 0%, #ece1d0 55%, #e2d5c1 100%);
+      border: 1px solid #e4d8c5;
+      touch-action: none;
+    }
+
+    #canvas-host { position: absolute; inset: 0; }
+    #canvas-host canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; cursor: grab; }
+    #canvas-host canvas:active { cursor: grabbing; }
+
+    .stage-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(246, 240, 231, 0.9);
+      backdrop-filter: blur(3px);
+      font-size: 13px;
+      font-weight: 700;
+      color: #6d6154;
+      transition: opacity 0.4s ease;
+    }
+
+    .stage-loader.done { opacity: 0; pointer-events: none; }
+    .stage-loader.error { background: rgba(246, 240, 231, 0.98); }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid rgba(76, 127, 99, 0.2);
+      border-top-color: var(--accent);
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loader-sub { font-size: 11.5px; font-weight: 600; color: #8a7e70; }
+
+    .chip3d {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(42, 37, 32, 0.16);
+      transition: background 0.18s ease, color 0.18s ease;
+      will-change: transform;
+    }
+
+    .chip3d.active { background: #2a2520; color: #fff; border-color: #2a2520; }
+    .chip3d.active .dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
+
+    .chips-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+
+    .badge3d {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.86);
+      border: 1px solid rgba(228, 217, 202, 0.9);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #5a5045;
+      backdrop-filter: blur(6px);
+    }
+
+    .hint3d {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.86);
+      border: 1px solid rgba(228, 217, 202, 0.9);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #5a5045;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .hint3d span { display: inline-flex; align-items: center; gap: 4px; }
 
     .map-hint {
       display: flex;
@@ -425,6 +767,19 @@
       .animal-name { font-size: 13.5px; }
       .animal-fn { font-size: 11px; }
       .hotspot { font-size: 12.5px; padding: 6px 13px; }
+      .bubble { font-size: 11.5px; padding: 6px 11px; }
+    }
+
+    @media (max-width: 560px) {
+      .map-card { padding: 9px; }
+      .bubble { font-size: 9.5px; padding: 4px 7px; border-radius: 11px; }
+      .hotspot { font-size: 10.5px; padding: 3px 8px; }
+      .mode-btn { font-size: 12.5px; padding: 8px 6px; }
+      .mode-note { display: none; }
+      #view-3d { height: clamp(320px, 52vh, 460px); }
+      .chip3d { font-size: 9.5px; padding: 3px 7px; }
+      .badge3d { font-size: 9.5px; padding: 4px 8px; }
+      .hint3d { font-size: 9.5px; padding: 5px 9px; }
     }
 
     @media (max-width: 520px) {
@@ -432,7 +787,13 @@
       .animal-btn { flex-direction: row; justify-content: flex-start; text-align: left; padding: 8px 10px; gap: 8px; }
       .animal-btn .animal-fn { margin-left: auto; }
       .org-grid { grid-template-columns: 1fr; }
-      .hotspot { font-size: 10.5px; padding: 3px 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fx-screens, .fx-screens .sweep, .fx-screens .scan, .fx-screens .blip,
+      .fx-lamp, .fx-lamp-core, .bubble, .map-wrap img, .dot-live {
+        animation: none !important;
+      }
     }
   </style>
 </head>
@@ -452,29 +813,86 @@
       </div>
     </header>
 
-    <!-- Large Officetel Map -->
-    <section class="map-card">
-      <div class="map-wrap">
-        <picture>
-          <source srcset="office-3d.webp" type="image/webp" />
-          <img src="office-3d.jpg" alt="레온 오피스텔 3D 사무실" />
-        </picture>
-        <button class="hotspot active" style="left: 25%; top: 41%;" data-room="meeting">
-          <span class="dot dot-meeting"></span> 회의실
-        </button>
-        <button class="hotspot" style="left: 63%; top: 37.5%;" data-room="command">
-          <span class="dot dot-command"></span> 지휘·작업실
-        </button>
-        <button class="hotspot" style="left: 33%; top: 84%;" data-room="archive">
-          <span class="dot dot-archive"></span> 자료·보안실
-        </button>
-        <button class="hotspot" style="left: 71%; top: 76%;" data-room="lounge">
-          <span class="dot dot-lounge"></span> 라운지
-        </button>
+    <div class="mode-bar">
+      <div class="mode-toggle" role="tablist" aria-label="오피스텔 보기 방식">
+        <button class="mode-btn active" id="mode-illustration" data-mode="illustration" role="tab" aria-selected="true">🖼️ 일러스트 뷰</button>
+        <button class="mode-btn" id="mode-3d" data-mode="3d" role="tab" aria-selected="false">🧊 실시간 3D 뷰</button>
       </div>
+      <div class="mode-note" id="mode-note">✨ 일러스트 뷰 · 살아있는 사무실</div>
+    </div>
+
+    <!-- Officetel Stage -->
+    <section class="map-card">
+      <div class="stage">
+        <div class="view" id="view-illustration">
+          <div class="map-wrap">
+            <picture>
+              <source srcset="office-3d.webp" type="image/webp" />
+              <img src="office-3d.jpg" alt="레온 오피스텔 3D 사무실" />
+            </picture>
+
+            <!-- FX: 지휘·작업실 모니터 월 -->
+            <div class="fx fx-screens" aria-hidden="true">
+              <div class="sweep"></div>
+              <div class="scan"></div>
+              <div class="blip" style="left: 22%; top: 30%; animation-delay: 0.2s;"></div>
+              <div class="blip" style="left: 61%; top: 22%; animation-delay: 1.4s;"></div>
+              <div class="blip" style="left: 44%; top: 58%; animation-delay: 2.3s;"></div>
+              <div class="blip" style="left: 79%; top: 46%; animation-delay: 2.9s;"></div>
+            </div>
+
+            <!-- FX: 라운지 스탠드 조명 -->
+            <div class="fx fx-lamp" aria-hidden="true"></div>
+            <div class="fx fx-lamp-core" aria-hidden="true"></div>
+
+            <!-- 동물 상태 말풍선 -->
+            <button class="bubble" data-room="meeting" style="left: 14%; top: 36.5%; animation-delay: 0s;">
+              <span class="bubble-txt">💬 안건 정리</span>
+            </button>
+            <button class="bubble" data-room="command" style="left: 79%; top: 38%; animation-delay: 0.8s;">
+              <span class="bubble-txt">⚡ 지휘 중</span>
+            </button>
+            <button class="bubble" data-room="archive" style="left: 12.5%; top: 81%; animation-delay: 1.6s;">
+              <span class="bubble-txt">📝 기록 중</span>
+            </button>
+            <button class="bubble" data-room="lounge" style="left: 68%; top: 84%; animation-delay: 2.4s;">
+              <span class="bubble-txt">☕ 휴식 케어</span>
+            </button>
+
+            <button class="hotspot active" style="left: 25%; top: 41%;" data-room="meeting">
+              <span class="dot dot-meeting"></span> 회의실
+            </button>
+            <button class="hotspot" style="left: 63%; top: 37.5%;" data-room="command">
+              <span class="dot dot-command"></span> 지휘·작업실
+            </button>
+            <button class="hotspot" style="left: 33%; top: 84%;" data-room="archive">
+              <span class="dot dot-archive"></span> 자료·보안실
+            </button>
+            <button class="hotspot" style="left: 71%; top: 76%;" data-room="lounge">
+              <span class="dot dot-lounge"></span> 라운지
+            </button>
+          </div>
+        </div>
+
+        <div class="view" id="view-3d" hidden>
+          <div id="canvas-host"></div>
+          <div class="chips-layer" id="chips-layer"></div>
+          <div class="badge3d">🐾 10마리 · 🏠 4개 방</div>
+          <div class="hint3d">
+            <span>👆 동물을 눌러 업무 열기</span>
+            <span>🖐️ 드래그 회전 · 핀치 확대</span>
+          </div>
+          <div class="stage-loader" id="stage-loader">
+            <div class="spinner"></div>
+            <div>실시간 3D 오피스텔을 짓는 중…</div>
+            <div class="loader-sub">따뜻한 우드 플로어 · 4개 독립실 · 동물 직원 10마리</div>
+          </div>
+        </div>
+      </div>
+
       <div class="map-hint">
-        <span>방이나 아래 동물 직원을 누르면 담당 기능이 열려요</span>
-        <span>4개 독립실 · 10인 체제</span>
+        <span id="hint-text">방이나 아래 동물 직원을 누르면 담당 기능이 열려요</span>
+        <span id="hint-meta">4개 독립실 · 10인 체제</span>
       </div>
     </section>
 
@@ -504,16 +922,16 @@
     setInterval(updateClock, 15000);
 
     const STAFF = [
-      { id: "toto", emoji: "🐰", name: "토토", species: "토끼", room: "meeting", roomName: "회의실", fn: "비서현황", role: "비서실장 · 총괄 & 브리핑", desc: "오피스텔 4개 방을 총괄하며 10마리 직원의 업무와 일정을 조율해요.", mode: "staff" },
-      { id: "cinnamon", emoji: "🦊", name: "시나몬", species: "여우", room: "meeting", roomName: "회의실", fn: "회의실", role: "기획 · 회의 안건 정리", desc: "결정해야 할 안건들을 깔끔하게 정리해 회의실 테이블에 올려둬요.", mode: "agendas" },
-      { id: "bamboo", emoji: "🐼", name: "밤부", species: "판다", room: "meeting", roomName: "회의실", fn: "안건·문서", role: "문서 · 요약 브리핑", desc: "긴 자료와 회의 안건을 한눈에 들어오게 정리하고 확인해요.", mode: "agendas" },
-      { id: "coco", emoji: "🐻", name: "코코", species: "곰", room: "command", roomName: "지휘·작업실", fn: "작업실", role: "지휘실 팀장 · 실행 총괄", desc: "대형 모니터 앞에서 지금 돌아가는 작업들을 실시간으로 지휘해요.", mode: "tasks" },
-      { id: "latte", emoji: "🐶", name: "라떼", species: "시바견", room: "command", roomName: "지휘·작업실", fn: "리서치", role: "실시간 검색 · 비교", desc: "최저가 비교와 필요한 정보를 빠르게 찾아 작업실에 올려둬요.", mode: "tasks" },
-      { id: "mango", emoji: "🐥", name: "망고", species: "병아리", room: "command", roomName: "지휘·작업실", fn: "알림·감시", role: "타이머 · 자동 알림", desc: "예약 시간과 마감 기한, 변경 알림을 놓치지 않고 체크해요.", mode: "tasks" },
-      { id: "cream", emoji: "🐹", name: "크림", species: "햄스터", room: "archive", roomName: "자료·보안실", fn: "메모", role: "기록 · 빠른 메모장", desc: "레온님이 떠올린 생각과 메모를 안전하게 기록하고 보관해요.", mode: "memos" },
-      { id: "hodu", emoji: "🦔", name: "호두", species: "고슴도치", room: "archive", roomName: "자료·보안실", fn: "AI한도", role: "시스템 · 보안 & 연결", desc: "서버와 연동 상태, 비서실 가동률, 개인정보 보호를 점검해요.", mode: "limit" },
-      { id: "mocha", emoji: "🐱", name: "모카", species: "고양이", room: "lounge", roomName: "라운지", fn: "루틴케어", role: "생활 & 휴식", desc: "기념일, 건강 루틴, 주말 나들이처럼 챙겨야 할 일상을 돌봐요.", mode: "lounge" },
-      { id: "pepper", emoji: "🦦", name: "페퍼", species: "수달", room: "lounge", roomName: "라운지", fn: "배송·구독", role: "배송 추적 · 구독 점검", desc: "주문 배송 흐름과 정기 구독 상태를 차분히 확인해요.", mode: "limit" }
+      { id: "toto", emoji: "🐰", name: "토토", species: "토끼", room: "meeting", roomName: "회의실", fn: "비서현황", role: "비서실장 · 총괄 & 브리핑", desc: "오피스텔 4개 방을 총괄하며 10마리 직원의 업무와 일정을 조율해요.", mode: "staff", status: "💬 전체 브리핑 중" },
+      { id: "cinnamon", emoji: "🦊", name: "시나몬", species: "여우", room: "meeting", roomName: "회의실", fn: "회의실", role: "기획 · 회의 안건 정리", desc: "결정해야 할 안건들을 깔끔하게 정리해 회의실 테이블에 올려둬요.", mode: "agendas", status: "💬 안건 정리 중" },
+      { id: "bamboo", emoji: "🐼", name: "밤부", species: "판다", room: "meeting", roomName: "회의실", fn: "안건·문서", role: "문서 · 요약 브리핑", desc: "긴 자료와 회의 안건을 한눈에 들어오게 정리하고 확인해요.", mode: "agendas", status: "📝 요약 작성 중" },
+      { id: "coco", emoji: "🐻", name: "코코", species: "곰", room: "command", roomName: "지휘·작업실", fn: "작업실", role: "지휘실 팀장 · 실행 총괄", desc: "대형 모니터 앞에서 지금 돌아가는 작업들을 실시간으로 지휘해요.", mode: "tasks", status: "⚡ 모니터링 중" },
+      { id: "latte", emoji: "🐶", name: "라떼", species: "시바견", room: "command", roomName: "지휘·작업실", fn: "리서치", role: "실시간 검색 · 비교", desc: "최저가 비교와 필요한 정보를 빠르게 찾아 작업실에 올려둬요.", mode: "tasks", status: "🔎 리서치 중" },
+      { id: "mango", emoji: "🐥", name: "망고", species: "병아리", room: "command", roomName: "지휘·작업실", fn: "알림·감시", role: "타이머 · 자동 알림", desc: "예약 시간과 마감 기한, 변경 알림을 놓치지 않고 체크해요.", mode: "tasks", status: "⏰ 알림 체크 중" },
+      { id: "cream", emoji: "🐹", name: "크림", species: "햄스터", room: "archive", roomName: "자료·보안실", fn: "메모", role: "기록 · 빠른 메모장", desc: "레온님이 떠올린 생각과 메모를 안전하게 기록하고 보관해요.", mode: "memos", status: "📝 기록 중" },
+      { id: "hodu", emoji: "🦔", name: "호두", species: "고슴도치", room: "archive", roomName: "자료·보안실", fn: "AI한도", role: "시스템 · 보안 & 연결", desc: "서버와 연동 상태, 비서실 가동률, 개인정보 보호를 점검해요.", mode: "limit", status: "🛡️ 보안 점검 중" },
+      { id: "mocha", emoji: "🐱", name: "모카", species: "고양이", room: "lounge", roomName: "라운지", fn: "루틴케어", role: "생활 & 휴식", desc: "기념일, 건강 루틴, 주말 나들이처럼 챙겨야 할 일상을 돌봐요.", mode: "lounge", status: "☕ 휴식 케어 중" },
+      { id: "pepper", emoji: "🦦", name: "페퍼", species: "수달", room: "lounge", roomName: "라운지", fn: "배송·구독", role: "배송 추적 · 구독 점검", desc: "주문 배송 흐름과 정기 구독 상태를 차분히 확인해요.", mode: "limit", status: "📦 배송 추적 중" }
     ];
 
     const DEFAULTS = {
@@ -576,6 +994,54 @@
       });
     }
 
+    // --- 일러스트 뷰 말풍선 ---
+    const ROOM_KEYS = ["meeting", "command", "archive", "lounge"];
+    const bubbleEls = {};
+    document.querySelectorAll(".bubble").forEach((el) => { bubbleEls[el.dataset.room] = el; });
+    const bubbleIdx = { meeting: 0, command: 0, archive: 0, lounge: 0 };
+
+    function roomStaff(room) {
+      return STAFF.filter((s) => s.room === room);
+    }
+
+    function renderBubbles() {
+      const selected = STAFF.find((s) => s.id === selectedId);
+      ROOM_KEYS.forEach((room) => {
+        const el = bubbleEls[room];
+        if (!el) return;
+        const list = roomStaff(room);
+        if (!list.length) return;
+        const pinned = selected && selected.room === room;
+        const who = pinned ? selected : list[bubbleIdx[room] % list.length];
+        const txt = el.querySelector(".bubble-txt");
+        if (txt.textContent !== who.status) {
+          txt.textContent = who.status;
+          txt.style.animation = "none";
+          void txt.offsetWidth;
+          txt.style.animation = "";
+        }
+        el.dataset.staff = who.id;
+        el.classList.toggle("pinned", !!pinned);
+        el.setAttribute("aria-label", `${who.name} 상태: ${who.status}`);
+      });
+    }
+
+    Object.keys(bubbleEls).forEach((room) => {
+      bubbleEls[room].addEventListener("click", () => {
+        const id = bubbleEls[room].dataset.staff;
+        if (id) selectStaff(id);
+        else {
+          const first = roomStaff(room)[0];
+          if (first) selectStaff(first.id);
+        }
+      });
+    });
+
+    setInterval(() => {
+      ROOM_KEYS.forEach((r) => { bubbleIdx[r] += 1; });
+      renderBubbles();
+    }, 7000);
+
     function selectStaff(id) {
       selectedId = id;
       const s = STAFF.find((x) => x.id === id) || STAFF[0];
@@ -583,7 +1049,9 @@
         h.classList.toggle("active", h.dataset.room === s.room);
       });
       renderGrid();
+      renderBubbles();
       renderWorkspace(s);
+      document.dispatchEvent(new CustomEvent("leon:select", { detail: { id: s.id } }));
     }
 
     document.querySelectorAll(".hotspot").forEach((h) => {
@@ -696,7 +1164,1267 @@
       }
     }
 
+    // --- 뷰 모드 전환 ---
+    let viewMode = "illustration";
+
+    function setMode(next) {
+      if (next === viewMode) return;
+      viewMode = next;
+      const is3d = next === "3d";
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        const on = b.dataset.mode === next;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.getElementById("view-illustration").hidden = is3d;
+      document.getElementById("view-3d").hidden = !is3d;
+      document.getElementById("hint-text").textContent = is3d
+        ? "동물을 누르면 담당 기능이 열리고, 드래그로 360° 돌려 볼 수 있어요"
+        : "방이나 아래 동물 직원을 누르면 담당 기능이 열려요";
+      document.getElementById("hint-meta").textContent = is3d
+        ? "실시간 3D · 핀치/휠 확대"
+        : "4개 독립실 · 10인 체제";
+      document.getElementById("mode-note").textContent = is3d
+        ? "🧊 실시간 3D · 드래그 회전"
+        : "✨ 일러스트 뷰 · 살아있는 사무실";
+      document.dispatchEvent(new CustomEvent("leon:mode", { detail: { mode: next } }));
+    }
+
+    document.querySelectorAll(".mode-btn").forEach((b) => {
+      b.addEventListener("click", () => setMode(b.dataset.mode));
+    });
+
     selectStaff("toto");
+    renderBubbles();
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+    const stage = document.getElementById("view-3d");
+    const host = document.getElementById("canvas-host");
+    const loader = document.getElementById("stage-loader");
+    const chipsLayer = document.getElementById("chips-layer");
+
+    const ROOM_LABELS = [
+      { id: "meeting", name: "회의실", cx: -4.6, cz: -4.6, dot: "dot-meeting" },
+      { id: "command", name: "지휘·작업실", cx: 4.6, cz: -4.6, dot: "dot-command" },
+      { id: "archive", name: "자료·보안실", cx: -4.6, cz: 4.6, dot: "dot-archive" },
+      { id: "lounge", name: "라운지", cx: 4.6, cz: 4.6, dot: "dot-lounge" }
+    ];
+
+    const ANIMAL_SPECS = [
+      { id: "toto", name: "토토", kind: "rabbit", fur: 0xfdfaf4, belly: 0xffffff, suit: 0x4d5f73, accent: 0x86b0cd, earInner: 0xf2c3c5, tail: "puff", x: -6.9, z: -3.6, rot: 2.2, anim: "idle", phase: 0.4 },
+      { id: "cinnamon", name: "시나몬", kind: "fox", fur: 0xd8884a, belly: 0xfbeada, suit: 0x3f5265, accent: 0xd9a765, earInner: 0xf6d9c4, tail: "bushy", x: -2.9, z: -3.3, rot: -2.4, anim: "type", phase: 1.7 },
+      { id: "bamboo", name: "밤부", kind: "panda", fur: 0xf8f5ef, belly: 0xffffff, suit: 0x45525f, accent: 0x8fb59f, earColor: 0x2f2b29, patch: true, x: -7.3, z: -2.0, anim: "walk", speed: 0.34, path: [[-7.4, -1.9], [-2.4, -1.9]], phase: 0.9 },
+      { id: "coco", name: "코코", kind: "bear", fur: 0x9a6a45, belly: 0xd9b48e, suit: 0x3d4a58, accent: 0x8c7a5e, earColor: 0x8a5c3c, tail: "puff", x: 2.1, z: -5.85, rot: Math.PI, anim: "type", phase: 2.6 },
+      { id: "latte", name: "라떼", kind: "shiba", fur: 0xd9a45f, belly: 0xfdf1e0, suit: 0x44515f, accent: 0xd2b184, earInner: 0xf3ddc6, tail: "curl", x: 4.3, z: -5.85, rot: Math.PI, anim: "type", phase: 0.2 },
+      { id: "mango", name: "망고", kind: "chick", fur: 0xf5d65e, belly: 0xfff3b8, suit: 0x4a5a6a, accent: 0xe8a33c, x: 6.5, z: -2.8, anim: "walk", speed: 0.42, path: [[2.0, -2.9], [7.6, -2.9]], phase: 1.3 },
+      { id: "cream", name: "크림", kind: "hamster", fur: 0xd9a97c, belly: 0xfbeedd, suit: 0x4b5b6b, accent: 0xbfa07a, earColor: 0xcf9d72, tail: "tiny", x: -4.1, z: 5.72, rot: 0.0, anim: "type", phase: 3.1 },
+      { id: "hodu", name: "호두", kind: "hedgehog", fur: 0xc8a381, belly: 0xf6e6d3, suit: 0x53525a, accent: 0xb08a62, earColor: 0x8a6446, tail: "tiny", x: -6.9, z: 4.2, anim: "walk", speed: 0.3, path: [[-7.0, 4.2], [-1.9, 4.2]], phase: 2.1 },
+      { id: "mocha", name: "모카", kind: "cat", fur: 0x9aa6b2, belly: 0xdde4ea, suit: 0x3f4a57, accent: 0xb1bcc6, earInner: 0xe4b6b6, tail: "slim", x: 3.3, z: 5.6, rot: 0.1, anim: "idle", phase: 1.1 },
+      { id: "pepper", name: "페퍼", kind: "otter", fur: 0x9b6f4c, belly: 0xe0c2a2, suit: 0x45525e, accent: 0xc0a075, earColor: 0x8a6042, tail: "thick", x: 1.9, z: 2.2, anim: "walk", speed: 0.36, path: [[1.8, 2.2], [7.4, 2.2]], phase: 0.7 }
+    ];
+
+    const ROOM_SIZE = 9;
+    const EDGE = 9.05;
+
+    let renderer, scene, camera, controls, clock;
+    let inited = false;
+    let running = false;
+    let rafId = null;
+    let stageRect = null;
+
+    const animals = [];
+    const animalRoots = [];
+    let ringGroup = null;
+    let selectedId = "toto";
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const tmpVec = new THREE.Vector3();
+
+    // ---------- material helpers ----------
+    function smat(color, rough = 0.72, opts = {}) {
+      return new THREE.MeshStandardMaterial(Object.assign({ color, roughness: rough, metalness: 0 }, opts));
+    }
+
+    function plankTexture() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#d8c09c";
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 8; i++) {
+        const y = i * 64;
+        ctx.fillStyle = `rgba(${180 + Math.random() * 30},${150 + Math.random() * 25},${110 + Math.random() * 25},0.16)`;
+        ctx.fillRect(0, y, 512, 64);
+        ctx.strokeStyle = "rgba(126,96,64,0.32)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, y + 63);
+        ctx.lineTo(512, y + 63);
+        ctx.stroke();
+        for (let g = 0; g < 24; g++) {
+          ctx.strokeStyle = `rgba(${150 + Math.random() * 40},${115 + Math.random() * 30},${78 + Math.random() * 30},0.10)`;
+          ctx.lineWidth = 1;
+          const yy = y + 6 + Math.random() * 50;
+          ctx.beginPath();
+          ctx.moveTo(0, yy);
+          ctx.bezierCurveTo(170, yy + (Math.random() * 8 - 4), 340, yy + (Math.random() * 8 - 4), 512, yy + (Math.random() * 6 - 3));
+          ctx.stroke();
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2.2, 2.2);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // ---------- scene setup ----------
+    function initScene() {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      renderer.setClearColor(0x000000, 0);
+      renderer.domElement.setAttribute("aria-label", "실시간 3D 오피스텔 · 동물 직원 10마리");
+      renderer.domElement.setAttribute("role", "img");
+      host.appendChild(renderer.domElement);
+
+      scene = new THREE.Scene();
+
+      const w = Math.max(stage.clientWidth, 320);
+      const h = Math.max(stage.clientHeight, 320);
+      camera = new THREE.PerspectiveCamera(w / h < 1.15 ? 56 : 42, w / h, 0.1, 200);
+      camera.position.set(15.2, 16.4, 19.6);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.set(0, 0.9, 0);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.075;
+      controls.enablePan = false;
+      controls.minDistance = 11;
+      controls.maxDistance = 42;
+      controls.minPolarAngle = 0.18;
+      controls.maxPolarAngle = 1.44;
+      controls.rotateSpeed = 0.65;
+      controls.zoomSpeed = 0.8;
+      controls.update();
+
+      // lights
+      scene.add(new THREE.HemisphereLight(0xfff6e9, 0x8a7660, 1.05));
+
+      const key = new THREE.DirectionalLight(0xfff1dc, 2.1);
+      key.position.set(9, 15, 10);
+      key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048);
+      key.shadow.camera.near = 1;
+      key.shadow.camera.far = 50;
+      key.shadow.camera.left = -14;
+      key.shadow.camera.right = 14;
+      key.shadow.camera.top = 14;
+      key.shadow.camera.bottom = -14;
+      key.shadow.bias = -0.0006;
+      key.shadow.normalBias = 0.02;
+      scene.add(key);
+
+      const fill = new THREE.DirectionalLight(0xd9e7f2, 0.55);
+      fill.position.set(-11, 9, -8);
+      scene.add(fill);
+
+      const rim = new THREE.DirectionalLight(0xffe6c2, 0.35);
+      rim.position.set(-6, 4, 14);
+      scene.add(rim);
+
+      buildOffice();
+
+      ringGroup = makeSelectionRing();
+      scene.add(ringGroup);
+
+      clock = new THREE.Clock();
+      inited = true;
+
+      const ro = new ResizeObserver(() => {
+        if (!renderer) return;
+        const r = stage.getBoundingClientRect();
+        if (r.width < 10 || r.height < 10) return;
+        stageRect = r;
+        renderer.setSize(r.width, r.height, false);
+        camera.aspect = r.width / r.height;
+        camera.fov = camera.aspect < 1.15 ? 56 : 42;
+        camera.updateProjectionMatrix();
+      });
+      ro.observe(stage);
+      stageRect = stage.getBoundingClientRect();
+
+      bindPicking();
+      buildChips();
+      applySelection(selectedId);
+      updateRoomChips();
+    }
+
+    // ---------- office shell ----------
+    function buildOffice() {
+      const woodMat = smat(0xb1844f, 0.68);
+      const woodDark = smat(0x8d6740, 0.64);
+      const creamMat = smat(0xf0e5d3, 0.9);
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd7ecf2,
+        roughness: 0.08,
+        metalness: 0,
+        transparent: true,
+        opacity: 0.2,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+
+      // base slab
+      const base = new THREE.Mesh(new RoundedBoxGeometry(20.8, 0.7, 20.8, 3, 0.16), smat(0xe4d4bb, 0.92));
+      base.position.y = -0.36;
+      base.receiveShadow = true;
+      base.castShadow = true;
+      scene.add(base);
+
+      // wood plinth ring
+      const plinth = new THREE.Mesh(new RoundedBoxGeometry(20.4, 0.22, 20.4, 2, 0.06), woodDark);
+      plinth.position.y = -0.12;
+      plinth.receiveShadow = true;
+      scene.add(plinth);
+
+      const floorTex = plankTexture();
+      const floors = [
+        { c: 0xe9d5b7, cx: -4.6, cz: -4.6 },
+        { c: 0xe4cdad, cx: 4.6, cz: -4.6 },
+        { c: 0xdfc7a6, cx: -4.6, cz: 4.6 },
+        { c: 0xeadcbf, cx: 4.6, cz: 4.6 }
+      ];
+      floors.forEach((f) => {
+        const mat = new THREE.MeshStandardMaterial({ color: f.c, roughness: 0.8, metalness: 0, map: floorTex });
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(ROOM_SIZE - 0.1, ROOM_SIZE - 0.1), mat);
+        plane.rotation.x = -Math.PI / 2;
+        plane.position.set(f.cx, 0.008, f.cz);
+        plane.receiveShadow = true;
+        scene.add(plane);
+      });
+
+      // ----- outer glass walls -----
+      const postsX = [-EDGE, -5.4, -1.8, 1.8, 5.4, EDGE];
+      const postsZ = [-EDGE, -5.4, -1.8, 1.8, 5.4, EDGE];
+
+      function addPost(x, z) {
+        const p = new THREE.Mesh(new RoundedBoxGeometry(0.16, 2.65, 0.16, 2, 0.03), woodMat);
+        p.position.set(x, 1.325, z);
+        p.castShadow = true;
+        scene.add(p);
+      }
+
+      function addGlass(x1, z1, x2, z2) {
+        const len = Math.hypot(x2 - x1, z2 - z1);
+        if (len < 0.1) return;
+        const pane = new THREE.Mesh(new THREE.BoxGeometry(len, 2.25, 0.03), glassMat);
+        pane.position.set((x1 + x2) / 2, 1.45, (z1 + z2) / 2);
+        pane.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
+        scene.add(pane);
+        const sill = new THREE.Mesh(new RoundedBoxGeometry(len, 0.34, 0.14, 2, 0.03), woodDark);
+        sill.position.set((x1 + x2) / 2, 0.2, (z1 + z2) / 2);
+        sill.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
+        sill.castShadow = true;
+        scene.add(sill);
+      }
+
+      // perimeter: glass with wooden frames
+      postsX.forEach((x) => { addPost(x, -EDGE); addPost(x, EDGE); });
+      postsZ.forEach((z) => { addPost(-EDGE, z); addPost(EDGE, z); });
+      for (let i = 0; i < postsX.length - 1; i++) {
+        addGlass(postsX[i], -EDGE, postsX[i + 1], -EDGE);
+        addGlass(postsX[i], EDGE, postsX[i + 1], EDGE);
+      }
+      for (let i = 0; i < postsZ.length - 1; i++) {
+        addGlass(-EDGE, postsZ[i], -EDGE, postsZ[i + 1]);
+        addGlass(EDGE, postsZ[i], EDGE, postsZ[i + 1]);
+      }
+
+      // top beams
+      [[0, -EDGE, 20.4, 0.18, 0.2], [0, EDGE, 20.4, 0.18, 0.2]].forEach(([x, z, w2, h2, d2]) => {
+        const beam = new THREE.Mesh(new RoundedBoxGeometry(w2, h2, d2, 2, 0.04), woodMat);
+        beam.position.set(x, 2.68, z);
+        beam.castShadow = true;
+        scene.add(beam);
+      });
+      [[-EDGE, 0], [EDGE, 0]].forEach(([x, z]) => {
+        const beam = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.18, 20.4, 2, 0.04), woodMat);
+        beam.position.set(x, 2.68, z);
+        beam.castShadow = true;
+        scene.add(beam);
+      });
+
+      // ----- interior glass partitions with doors -----
+      function partition(axis, doorCenters) {
+        // axis 'x': wall at x=0 running along z ; axis 'z': wall at z=0 running along x
+        const segments = [];
+        const spans = [[-EDGE, -5.4], [-3.8, 3.8], [5.4, EDGE]];
+        spans.forEach(([a, b]) => segments.push([a, b]));
+
+        segments.forEach(([a, b]) => {
+          if (axis === "x") addGlass(0, a, 0, b);
+          else addGlass(a, 0, b, 0);
+        });
+
+        // wall posts at segment ends
+        const pts = [-EDGE, -5.4, -3.8, 3.8, 5.4, EDGE];
+        pts.forEach((p) => {
+          if (axis === "x") addPost(0, p);
+          else addPost(p, 0);
+        });
+
+        // top beams over partitions
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          const len = b - a;
+          const beam = new THREE.Mesh(new RoundedBoxGeometry(axis === "x" ? 0.16 : len, 0.14, axis === "x" ? len : 0.16, 2, 0.03), woodMat);
+          if (axis === "x") beam.position.set(0, 2.56, (a + b) / 2);
+          else beam.position.set((a + b) / 2, 2.56, 0);
+          beam.castShadow = true;
+          scene.add(beam);
+        }
+
+        // open glass door leaves at the gaps around ±4.6
+        doorCenters.forEach((c) => {
+          const leaf = new THREE.Group();
+          const frame = new THREE.Mesh(new RoundedBoxGeometry(1.5, 2.1, 0.06, 2, 0.03), woodMat);
+          frame.position.set(0.75, 0, 0);
+          const pane = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.9, 0.02), glassMat);
+          pane.position.set(0.75, 0, 0);
+          leaf.add(frame, pane);
+          leaf.position.y = 1.15;
+          if (axis === "x") {
+            leaf.position.set(0, 1.15, c - 0.8);
+            leaf.rotation.y = -0.85;
+          } else {
+            leaf.position.set(c - 0.8, 1.15, 0);
+            leaf.rotation.y = -0.85 + Math.PI / 2;
+          }
+          scene.add(leaf);
+        });
+      }
+
+      partition("x", [-4.6, 4.6]);
+      partition("z", [-4.6, 4.6]);
+
+      // entrance mat + small lobby sign at the front
+      const mat = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), smat(0xcdb896, 0.95));
+      mat.rotation.x = -Math.PI / 2;
+      mat.position.set(0, 0.014, 8.2);
+      scene.add(mat);
+
+      // ---------- furniture ----------
+      buildMeetingRoom();
+      buildCommandRoom();
+      buildArchiveRoom();
+      buildLounge();
+    }
+
+    function buildMeetingRoom() {
+      const wood = smat(0xa97544, 0.62);
+      const woodLight = smat(0xbf8b56, 0.6);
+      const chairMat = smat(0x3c3a38, 0.72);
+
+      // round table
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.09, 48), wood);
+      top.position.set(-4.6, 0.76, -5.2);
+      top.castShadow = true;
+      top.receiveShadow = true;
+      scene.add(top);
+
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.72, 24), woodLight);
+      leg.position.set(-4.6, 0.36, -5.2);
+      leg.castShadow = true;
+      scene.add(leg);
+
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.6, 0.06, 32), woodLight);
+      foot.position.set(-4.6, 0.03, -5.2);
+      scene.add(foot);
+
+      // papers + small plant on table
+      const paper = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.012, 0.3), smat(0xfdfaf2, 0.9));
+      paper.position.set(-5.2, 0.815, -5.0);
+      paper.rotation.y = 0.3;
+      scene.add(paper);
+
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.11, 16), smat(0xf3ece1, 0.8));
+      cup.position.set(-3.9, 0.86, -5.4);
+      scene.add(cup);
+
+      // chairs around table
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2 + 0.4;
+        addChair(-4.6 + Math.cos(a) * 2.05, -5.2 + Math.sin(a) * 2.05, -a + Math.PI / 2, chairMat);
+      }
+
+      // whiteboard / screen on back wall
+      const frame = new THREE.Mesh(new RoundedBoxGeometry(3.3, 1.7, 0.1, 2, 0.04), woodLight);
+      frame.position.set(-4.6, 1.75, -8.85);
+      frame.castShadow = true;
+      scene.add(frame);
+      const board = new THREE.Mesh(new THREE.PlaneGeometry(3.05, 1.45), smat(0xfcfaf5, 0.95));
+      board.position.set(-4.6, 1.75, -8.79);
+      scene.add(board);
+
+      // corner plant
+      addPlant(-7.9, -8.2, 0.9);
+      addPlant(-1.4, -8.2, 0.7);
+
+      // sideboard
+      const side = new THREE.Mesh(new RoundedBoxGeometry(1.6, 0.85, 0.45, 2, 0.05), wood);
+      side.position.set(-2.0, 0.43, -8.7);
+      side.castShadow = true;
+      scene.add(side);
+    }
+
+    function addChair(x, z, rotY, mat) {
+      const g = new THREE.Group();
+      const seat = new THREE.Mesh(new RoundedBoxGeometry(0.52, 0.09, 0.52, 2, 0.04), mat);
+      seat.position.y = 0.45;
+      seat.castShadow = true;
+      g.add(seat);
+      const back = new THREE.Mesh(new RoundedBoxGeometry(0.52, 0.56, 0.09, 2, 0.04), mat);
+      back.position.set(0, 0.72, -0.22);
+      back.castShadow = true;
+      g.add(back);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.4, 12), smat(0x4a4744, 0.5));
+      pole.position.y = 0.22;
+      g.add(pole);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.05, 20), smat(0x3a3734, 0.55));
+      base.position.y = 0.03;
+      g.add(base);
+      g.position.set(x, 0, z);
+      g.rotation.y = rotY;
+      scene.add(g);
+      return g;
+    }
+
+    function buildCommandRoom() {
+      const deskMat = smat(0xb0824f, 0.62);
+      const dark = smat(0x2b2f33, 0.6);
+
+      // desk run along back wall
+      const desk = new THREE.Mesh(new RoundedBoxGeometry(7.4, 0.1, 1.05, 2, 0.03), deskMat);
+      desk.position.set(4.6, 0.74, -6.6);
+      desk.castShadow = true;
+      desk.receiveShadow = true;
+      scene.add(desk);
+
+      for (let i = 0; i < 4; i++) {
+        const leg = new THREE.Mesh(new RoundedBoxGeometry(0.09, 0.74, 0.95, 2, 0.02), smat(0x8e6a43, 0.65));
+        leg.position.set(1.6 + i * 2.0, 0.37, -6.6);
+        scene.add(leg);
+      }
+
+      // monitor wall (2 rows)
+      for (let row = 0; row < 2; row++) {
+        for (let col = 0; col < 4; col++) {
+          const m = makeMonitor(1.42, 0.78, row === 0 ? 0x2f7ea8 : 0x3c93b8);
+          m.position.set(1.6 + col * 1.72, 1.62 + row * 0.92, -8.82);
+          scene.add(m);
+        }
+      }
+
+      // desk monitors
+      [2.2, 4.6, 7.0].forEach((x) => {
+        const m = makeMonitor(0.8, 0.48, 0x2a6f9a);
+        m.position.set(x, 1.02, -7.05);
+        scene.add(m);
+        const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.2, 10), dark);
+        stand.position.set(x, 0.87, -7.08);
+        scene.add(stand);
+      });
+
+      // office chairs (behind the staff, who stand at the desk)
+      [2.1, 4.3, 6.5].forEach((x) => addChair(x, -5.12, Math.PI, smat(0x36393d, 0.72)));
+
+      // small cabinets + plant
+      const cab = new THREE.Mesh(new RoundedBoxGeometry(1.2, 0.9, 0.6, 2, 0.04), smat(0xa3784a, 0.66));
+      cab.position.set(8.2, 0.45, -7.8);
+      cab.castShadow = true;
+      scene.add(cab);
+      addPlant(1.1, -8.3, 0.85);
+    }
+
+    function makeMonitor(w, h, glow) {
+      const g = new THREE.Group();
+      const bezel = new THREE.Mesh(new RoundedBoxGeometry(w + 0.07, h + 0.07, 0.06, 2, 0.02), smat(0x23262a, 0.5));
+      g.add(bezel);
+      const screen = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshStandardMaterial({ color: 0x10262f, emissive: glow, emissiveIntensity: 0.75, roughness: 0.35, metalness: 0 })
+      );
+      screen.position.z = 0.032;
+      g.add(screen);
+      // tiny data bars
+      for (let i = 0; i < 3; i++) {
+        const bar = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.2, h * 0.06), new THREE.MeshBasicMaterial({ color: 0xbfefff, transparent: true, opacity: 0.5 }));
+        bar.position.set(-w * 0.3 + i * w * 0.28, h * 0.28, 0.035);
+        g.add(bar);
+      }
+      return g;
+    }
+
+    function buildArchiveRoom() {
+      const wood = smat(0x8d6740, 0.66);
+
+      // bookshelf along the left wall
+      const shelf = new THREE.Group();
+      const back = new THREE.Mesh(new RoundedBoxGeometry(0.12, 2.1, 4.6, 2, 0.03), smat(0x7d5a38, 0.68));
+      back.position.set(-0.22, 1.05, 0);
+      shelf.add(back);
+      for (let i = 0; i < 5; i++) {
+        const board = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.07, 4.6, 2, 0.02), wood);
+        board.position.set(0, 0.12 + i * 0.48, 0);
+        board.castShadow = true;
+        shelf.add(board);
+      }
+      // books
+      const bookColors = [0xd9c6a2, 0x9c6b4b, 0x6f8672, 0xc0925c, 0x5f7186, 0xb2775f];
+      for (let row = 0; row < 4; row++) {
+        let z = -2.15;
+        while (z < 2.1) {
+          const bw = 0.08 + Math.random() * 0.1;
+          const bh = 0.26 + Math.random() * 0.12;
+          const b = new THREE.Mesh(
+            new THREE.BoxGeometry(0.32, bh, bw),
+            smat(bookColors[Math.floor(Math.random() * bookColors.length)], 0.8)
+          );
+          b.position.set(0.02, 0.16 + row * 0.48 + bh / 2, z + bw / 2);
+          shelf.add(b);
+          z += bw + 0.02;
+        }
+      }
+      shelf.position.set(-8.45, 0, 3.2);
+      scene.add(shelf);
+
+      // server rack near the partition
+      const rack = new THREE.Group();
+      const body = new THREE.Mesh(new RoundedBoxGeometry(0.85, 1.75, 0.75, 2, 0.04), smat(0x33363b, 0.55));
+      body.position.y = 0.88;
+      body.castShadow = true;
+      rack.add(body);
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 3; c++) {
+          const led = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.05, 0.05),
+            new THREE.MeshBasicMaterial({ color: c === 1 ? 0x8ef0a8 : 0x6fd0f0 })
+          );
+          led.position.set(-0.24 + c * 0.24, 1.5 - r * 0.22, 0.39);
+          rack.add(led);
+        }
+      }
+      rack.position.set(-1.5, 0, 1.9);
+      rack.rotation.y = -0.28;
+      scene.add(rack);
+
+      // desk + monitor
+      const desk = new THREE.Mesh(new RoundedBoxGeometry(3.0, 0.1, 1.0, 2, 0.03), smat(0xa87c4c, 0.62));
+      desk.position.set(-4.2, 0.73, 6.3);
+      desk.castShadow = true;
+      desk.receiveShadow = true;
+      scene.add(desk);
+      [-5.5, -2.9].forEach((x) => {
+        const leg = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.72, 0.9, 2, 0.02), smat(0x8e6a43, 0.65));
+        leg.position.set(x, 0.36, 6.3);
+        scene.add(leg);
+      });
+      const monitor = makeMonitor(0.95, 0.56, 0x2a6f9a);
+      monitor.position.set(-3.7, 1.12, 6.55);
+      monitor.rotation.y = Math.PI;
+      scene.add(monitor);
+      addChair(-5.2, 5.3, -0.35, smat(0x3c3a38, 0.72));
+
+      const box = new THREE.Mesh(new RoundedBoxGeometry(0.45, 0.3, 0.35, 2, 0.03), smat(0xc8ab7c, 0.8));
+      box.position.set(-5.0, 0.92, 6.2);
+      scene.add(box);
+
+      addPlant(-7.9, 6.6, 0.8);
+      addPlant(-1.2, 8.1, 0.65);
+    }
+
+    function buildLounge() {
+      // rug
+      const rug = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.8), smat(0xf3ebd9, 0.98));
+      rug.rotation.x = -Math.PI / 2;
+      rug.position.set(4.6, 0.016, 4.4);
+      rug.receiveShadow = true;
+      scene.add(rug);
+
+      // sofa
+      const sage = smat(0x93ae90, 0.78);
+      const sageLight = smat(0xa9c1a5, 0.8);
+      const sofa = new THREE.Group();
+      const base = new THREE.Mesh(new RoundedBoxGeometry(3.5, 0.42, 1.05, 3, 0.1), sage);
+      base.position.set(0, 0.34, 0);
+      base.castShadow = true;
+      base.receiveShadow = true;
+      sofa.add(base);
+      const back = new THREE.Mesh(new RoundedBoxGeometry(3.5, 0.72, 0.3, 3, 0.1), sage);
+      back.position.set(0, 0.72, 0.38);
+      back.castShadow = true;
+      sofa.add(back);
+      [-1, 1].forEach((sx) => {
+        const arm = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.6, 1.05, 3, 0.1), sage);
+        arm.position.set(sx * 1.6, 0.56, 0);
+        arm.castShadow = true;
+        sofa.add(arm);
+      });
+      [-0.78, 0.78].forEach((x) => {
+        const cushion = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.2, 0.92, 2, 0.08), sageLight);
+        cushion.position.set(x, 0.58, -0.02);
+        sofa.add(cushion);
+      });
+      const pillow = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.42, 0.16, 2, 0.07), smat(0xf2e7cf, 0.9));
+      pillow.position.set(-1.15, 0.78, 0.2);
+      pillow.rotation.z = 0.16;
+      sofa.add(pillow);
+      sofa.position.set(4.6, 0, 7.0);
+      sofa.rotation.y = Math.PI;
+      scene.add(sofa);
+
+      // coffee table
+      const tableTop = new THREE.Mesh(new RoundedBoxGeometry(2.0, 0.1, 0.95, 2, 0.04), smat(0xa97544, 0.62));
+      tableTop.position.set(4.6, 0.42, 4.5);
+      tableTop.castShadow = true;
+      tableTop.receiveShadow = true;
+      scene.add(tableTop);
+      [[-0.85, -0.35], [0.85, -0.35], [-0.85, 0.35], [0.85, 0.35]].forEach(([dx, dz]) => {
+        const l = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.4, 10), smat(0x8e6a43, 0.65));
+        l.position.set(4.6 + dx, 0.2, 4.5 + dz);
+        scene.add(l);
+      });
+      const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 24), smat(0xe8dcc4, 0.7));
+      tray.position.set(4.3, 0.49, 4.45);
+      scene.add(tray);
+      [[-0.11, 0], [0.11, 0.05]].forEach(([dx]) => {
+        const c = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.09, 14), smat(0xfdf7ee, 0.8));
+        c.position.set(4.3 + dx, 0.55, 4.45);
+        scene.add(c);
+      });
+
+      // armchair
+      const chair = new THREE.Group();
+      const cbase = new THREE.Mesh(new RoundedBoxGeometry(1.1, 0.4, 1.0, 3, 0.1), sage);
+      cbase.position.y = 0.34;
+      cbase.castShadow = true;
+      chair.add(cbase);
+      const cback = new THREE.Mesh(new RoundedBoxGeometry(1.1, 0.7, 0.26, 3, 0.1), sage);
+      cback.position.set(0, 0.7, 0.36);
+      chair.add(cback);
+      [-1, 1].forEach((sx) => {
+        const arm = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.5, 1.0, 3, 0.08), sage);
+        arm.position.set(sx * 0.5, 0.55, 0);
+        chair.add(arm);
+      });
+      chair.position.set(7.3, 0, 5.0);
+      chair.rotation.y = -Math.PI / 2;
+      scene.add(chair);
+
+      // floor lamp
+      addFloorLamp(1.5, 6.9);
+
+      // plants
+      addPlant(7.9, 7.7, 1.15);
+      addPlant(1.5, 2.6, 0.7);
+      addPlant(8.2, 3.4, 0.6);
+
+      // console + wall art
+      const console = new THREE.Mesh(new RoundedBoxGeometry(1.9, 0.75, 0.42, 2, 0.05), smat(0xa97544, 0.64));
+      console.position.set(4.6, 0.38, 8.75);
+      console.castShadow = true;
+      scene.add(console);
+      const art = new THREE.Mesh(new RoundedBoxGeometry(1.9, 1.0, 0.08, 2, 0.03), smat(0xe6d6b8, 0.85));
+      art.position.set(4.6, 1.9, 8.88);
+      scene.add(art);
+      const artInner = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 0.74), smat(0xb9c6a8, 0.9));
+      artInner.position.set(4.6, 1.9, 8.83);
+      scene.add(artInner);
+    }
+
+    function addFloorLamp(x, z) {
+      const g = new THREE.Group();
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.06, 24), smat(0x6d5a45, 0.6));
+      foot.position.y = 0.03;
+      g.add(foot);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.5, 12), smat(0x8a7357, 0.5));
+      pole.position.y = 0.78;
+      g.add(pole);
+      const shade = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.24, 0.34, 0.34, 24, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0xfff0d2, emissive: 0xffcf94, emissiveIntensity: 0.95, roughness: 0.7, side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
+      );
+      shade.position.y = 1.55;
+      g.add(shade);
+
+      const bulb = new THREE.PointLight(0xffcf9a, 9, 7.5, 2);
+      bulb.position.set(0, 1.5, 0);
+      g.add(bulb);
+
+      g.position.set(x, 0, z);
+      scene.add(g);
+      return g;
+    }
+
+    function addPlant(x, z, scale = 1) {
+      const g = new THREE.Group();
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.36, 18), smat(0xd9c3a8, 0.85));
+      pot.position.y = 0.18;
+      pot.castShadow = true;
+      g.add(pot);
+      const leafMat = smat(0x6f9c6b, 0.75);
+      const leafMat2 = smat(0x5b8a5c, 0.78);
+      const leaves = [
+        [0, 0.62, 0, 0.34, leafMat],
+        [0.17, 0.85, 0.06, 0.26, leafMat2],
+        [-0.16, 0.8, -0.05, 0.24, leafMat],
+        [0.05, 1.02, -0.1, 0.2, leafMat2],
+        [-0.03, 0.72, 0.16, 0.2, leafMat]
+      ];
+      leaves.forEach(([lx, ly, lz, r, m]) => {
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), m);
+        leaf.scale.set(1, 1.25, 1);
+        leaf.position.set(lx, ly, lz);
+        leaf.castShadow = true;
+        g.add(leaf);
+      });
+      g.scale.setScalar(scale);
+      g.position.set(x, 0, z);
+      scene.add(g);
+      return g;
+    }
+
+    // ---------- animals ----------
+    function buildAnimal(cfg) {
+      const g = new THREE.Group();
+      const fur = smat(cfg.fur, 0.6);
+      const furLight = smat(cfg.belly || 0xfff8ee, 0.68);
+      const suit = smat(cfg.suit, 0.58);
+      const accent = smat(cfg.accent, 0.5);
+      const dark = smat(0x302a26, 0.45);
+      const inner = smat(cfg.earInner || 0xf0bfb7, 0.7);
+
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.235, 24, 18), suit);
+      body.scale.set(1, 1.25, 0.92);
+      body.position.y = 0.46;
+      body.castShadow = true;
+      g.add(body);
+
+      // tie + collar
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.17, 0.02), accent);
+      tie.position.set(0, 0.47, 0.206);
+      g.add(tie);
+      const knot = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.05, 0.026), accent);
+      knot.position.set(0, 0.565, 0.206);
+      g.add(knot);
+      [-1, 1].forEach((sx) => {
+        const collar = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.035, 0.02), smat(0xfdfbf7, 0.75));
+        collar.position.set(sx * 0.045, 0.567, 0.199);
+        collar.rotation.z = -sx * 0.55;
+        g.add(collar);
+      });
+
+      const head = new THREE.Group();
+      head.position.set(0, 0.855, 0);
+      g.add(head);
+
+      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.215, 26, 20), fur);
+      skull.castShadow = true;
+      head.add(skull);
+
+      // ears
+      const kind = cfg.kind;
+      const earColor = smat(cfg.earColor || cfg.fur, 0.65);
+      if (kind === "rabbit") {
+        [-1, 1].forEach((sx) => {
+          const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.17, 6, 12), fur);
+          ear.position.set(sx * 0.083, 0.245, -0.01);
+          ear.rotation.z = -sx * 0.16;
+          ear.castShadow = true;
+          head.add(ear);
+          const ie = new THREE.Mesh(new THREE.CapsuleGeometry(0.027, 0.12, 6, 10), inner);
+          ie.position.set(sx * 0.083, 0.245, 0.035);
+          ie.rotation.z = -sx * 0.16;
+          head.add(ie);
+        });
+      } else if (kind === "fox" || kind === "shiba" || kind === "cat") {
+        [-1, 1].forEach((sx) => {
+          const ear = new THREE.Mesh(new THREE.ConeGeometry(0.088, 0.21, 16), fur);
+          ear.position.set(sx * 0.125, 0.22, 0.0);
+          ear.rotation.z = -sx * 0.32;
+          ear.castShadow = true;
+          head.add(ear);
+          const ie = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.13, 12), kind === "cat" ? inner : furLight);
+          ie.position.set(sx * 0.122, 0.208, 0.045);
+          ie.rotation.z = -sx * 0.32;
+          head.add(ie);
+        });
+      } else if (kind === "bear" || kind === "panda" || kind === "hamster" || kind === "otter") {
+        [-1, 1].forEach((sx) => {
+          const ear = new THREE.Mesh(new THREE.SphereGeometry(0.078, 16, 12), earColor);
+          ear.scale.set(1, 1, 0.62);
+          ear.position.set(sx * 0.155, 0.19, -0.02);
+          ear.castShadow = true;
+          head.add(ear);
+          const ie = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 10), inner);
+          ie.scale.set(1, 1, 0.3);
+          ie.position.set(sx * 0.155, 0.19, 0.03);
+          head.add(ie);
+        });
+      } else if (kind === "chick") {
+        for (let i = -1; i < 2; i++) {
+          const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.1, 8), fur);
+          tuft.position.set(i * 0.042, 0.225, 0.0);
+          tuft.rotation.z = i * 0.36;
+          head.add(tuft);
+        }
+      } else if (kind === "hedgehog") {
+        for (let r = 0; r < 3; r++) {
+          const phi = 0.55 + r * 0.38;
+          const count = 8 + r * 2;
+          for (let i = 0; i < count; i++) {
+            const theta = (i / count) * Math.PI * 2;
+            const dir = new THREE.Vector3(Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta));
+            if (dir.z > 0.35) continue;
+            const spike = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.15, 7), smat(0x6b4a34, 0.86));
+            spike.position.copy(dir.clone().multiplyScalar(0.2));
+            spike.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+            head.add(spike);
+          }
+        }
+      }
+
+      // muzzle
+      const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.095, 20, 16), furLight);
+      muzzle.scale.set(1.28, 0.85, 0.95);
+      muzzle.position.set(0, -0.045, 0.168);
+      head.add(muzzle);
+
+      if (kind === "chick") {
+        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.1, 12), smat(0xe8a33c, 0.6));
+        beak.rotation.x = Math.PI / 2;
+        beak.position.set(0, -0.03, 0.25);
+        head.add(beak);
+      } else {
+        const nose = new THREE.Mesh(new THREE.SphereGeometry(0.031, 12, 10), dark);
+        nose.position.set(0, -0.02, 0.252);
+        head.add(nose);
+      }
+
+      // panda eye patch
+      if (cfg.patch) {
+        [-1, 1].forEach((sx) => {
+          const patch = new THREE.Mesh(new THREE.SphereGeometry(0.062, 16, 12), smat(0x2f2b29, 0.55));
+          patch.scale.set(1, 1.15, 0.4);
+          patch.position.set(sx * 0.078, 0.025, 0.176);
+          head.add(patch);
+        });
+      }
+
+      // eyes
+      [-1, 1].forEach((sx) => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.037, 14, 12), dark);
+        eye.position.set(sx * 0.078, 0.035, 0.19);
+        head.add(eye);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 8), smat(0xffffff, 0.25));
+        glint.position.set(sx * 0.078 + 0.012, 0.052, 0.215);
+        head.add(glint);
+        const blush = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 10), smat(0xf0ada2, 0.85));
+        blush.scale.set(1, 0.6, 0.32);
+        blush.position.set(sx * 0.142, -0.055, 0.135);
+        head.add(blush);
+      });
+
+      // arms
+      const arms = {};
+      [-1, 1].forEach((sx) => {
+        const arm = new THREE.Group();
+        arm.position.set(sx * 0.235, 0.56, 0.03);
+        const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.1, 5, 10), suit);
+        upper.position.y = -0.065;
+        upper.rotation.z = sx * 0.22;
+        upper.castShadow = true;
+        arm.add(upper);
+        const paw = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), fur);
+        paw.position.set(sx * 0.02, -0.13, 0.01);
+        arm.add(paw);
+        g.add(arm);
+        arms[sx === -1 ? "L" : "R"] = arm;
+      });
+
+      // legs
+      [-1, 1].forEach((sx) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.16, 10), smat(0x3a332c, 0.6));
+        leg.position.set(sx * 0.09, 0.1, 0.01);
+        g.add(leg);
+        const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.066, 12, 10), dark);
+        shoe.scale.set(1, 0.72, 1.35);
+        shoe.position.set(sx * 0.09, 0.045, 0.045);
+        shoe.castShadow = true;
+        g.add(shoe);
+      });
+
+      // tail
+      if (cfg.tail === "bushy") {
+        const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.26, 6, 12), fur);
+        tail.position.set(0.02, 0.4, -0.27);
+        tail.rotation.x = -0.85;
+        tail.rotation.z = 0.2;
+        tail.castShadow = true;
+        g.add(tail);
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), furLight);
+        tip.position.set(0.03, 0.53, -0.36);
+        g.add(tip);
+      } else if (cfg.tail === "curl") {
+        const tail = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.036, 10, 20, Math.PI * 1.5), fur);
+        tail.position.set(0.0, 0.52, -0.23);
+        tail.rotation.set(0.5, 0.3, 0.4);
+        g.add(tail);
+      } else if (cfg.tail === "slim") {
+        const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.3, 5, 10), fur);
+        tail.position.set(0.1, 0.35, -0.24);
+        tail.rotation.set(-0.7, 0, -0.5);
+        g.add(tail);
+      } else if (cfg.tail === "thick") {
+        const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.22, 6, 12), fur);
+        tail.position.set(0, 0.28, -0.28);
+        tail.rotation.x = -1.1;
+        tail.castShadow = true;
+        g.add(tail);
+      } else if (cfg.tail === "puff") {
+        const tail = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), fur);
+        tail.position.set(0, 0.36, -0.23);
+        g.add(tail);
+      } else {
+        const tail = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), fur);
+        tail.position.set(0, 0.32, -0.22);
+        g.add(tail);
+      }
+
+      g.scale.setScalar(1.16);
+      g.position.set(cfg.x, 0, cfg.z);
+      if (typeof cfg.rot === "number") g.rotation.y = cfg.rot;
+
+      g.userData = {
+        staffId: cfg.id,
+        anim: cfg.anim,
+        phase: cfg.phase || 0,
+        speed: cfg.speed || 0.4,
+        path: cfg.path || null,
+        baseRot: typeof cfg.rot === "number" ? cfg.rot : 0,
+        head,
+        body,
+        arms,
+        walkT: 0
+      };
+      return g;
+    }
+
+    function makeSelectionRing() {
+      const group = new THREE.Group();
+      const inner = new THREE.Mesh(
+        new THREE.RingGeometry(0.33, 0.42, 48),
+        new THREE.MeshBasicMaterial({ color: 0x4c7f63, transparent: true, opacity: 0.95, side: THREE.DoubleSide })
+      );
+      inner.rotation.x = -Math.PI / 2;
+      const outer = new THREE.Mesh(
+        new THREE.RingGeometry(0.47, 0.53, 48),
+        new THREE.MeshBasicMaterial({ color: 0x74b391, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+      );
+      outer.rotation.x = -Math.PI / 2;
+      outer.position.y = 0.002;
+      group.add(inner, outer);
+      group.position.y = 0.03;
+      group.userData.outer = outer;
+      return group;
+    }
+
+    // ---------- selection ----------
+    function applySelection(id) {
+      selectedId = id;
+      const animal = animals.find((a) => a.userData.staffId === id) || animals[0];
+      if (animal && ringGroup) {
+        ringGroup.position.set(animal.position.x, 0.03, animal.position.z);
+        ringGroup.visible = true;
+      }
+      document.querySelectorAll(".chip3d").forEach((c) => c.classList.remove("active"));
+      const spec = ANIMAL_SPECS.find((a) => a.id === id);
+      if (spec) {
+        const chip = document.querySelector(`.chip3d[data-room="${roomOfAnimal(id)}"]`);
+        if (chip) chip.classList.add("active");
+      }
+    }
+
+    function roomOfAnimal(id) {
+      const s = ANIMAL_SPECS.find((a) => a.id === id);
+      if (!s) return null;
+      if (s.x < 0 && s.z < 0) return "meeting";
+      if (s.x > 0 && s.z < 0) return "command";
+      if (s.x < 0 && s.z > 0) return "archive";
+      return "lounge";
+    }
+
+    // ---------- room chips ----------
+    function buildChips() {
+      chipsLayer.innerHTML = "";
+      ROOM_LABELS.forEach((r) => {
+        const b = document.createElement("button");
+        b.className = "chip3d";
+        b.dataset.room = r.id;
+        b.innerHTML = `<span class="dot ${r.dot}"></span>${r.name}`;
+        b.addEventListener("click", () => {
+          const first = ANIMAL_SPECS.find((a) => roomOfAnimal(a.id) === r.id);
+          if (first) window.selectStaff(first.id);
+        });
+        chipsLayer.appendChild(b);
+        r.el = b;
+      });
+    }
+
+    function updateRoomChips() {
+      if (!stageRect) stageRect = stage.getBoundingClientRect();
+      const w = stageRect.width, h = stageRect.height;
+      ROOM_LABELS.forEach((r) => {
+        if (!r.el) return;
+        tmpVec.set(r.cx, 3.35, r.cz).project(camera);
+        const x = (tmpVec.x * 0.5 + 0.5) * w;
+        const y = (-tmpVec.y * 0.5 + 0.5) * h;
+        const visible = tmpVec.z < 1 && x > -60 && x < w + 60 && y > -40 && y < h + 40;
+        r.el.style.opacity = visible ? "1" : "0";
+        r.el.style.pointerEvents = visible ? "auto" : "none";
+        r.el.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+      });
+    }
+
+    // ---------- picking ----------
+    function bindPicking() {
+      const el = renderer.domElement;
+      let down = null;
+
+      el.addEventListener("pointerdown", (e) => {
+        down = { x: e.clientX, y: e.clientY, t: performance.now() };
+      });
+
+      el.addEventListener("pointercancel", () => { down = null; });
+
+      el.addEventListener("pointerup", (e) => {
+        if (!down) return;
+        const dx = e.clientX - down.x;
+        const dy = e.clientY - down.y;
+        const dist = Math.hypot(dx, dy);
+        const dt = performance.now() - down.t;
+        down = null;
+        if (dist > 9 || dt > 700) return;
+
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(animalRoots, true);
+        if (!hits.length) return;
+        let obj = hits[0].object;
+        while (obj && !obj.userData.staffId) obj = obj.parent;
+        if (!obj) return;
+
+        const id = obj.userData.staffId;
+        window.selectStaff(id);
+        revealWorkspace();
+      });
+
+      el.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(animalRoots, true);
+        el.style.cursor = hits.length ? "pointer" : "grab";
+      });
+    }
+
+    function revealWorkspace() {
+      const card = document.getElementById("workspace-card");
+      const rect = card.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (rect.bottom < 80 || rect.top > vh - 40) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    // ---------- animation ----------
+    function lerpAngle(a, b, t) {
+      let d = (b - a) % (Math.PI * 2);
+      if (d > Math.PI) d -= Math.PI * 2;
+      if (d < -Math.PI) d += Math.PI * 2;
+      return a + d * t;
+    }
+
+    function animate() {
+      rafId = requestAnimationFrame(animate);
+      if (!running || !renderer) return;
+
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      animals.forEach((a) => {
+        const u = a.userData;
+        const ph = u.phase;
+
+        if (u.anim === "walk" && u.path) {
+          u.walkT += dt * u.speed;
+          const cycle = u.walkT % 2;
+          const seg = cycle < 1 ? cycle : 2 - cycle;
+          const dir = cycle < 1 ? 1 : -1;
+          const [p0, p1] = u.path;
+          a.position.x = p0[0] + (p1[0] - p0[0]) * seg;
+          a.position.z = p0[1] + (p1[1] - p0[1]) * seg;
+          const targetRot = Math.atan2((p1[0] - p0[0]) * dir, (p1[1] - p0[1]) * dir);
+          a.rotation.y = lerpAngle(a.rotation.y, targetRot, 0.09);
+          a.position.y = Math.abs(Math.sin(t * 7.2 + ph)) * 0.045;
+          u.head.rotation.z = Math.sin(t * 7.2 + ph) * 0.06;
+          u.head.rotation.y = Math.sin(t * 2.6 + ph) * 0.14;
+          u.head.rotation.x = Math.sin(t * 3.4 + ph) * 0.05;
+          u.arms.L.rotation.x = Math.sin(t * 7.2 + ph) * 0.3;
+          u.arms.R.rotation.x = Math.sin(t * 7.2 + ph + Math.PI) * 0.3;
+        } else {
+          a.position.y = 0;
+          a.rotation.y = u.baseRot + Math.sin(t * 0.42 + ph) * 0.1;
+          u.head.rotation.y = Math.sin(t * 0.85 + ph) * 0.24;
+          u.head.rotation.x = Math.sin(t * 1.25 + ph) * 0.075 + (u.anim === "type" ? 0.06 : 0);
+          u.head.rotation.z = Math.sin(t * 0.65 + ph) * 0.045;
+          if (u.anim === "type") {
+            u.arms.L.rotation.x = Math.sin(t * 6.2 + ph) * 0.22;
+            u.arms.R.rotation.x = Math.sin(t * 6.2 + ph + 1.5) * 0.22;
+            u.arms.L.rotation.z = Math.sin(t * 3.1 + ph) * 0.05;
+          } else {
+            u.arms.L.rotation.x = Math.sin(t * 0.9 + ph) * 0.08;
+            u.arms.R.rotation.x = Math.sin(t * 0.9 + ph + 1) * 0.08;
+          }
+        }
+        u.body.scale.y = 1.25 + Math.sin(t * 1.7 + ph) * 0.012;
+      });
+
+      // selection ring follows its animal
+      const sel = animals.find((a2) => a2.userData.staffId === selectedId);
+      if (sel && ringGroup) {
+        ringGroup.position.x += (sel.position.x - ringGroup.position.x) * 0.2;
+        ringGroup.position.z += (sel.position.z - ringGroup.position.z) * 0.2;
+        const pulse = 1 + Math.sin(t * 3.2) * 0.07;
+        ringGroup.userData.outer.scale.setScalar(pulse);
+        ringGroup.rotation.y = t * 0.6;
+      }
+
+      controls.update();
+      updateRoomChips();
+      renderer.render(scene, camera);
+    }
+
+    // ---------- lifecycle ----------
+    function ensureInit() {
+      if (inited) return true;
+      try {
+        initScene();
+        ANIMAL_SPECS.forEach((cfg) => {
+          const a = buildAnimal(cfg);
+          animals.push(a);
+          animalRoots.push(a);
+          scene.add(a);
+        });
+        applySelection(selectedId);
+        loader.classList.add("done");
+        window.__leon3dReady = true;
+        return true;
+      } catch (err) {
+        loader.classList.add("error");
+        loader.innerHTML = `<div>3D 뷰를 여는 중 문제가 생겼어요.</div><div class="loader-sub">${String(err && err.message ? err.message : err)}</div><div class="loader-sub">일러스트 뷰는 그대로 볼 수 있어요.</div>`;
+        window.__leon3dError = String(err && err.message ? err.message : err);
+        console.error("[leon-office] 3D init failed", err);
+        return false;
+      }
+    }
+
+    function startLoop() {
+      if (!inited) return;
+      running = true;
+      clock.getDelta();
+      if (rafId === null) animate();
+    }
+
+    function stopLoop() {
+      running = false;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    document.addEventListener("leon:mode", (e) => {
+      const is3d = e.detail.mode === "3d";
+      if (is3d) {
+        if (!ensureInit()) return;
+        requestAnimationFrame(() => {
+          const r = stage.getBoundingClientRect();
+          stageRect = r;
+          renderer.setSize(r.width, r.height, false);
+          camera.aspect = r.width / r.height;
+          camera.fov = camera.aspect < 1.15 ? 56 : 42;
+          camera.updateProjectionMatrix();
+          startLoop();
+        });
+      } else {
+        stopLoop();
+      }
+    });
+
+    document.addEventListener("leon:select", (e) => {
+      if (inited) applySelection(e.detail.id);
+    });
+
+    window.addEventListener("resize", () => {
+      if (!inited) return;
+      stageRect = stage.getBoundingClientRect();
+    });
+
+    // expose a tiny read-only handle for diagnostics
+    window.leon3d = {
+      get ready() { return !!window.__leon3dReady; },
+      stats() {
+        if (!inited) return { ready: false };
+        let meshes = 0;
+        scene.traverse((o) => { if (o.isMesh) meshes++; });
+        return {
+          ready: true,
+          rooms: ROOM_LABELS.length,
+          animals: animals.length,
+          meshes,
+          selected: selectedId,
+          renderer: { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles },
+          error: window.__leon3dError || null
+        };
+      },
+      select(id) { if (inited) applySelection(id); }
+    };
   </script>
 </body>
 </html>

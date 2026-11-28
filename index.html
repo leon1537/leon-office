@@ -316,10 +316,10 @@
 
     /* 라운지: 찻잔에서 피어오르는 커피 김 */
     .fx-steam {
-      left: 65.7%;
-      top: 67.6%;
-      width: 4.4%;
-      height: 5.4%;
+      left: 65.5%;
+      top: 66.9%;
+      width: 5%;
+      height: 6.2%;
       mix-blend-mode: screen;
     }
 
@@ -327,38 +327,38 @@
       position: absolute;
       bottom: 0;
       left: 50%;
-      width: 44%;
-      height: 74%;
-      margin-left: -22%;
+      width: 46%;
+      height: 82%;
+      margin-left: -23%;
       border-radius: 50%;
-      background: radial-gradient(ellipse at 50% 78%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 250, 240, 0.45) 42%, rgba(255, 248, 236, 0) 76%);
-      filter: blur(1.1px);
+      background: radial-gradient(ellipse at 50% 76%, rgba(255, 255, 255, 1) 0%, rgba(255, 252, 244, 0.66) 42%, rgba(255, 248, 236, 0) 76%);
+      filter: blur(1px);
       opacity: 0;
       animation: steamRise 5.2s ease-in-out infinite;
     }
 
     .fx-steam .wisp.b {
-      width: 34%;
-      margin-left: -17%;
-      height: 62%;
+      width: 36%;
+      margin-left: -18%;
+      height: 68%;
       animation-duration: 6.1s;
       animation-delay: 1.8s;
     }
 
     .fx-steam .wisp.c {
-      width: 52%;
-      margin-left: -26%;
-      height: 88%;
+      width: 54%;
+      margin-left: -27%;
+      height: 96%;
       animation-duration: 5.6s;
       animation-delay: 3.4s;
     }
 
     @keyframes steamRise {
-      0% { opacity: 0; transform: translate(0, 6%) scale(0.5); }
-      18% { opacity: 0.85; }
-      48% { opacity: 0.55; transform: translate(16%, -58%) scale(0.95); }
-      72% { opacity: 0.28; transform: translate(-10%, -92%) scale(1.2); }
-      100% { opacity: 0; transform: translate(8%, -128%) scale(1.45); }
+      0% { opacity: 0; transform: translate(0, 8%) scale(0.45); }
+      16% { opacity: 0.95; }
+      46% { opacity: 0.62; transform: translate(18%, -56%) scale(0.95); }
+      72% { opacity: 0.32; transform: translate(-12%, -92%) scale(1.2); }
+      100% { opacity: 0; transform: translate(8%, -132%) scale(1.5); }
     }
 
     .fx-cup-glow {
@@ -482,9 +482,10 @@
 
     .fx-sparks .spark {
       position: absolute;
-      width: 9px;
-      height: 9px;
-      background: radial-gradient(circle, #fffdf0 0%, #ffe08a 48%, rgba(255, 214, 120, 0) 74%);
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle, #fffdf0 0%, #ffdf85 46%, rgba(255, 214, 120, 0) 72%);
+      filter: drop-shadow(0 0 3px rgba(255, 214, 130, 0.85));
       clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
       animation: sparkTwinkle 3.4s ease-in-out infinite;
     }
@@ -621,6 +622,15 @@
       transition: transform 0.18s ease;
     }
 
+    .mini-hit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 170%;
+      height: 145%;
+      transform: translate(-50%, -50%);
+    }
+
     .mini-inner.flip { transform: scaleX(-1); }
 
     .mini-svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -696,6 +706,9 @@
       opacity: 1;
       transform: translate(-50%, -2px) scale(1);
     }
+
+    .mini.is-holding .mini-svg .mini-torso { animation-duration: 1.6s; }
+    .mini.is-holding .mini-svg .mini-leg { animation-play-state: paused; }
 
     /* 선택된 방 · 말풍선 톡톡 튀기 */
     .bubble.bounce { animation: bubblePop 0.62s cubic-bezier(0.3, 1.5, 0.5, 1); }
@@ -1761,18 +1774,18 @@
       },
       {
         staff: "mango", kind: "chick", w: "3.8%",
-        path: [[52.9, 38.8], [57.6, 39.4], [62.3, 40.0]],
-        speed: 3.4, rest: [1.1, 2.7],
+        path: [[53.4, 38.2], [55.4, 38.7], [57.4, 39.2]],
+        speed: 3.0, rest: [1.1, 2.7],
       },
       {
         staff: "hodu", kind: "hedgehog", w: "4.2%",
-        path: [[38.3, 85.4], [41.6, 86.0], [45.1, 86.5]],
-        speed: 2.5, rest: [1.8, 3.6],
+        path: [[42.3, 83.3], [44.2, 83.9], [46.0, 84.5]],
+        speed: 2.4, rest: [1.8, 3.6],
       },
       {
         staff: "pepper", kind: "otter", w: "4.2%",
-        path: [[58.3, 82.9], [61.1, 82.1], [63.6, 83.5]],
-        speed: 2.8, rest: [1.6, 3.4],
+        path: [[58.9, 81.2], [61.2, 80.5], [63.4, 81.3]],
+        speed: 2.6, rest: [1.6, 3.4],
       },
     ];
 
@@ -1798,19 +1811,18 @@
         inner.className = "mini-inner";
         inner.innerHTML = MINI_SVG[def.kind] || "";
 
+        const hit = document.createElement("span");
+        hit.className = "mini-hit";
+
         const tag = document.createElement("span");
         tag.className = "mini-tag";
         tag.textContent = `${who.emoji} ${who.name}`;
 
         btn.appendChild(inner);
+        btn.appendChild(hit);
         btn.appendChild(tag);
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          selectStaff(def.staff);
-        });
-        miniLayer.appendChild(btn);
 
-        miniRuntime.push({
+        const runtime = {
           def,
           el: btn,
           inner,
@@ -1822,7 +1834,29 @@
           x: def.path[0][0],
           y: def.path[0][1],
           flip: false,
+          hold: false,
+        };
+
+        const holdOn = () => {
+          runtime.hold = true;
+          btn.classList.add("is-holding");
+        };
+        const holdOff = () => {
+          runtime.hold = false;
+          btn.classList.remove("is-holding");
+        };
+
+        btn.addEventListener("pointerenter", holdOn);
+        btn.addEventListener("pointerleave", holdOff);
+        btn.addEventListener("pointerdown", holdOn);
+        btn.addEventListener("pointercancel", holdOff);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectStaff(def.staff);
         });
+        miniLayer.appendChild(btn);
+
+        miniRuntime.push(runtime);
       });
       syncMiniSelection();
     }
@@ -1836,6 +1870,7 @@
     function stepMinis(dt) {
       miniRuntime.forEach((m) => {
         const def = m.def;
+        if (m.hold) return;
         if (m.wait > 0) {
           m.wait -= dt;
           if (m.wait <= 0) m.el.classList.remove("is-resting");

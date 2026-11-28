@@ -219,15 +219,15 @@
 
     /* 지휘·작업실: 모니터 월 데이터 스캔 */
     .fx-screens {
-      left: 54.6%;
-      top: 8%;
-      width: 39%;
-      height: 23.5%;
+      left: 54.4%;
+      top: 7.5%;
+      width: 40.6%;
+      height: 24.5%;
       border-radius: 10px;
       overflow: hidden;
       mix-blend-mode: screen;
-      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 52%, rgba(0,0,0,0.25) 78%, transparent 100%);
-      mask-image: radial-gradient(ellipse at 50% 50%, #000 52%, rgba(0,0,0,0.25) 78%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 62%, rgba(0,0,0,0.6) 86%, transparent 100%);
+      mask-image: radial-gradient(ellipse at 50% 50%, #000 62%, rgba(0,0,0,0.6) 86%, transparent 100%);
       animation: screenGlow 7s ease-in-out infinite;
     }
 
@@ -312,6 +312,407 @@
     @keyframes lampCore {
       0%, 100% { opacity: 0.6; }
       50% { opacity: 1; }
+    }
+
+    /* 라운지: 찻잔에서 피어오르는 커피 김 */
+    .fx-steam {
+      left: 65.7%;
+      top: 67.6%;
+      width: 4.4%;
+      height: 5.4%;
+      mix-blend-mode: screen;
+    }
+
+    .fx-steam .wisp {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 44%;
+      height: 74%;
+      margin-left: -22%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 78%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 250, 240, 0.45) 42%, rgba(255, 248, 236, 0) 76%);
+      filter: blur(1.1px);
+      opacity: 0;
+      animation: steamRise 5.2s ease-in-out infinite;
+    }
+
+    .fx-steam .wisp.b {
+      width: 34%;
+      margin-left: -17%;
+      height: 62%;
+      animation-duration: 6.1s;
+      animation-delay: 1.8s;
+    }
+
+    .fx-steam .wisp.c {
+      width: 52%;
+      margin-left: -26%;
+      height: 88%;
+      animation-duration: 5.6s;
+      animation-delay: 3.4s;
+    }
+
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translate(0, 6%) scale(0.5); }
+      18% { opacity: 0.85; }
+      48% { opacity: 0.55; transform: translate(16%, -58%) scale(0.95); }
+      72% { opacity: 0.28; transform: translate(-10%, -92%) scale(1.2); }
+      100% { opacity: 0; transform: translate(8%, -128%) scale(1.45); }
+    }
+
+    .fx-cup-glow {
+      left: 66.2%;
+      top: 71.2%;
+      width: 3.4%;
+      height: 3.2%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 190, 0.55) 0%, rgba(255, 224, 170, 0.16) 55%, rgba(255, 220, 160, 0) 78%);
+      mix-blend-mode: screen;
+      filter: blur(1.4px);
+      animation: cupWarmth 5.6s ease-in-out infinite;
+    }
+
+    @keyframes cupWarmth {
+      0%, 100% { opacity: 0.55; transform: scale(0.95); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+
+    /* 지휘·작업실: 실시간 차트 바 / 레이더 펄스 / 데이터 점멸 */
+    .fx-screens .chart {
+      position: absolute;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2%;
+      transform: skewY(-5deg);
+      mix-blend-mode: screen;
+      opacity: 0.62;
+    }
+
+    .fx-screens .chart b {
+      flex: 1 1 0;
+      height: 100%;
+      border-radius: 1px 1px 0 0;
+      background: linear-gradient(180deg, rgba(186, 244, 255, 0.95) 0%, rgba(96, 208, 246, 0.7) 62%, rgba(60, 170, 220, 0.18) 100%);
+      box-shadow: 0 0 4px rgba(140, 226, 255, 0.55);
+      transform-origin: 50% 100%;
+      animation: barPulse 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes barPulse {
+      0% { transform: scaleY(0.34); opacity: 0.5; }
+      50% { transform: scaleY(0.86); opacity: 1; }
+      100% { transform: scaleY(0.58); opacity: 0.72; }
+    }
+
+    .fx-screens .radar {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(150, 232, 255, 0.55);
+      background: radial-gradient(circle, rgba(130, 224, 255, 0.3) 0%, rgba(120, 210, 250, 0.08) 62%, rgba(120, 210, 250, 0) 78%);
+      box-shadow: 0 0 5px rgba(120, 214, 255, 0.45) inset;
+    }
+
+    .fx-screens .radar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(160, 240, 255, 0) 0deg, rgba(160, 240, 255, 0.42) 62deg, rgba(160, 240, 255, 0) 96deg);
+      animation: radarSpin 3.6s linear infinite;
+    }
+
+    .fx-screens .radar::after {
+      content: "";
+      position: absolute;
+      inset: -6%;
+      border-radius: 50%;
+      border: 1px solid rgba(170, 240, 255, 0.6);
+      animation: radarPing 3.6s ease-out infinite;
+    }
+
+    @keyframes radarSpin { to { transform: rotate(360deg); } }
+
+    @keyframes radarPing {
+      0% { opacity: 0.9; transform: scale(0.5); }
+      70% { opacity: 0.12; transform: scale(1.35); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+
+    .fx-screens .dash {
+      position: absolute;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(150, 240, 255, 0), rgba(190, 248, 255, 0.95), rgba(150, 240, 255, 0));
+      filter: drop-shadow(0 0 3px rgba(140, 230, 255, 0.9));
+      animation: dashRun 3.8s ease-in-out infinite;
+    }
+
+    @keyframes dashRun {
+      0% { transform: translateX(-6%); opacity: 0; }
+      18% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { transform: translateX(6%); opacity: 0; }
+    }
+
+    .fx-screens .map-dot {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #d4f7ff;
+      box-shadow: 0 0 5px 2px rgba(150, 235, 255, 0.8);
+      animation: mapDot 3.2s ease-in-out infinite;
+    }
+
+    @keyframes mapDot {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      40% { opacity: 1; transform: scale(1); }
+      65% { opacity: 0.2; }
+    }
+
+    /* 회의실: 아이디어 스파크 & 부유하는 메모 */
+    .fx-sparks {
+      left: 22.5%;
+      top: 11.5%;
+      width: 18.5%;
+      height: 10%; pointer-events: none;
+    }
+
+    .fx-sparks .spark {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: radial-gradient(circle, #fffdf0 0%, #ffe08a 48%, rgba(255, 214, 120, 0) 74%);
+      clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
+      animation: sparkTwinkle 3.4s ease-in-out infinite;
+    }
+
+    @keyframes sparkTwinkle {
+      0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+      40% { opacity: 1; transform: scale(1) rotate(28deg); }
+      62% { opacity: 0.4; transform: scale(0.78) rotate(52deg); }
+    }
+
+    .fx-memos { left: 23%; top: 15.5%; width: 17%; height: 9%; }
+
+    .fx-memos .memo {
+      position: absolute;
+      width: 15%;
+      aspect-ratio: 1 / 1.12;
+      border-radius: 2px;
+      background: linear-gradient(158deg, #fffef6 0%, #f7edd8 100%);
+      border: 1px solid rgba(222, 208, 182, 0.95);
+      box-shadow: 0 2px 5px rgba(64, 48, 32, 0.18);
+      animation: memoFloat 6.4s ease-in-out infinite;
+    }
+
+    .fx-memos .memo::before {
+      content: "";
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      top: 26%;
+      bottom: 34%;
+      background: repeating-linear-gradient(180deg, rgba(146, 128, 100, 0.45) 0 1px, transparent 1px 3.5px);
+    }
+
+    .fx-memos .memo::after {
+      content: "";
+      position: absolute;
+      right: -16%;
+      top: -18%;
+      width: 52%;
+      height: 52%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffe9a8, #f5bf6a 70%);
+      box-shadow: 0 0 5px rgba(255, 196, 110, 0.7);
+    }
+
+    @keyframes memoFloat {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+
+    /* 자료·보안실: 서버랙 LED */
+    .fx-server {
+      left: 39.9%;
+      top: 55.4%;
+      width: 3.6%;
+      height: 11.6%;
+      mix-blend-mode: screen;
+    }
+
+    .fx-server .row {
+      position: absolute;
+      left: 11%;
+      right: 9%;
+      height: 7%;
+      display: flex;
+      align-items: center;
+      gap: 13%;
+      transform: rotate(-11deg);
+      transform-origin: 0 50%;
+    }
+
+    .fx-server .led {
+      flex: 0 0 auto;
+      width: 15%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e8fff6 0%, #45f0b0 52%, rgba(60, 232, 168, 0) 100%);
+      box-shadow: 0 0 5px rgba(80, 244, 190, 0.85);
+      animation: ledBlink 3.2s steps(1, end) infinite;
+    }
+
+    .fx-server .led.cyan {
+      background: radial-gradient(circle, #eafaff 0%, #58d8ff 52%, rgba(80, 205, 255, 0) 100%);
+      box-shadow: 0 0 5px rgba(100, 216, 255, 0.85);
+    }
+
+    .fx-server .led.blue {
+      background: radial-gradient(circle, #e9f1ff 0%, #6a9dff 52%, rgba(96, 148, 255, 0) 100%);
+      box-shadow: 0 0 5px rgba(110, 160, 255, 0.8);
+    }
+
+    .fx-server .led.dim { flex: 0 0 auto; width: 9%; opacity: 0.55; }
+
+    @keyframes ledBlink {
+      0%, 38% { opacity: 1; }
+      40%, 88% { opacity: 0.18; }
+      90%, 100% { opacity: 1; }
+    }
+
+    /* 미니 동물 일꾼 */
+    .mini-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .mini {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--w, 4%);
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      pointer-events: auto;
+      transform: translate(-50%, -100%);
+      transform-origin: 50% 100%;
+      filter: drop-shadow(0 3px 3px rgba(48, 36, 24, 0.24));
+      transition: filter 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mini:hover, .mini:focus-visible {
+      filter: drop-shadow(0 4px 5px rgba(48, 36, 24, 0.3)) brightness(1.06);
+      outline: none;
+    }
+
+    .mini-inner {
+      display: block;
+      transform-origin: 50% 100%;
+      transition: transform 0.18s ease;
+    }
+
+    .mini-inner.flip { transform: scaleX(-1); }
+
+    .mini-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .mini-svg .mini-torso { animation: miniBob 0.44s ease-in-out infinite alternate; }
+
+    .mini-svg .mini-leg {
+      transform-box: fill-box;
+      transform-origin: 50% 8%;
+      animation: miniStep 0.44s ease-in-out infinite alternate;
+    }
+
+    .mini-svg .mini-leg.r { animation-delay: -0.22s; }
+    .mini.is-resting .mini-svg .mini-torso { animation: miniIdle 2.2s ease-in-out infinite alternate; }
+    .mini.is-resting .mini-svg .mini-leg { animation-play-state: paused; }
+
+    @keyframes miniBob {
+      0% { transform: translateY(0) rotate(-1.5deg); }
+      100% { transform: translateY(-2.4px) rotate(1.5deg); }
+    }
+
+    @keyframes miniStep {
+      0% { transform: rotate(-18deg); }
+      100% { transform: rotate(18deg); }
+    }
+
+    @keyframes miniIdle {
+      0% { transform: translateY(0) scaleY(1); }
+      100% { transform: translateY(-0.8px) scaleY(1.015); }
+    }
+
+    .mini.is-active { filter: drop-shadow(0 0 4px rgba(255, 228, 160, 0.95)) drop-shadow(0 3px 4px rgba(48, 36, 24, 0.3)); }
+
+    .mini.is-active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 76%;
+      height: 13%;
+      transform: translate(-50%, 42%);
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 238, 190, 0.95);
+      box-shadow: 0 0 6px rgba(255, 214, 140, 0.8);
+      animation: haloPulse 1.9s ease-in-out infinite;
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.55; transform: translate(-50%, 42%) scale(0.9); }
+      50% { opacity: 1; transform: translate(-50%, 42%) scale(1.08); }
+    }
+
+    .mini-tag {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% - 6px);
+      transform: translate(-50%, 0) scale(0.86);
+      transform-origin: 50% 100%;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(44, 59, 49, 0.92);
+      color: #fff;
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .mini:hover .mini-tag, .mini:focus-visible .mini-tag, .mini.is-active .mini-tag {
+      opacity: 1;
+      transform: translate(-50%, -2px) scale(1);
+    }
+
+    /* 선택된 방 · 말풍선 톡톡 튀기 */
+    .bubble.bounce { animation: bubblePop 0.62s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .hotspot.bounce { animation: hotspotPop 0.62s cubic-bezier(0.3, 1.5, 0.5, 1); }
+
+    @keyframes bubblePop {
+      0% { transform: translate(-50%, -50%) translateY(0) scale(1); }
+      32% { transform: translate(-50%, -50%) translateY(-12px) scale(1.13); }
+      62% { transform: translate(-50%, -50%) translateY(3px) scale(0.97); }
+      100% { transform: translate(-50%, -50%) translateY(0) scale(1); }
+    }
+
+    @keyframes hotspotPop {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      34% { transform: translate(-50%, -50%) translateY(-9px) scale(1.1); }
+      64% { transform: translate(-50%, -50%) translateY(1px) scale(1.02); }
+      100% { transform: translate(-50%, -50%) scale(1); }
     }
 
     /* 동물 상태 말풍선 */
@@ -780,6 +1181,9 @@
       .chip3d { font-size: 9.5px; padding: 3px 7px; }
       .badge3d { font-size: 9.5px; padding: 4px 8px; }
       .hint3d { font-size: 9.5px; padding: 5px 9px; }
+      .mini { width: calc(var(--w, 4%) * 1.38); }
+      .mini-tag { font-size: 8.5px; padding: 1px 5px; }
+      .fx-memos .memo { width: 21%; }
     }
 
     @media (max-width: 520px) {
@@ -791,9 +1195,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       .fx-screens, .fx-screens .sweep, .fx-screens .scan, .fx-screens .blip,
-      .fx-lamp, .fx-lamp-core, .bubble, .map-wrap img, .dot-live {
+      .fx-screens .chart b, .fx-screens .radar::before, .fx-screens .radar::after,
+      .fx-screens .dash, .fx-screens .map-dot, .fx-sparks .spark, .fx-memos .memo,
+      .fx-steam .wisp, .fx-cup-glow, .fx-server .led,
+      .fx-lamp, .fx-lamp-core, .bubble, .map-wrap img, .dot-live,
+      .mini-svg .mini-torso, .mini-svg .mini-leg, .mini.is-active::after {
         animation: none !important;
       }
+      .tilt { transform: none !important; }
     }
   </style>
 </head>
@@ -826,51 +1235,113 @@
       <div class="stage">
         <div class="view" id="view-illustration">
           <div class="map-wrap">
-            <picture>
-              <source srcset="office-3d.webp" type="image/webp" />
-              <img src="office-3d.jpg" alt="레온 오피스텔 3D 사무실" />
-            </picture>
+            <div class="tilt" id="illustration-tilt">
+              <picture>
+                <source srcset="office-3d.webp" type="image/webp" />
+                <img src="office-3d.jpg" alt="레온 오피스텔 3D 사무실" />
+              </picture>
 
-            <!-- FX: 지휘·작업실 모니터 월 -->
-            <div class="fx fx-screens" aria-hidden="true">
-              <div class="sweep"></div>
-              <div class="scan"></div>
-              <div class="blip" style="left: 22%; top: 30%; animation-delay: 0.2s;"></div>
-              <div class="blip" style="left: 61%; top: 22%; animation-delay: 1.4s;"></div>
-              <div class="blip" style="left: 44%; top: 58%; animation-delay: 2.3s;"></div>
-              <div class="blip" style="left: 79%; top: 46%; animation-delay: 2.9s;"></div>
+              <!-- FX: 지휘·작업실 모니터 월 -->
+              <div class="fx fx-screens" aria-hidden="true">
+                <div class="sweep"></div>
+                <div class="scan"></div>
+                <div class="blip" style="left: 22%; top: 30%; animation-delay: 0.2s;"></div>
+                <div class="blip" style="left: 61%; top: 22%; animation-delay: 1.4s;"></div>
+                <div class="blip" style="left: 44%; top: 58%; animation-delay: 2.3s;"></div>
+                <div class="blip" style="left: 79%; top: 46%; animation-delay: 2.9s;"></div>
+
+                <!-- 왼쪽 모니터 막대 차트가 실시간으로 갱신되는 듯한 바 -->
+                <div class="chart" style="left: 3%; top: 10.4%; width: 7.8%; height: 22%;">
+                  <b style="animation-duration: 2.1s; animation-delay: 0s;"></b>
+                  <b style="animation-duration: 2.7s; animation-delay: 0.25s;"></b>
+                  <b style="animation-duration: 2.3s; animation-delay: 0.55s;"></b>
+                  <b style="animation-duration: 3.1s; animation-delay: 0.15s;"></b>
+                  <b style="animation-duration: 2.5s; animation-delay: 0.8s;"></b>
+                  <b style="animation-duration: 2.9s; animation-delay: 0.4s;"></b>
+                  <b style="animation-duration: 2.2s; animation-delay: 0.65s;"></b>
+                </div>
+
+                <!-- 파이 차트 위 레이더 펄스 -->
+                <div class="radar" style="left: 21.7%; top: 17.4%; width: 3.9%; aspect-ratio: 1;"></div>
+                <div class="radar" style="left: 73.8%; top: 44.6%; width: 4.4%; aspect-ratio: 1;"></div>
+
+                <!-- 라인 차트를 흐르는 데이터 스트림 -->
+                <div class="dash" style="left: 37.4%; top: 38.2%; width: 22%; animation-delay: 0.4s;"></div>
+                <div class="dash" style="left: 39%; top: 52%; width: 17%; animation-delay: 2.4s;"></div>
+
+                <!-- 세계 지도 데이터 점멸 -->
+                <div class="map-dot" style="left: 84%; top: 44%; animation-delay: 0.2s;"></div>
+                <div class="map-dot" style="left: 88%; top: 51%; animation-delay: 1.1s;"></div>
+                <div class="map-dot" style="left: 92%; top: 46%; animation-delay: 2s;"></div>
+                <div class="map-dot" style="left: 95%; top: 56%; animation-delay: 1.5s;"></div>
+                <div class="map-dot" style="left: 90%; top: 63%; animation-delay: 2.6s;"></div>
+              </div>
+
+              <!-- FX: 라운지 스탠드 조명 -->
+              <div class="fx fx-lamp" aria-hidden="true"></div>
+              <div class="fx fx-lamp-core" aria-hidden="true"></div>
+
+              <!-- FX: 라운지 찻잔 커피 김 -->
+              <div class="fx fx-steam" aria-hidden="true">
+                <span class="wisp"></span>
+                <span class="wisp b"></span>
+                <span class="wisp c"></span>
+              </div>
+              <div class="fx fx-cup-glow" aria-hidden="true"></div>
+
+              <!-- FX: 자료·보안실 서버랙 LED -->
+              <div class="fx fx-server" aria-hidden="true">
+                <span class="row" style="top: 20%;"><i class="led" style="animation-delay: 0s;"></i><i class="led cyan" style="animation-delay: 0.7s;"></i><i class="led dim" style="animation-delay: 1.4s;"></i><i class="led dim" style="animation-delay: 2.1s;"></i></span>
+                <span class="row" style="top: 39%;"><i class="led" style="animation-delay: 1.9s;"></i><i class="led blue" style="animation-delay: 0.4s;"></i><i class="led dim" style="animation-delay: 1.1s;"></i><i class="led dim" style="animation-delay: 2.5s;"></i></span>
+                <span class="row" style="top: 58%;"><i class="led cyan" style="animation-delay: 0.9s;"></i><i class="led" style="animation-delay: 2.2s;"></i><i class="led dim" style="animation-delay: 0.2s;"></i><i class="led dim" style="animation-delay: 1.7s;"></i></span>
+                <span class="row" style="top: 77%;"><i class="led" style="animation-delay: 2.8s;"></i><i class="led blue" style="animation-delay: 1.2s;"></i><i class="led dim" style="animation-delay: 2.4s;"></i><i class="led dim" style="animation-delay: 0.6s;"></i></span>
+                <span class="row" style="top: 92%;"><i class="led cyan" style="animation-delay: 1.6s;"></i><i class="led" style="animation-delay: 0.1s;"></i><i class="led dim" style="animation-delay: 2.9s;"></i><i class="led dim" style="animation-delay: 1.3s;"></i></span>
+              </div>
+
+              <!-- FX: 회의실 아이디어 스파크 & 메모 -->
+              <div class="fx fx-sparks" aria-hidden="true">
+                <span class="spark" style="left: 4%; top: 16%; animation-delay: 0s;"></span>
+                <span class="spark" style="left: 32%; top: 2%; animation-delay: 0.8s;"></span>
+                <span class="spark" style="left: 58%; top: 12%; animation-delay: 1.7s;"></span>
+                <span class="spark" style="left: 79%; top: 34%; animation-delay: 2.5s;"></span>
+                <span class="spark" style="left: 47%; top: 62%; animation-delay: 1.2s;"></span>
+              </div>
+              <div class="fx fx-memos" aria-hidden="true">
+                <span class="memo" style="left: 22%; top: 34%; animation-delay: 0s;"></span>
+                <span class="memo" style="left: 58%; top: 6%; animation-delay: 1.4s;"></span>
+                <span class="memo" style="left: 84%; top: 44%; animation-delay: 2.6s;"></span>
+              </div>
+
+              <!-- 동물 상태 말풍선 -->
+              <button class="bubble" data-room="meeting" style="left: 14%; top: 36.5%; animation-delay: 0s;">
+                <span class="bubble-txt">💬 안건 정리</span>
+              </button>
+              <button class="bubble" data-room="command" style="left: 79%; top: 38%; animation-delay: 0.8s;">
+                <span class="bubble-txt">⚡ 지휘 중</span>
+              </button>
+              <button class="bubble" data-room="archive" style="left: 13.5%; top: 75.5%; animation-delay: 1.6s;">
+                <span class="bubble-txt">📝 기록 중</span>
+              </button>
+              <button class="bubble" data-room="lounge" style="left: 68%; top: 84%; animation-delay: 2.4s;">
+                <span class="bubble-txt">☕ 휴식 케어</span>
+              </button>
+
+              <button class="hotspot active" style="left: 25%; top: 41%;" data-room="meeting">
+                <span class="dot dot-meeting"></span> 회의실
+              </button>
+              <button class="hotspot" style="left: 63%; top: 37.5%;" data-room="command">
+                <span class="dot dot-command"></span> 지휘·작업실
+              </button>
+              <button class="hotspot" style="left: 33%; top: 84%;" data-room="archive">
+                <span class="dot dot-archive"></span> 자료·보안실
+              </button>
+              <button class="hotspot" style="left: 71%; top: 76%;" data-room="lounge">
+                <span class="dot dot-lounge"></span> 라운지
+              </button>
+
+              <!-- 미니 동물 일꾼 4마리 -->
+              <div class="mini-layer" id="mini-layer"></div>
             </div>
-
-            <!-- FX: 라운지 스탠드 조명 -->
-            <div class="fx fx-lamp" aria-hidden="true"></div>
-            <div class="fx fx-lamp-core" aria-hidden="true"></div>
-
-            <!-- 동물 상태 말풍선 -->
-            <button class="bubble" data-room="meeting" style="left: 14%; top: 36.5%; animation-delay: 0s;">
-              <span class="bubble-txt">💬 안건 정리</span>
-            </button>
-            <button class="bubble" data-room="command" style="left: 79%; top: 38%; animation-delay: 0.8s;">
-              <span class="bubble-txt">⚡ 지휘 중</span>
-            </button>
-            <button class="bubble" data-room="archive" style="left: 13.5%; top: 75.5%; animation-delay: 1.6s;">
-              <span class="bubble-txt">📝 기록 중</span>
-            </button>
-            <button class="bubble" data-room="lounge" style="left: 68%; top: 84%; animation-delay: 2.4s;">
-              <span class="bubble-txt">☕ 휴식 케어</span>
-            </button>
-
-            <button class="hotspot active" style="left: 25%; top: 41%;" data-room="meeting">
-              <span class="dot dot-meeting"></span> 회의실
-            </button>
-            <button class="hotspot" style="left: 63%; top: 37.5%;" data-room="command">
-              <span class="dot dot-command"></span> 지휘·작업실
-            </button>
-            <button class="hotspot" style="left: 33%; top: 84%;" data-room="archive">
-              <span class="dot dot-archive"></span> 자료·보안실
-            </button>
-            <button class="hotspot" style="left: 71%; top: 76%;" data-room="lounge">
-              <span class="dot dot-lounge"></span> 라운지
-            </button>
           </div>
         </div>
 
@@ -1163,6 +1634,341 @@
         `;
       }
     }
+
+    // --- 일러스트 뷰: 미니 동물 일꾼 · 입체 틸트 ---
+    function hedgehogShell() {
+      const cx = 32, cy = 42, half = 13;
+      const pts = [];
+      for (let i = 0; i <= half * 2; i++) {
+        const a = Math.PI * (1.06 - (i / (half * 2)) * 1.12);
+        const outer = i % 2 === 0;
+        const rx = outer ? 23.5 : 18.5;
+        const ry = outer ? 25.5 : 20.5;
+        pts.push(`${(cx + rx * Math.cos(a)).toFixed(1)} ${(cy - ry * Math.sin(a)).toFixed(1)}`);
+      }
+      return `M${pts.join(" L")}Z`;
+    }
+
+    const MINI_SVG = {
+      panda: `
+        <svg class="mini-svg" viewBox="0 0 64 78" aria-hidden="true" focusable="false">
+          <ellipse cx="32" cy="74" rx="17" ry="3.4" fill="rgba(45,34,24,.24)"/>
+          <g fill="#272320">
+            <rect class="mini-leg l" x="21" y="57" width="11" height="15" rx="5.5"/>
+            <rect class="mini-leg r" x="33" y="57" width="11" height="15" rx="5.5"/>
+          </g>
+          <g class="mini-torso">
+            <ellipse cx="16.5" cy="50" rx="5.6" ry="9" fill="#272320" transform="rotate(14 16.5 50)"/>
+            <ellipse cx="47.5" cy="50" rx="5.6" ry="9" fill="#272320" transform="rotate(-14 47.5 50)"/>
+            <ellipse cx="32" cy="50" rx="15.5" ry="15" fill="#fcfaf3"/>
+            <path d="M25.5 41h13v15.5c0 4.4-2.9 6.8-6.5 6.8s-6.5-2.4-6.5-6.8z" fill="#5f8b70"/>
+            <path d="M32 42v13" stroke="#486e57" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="19" cy="15" r="6" fill="#272320"/>
+            <circle cx="45" cy="15" r="6" fill="#272320"/>
+            <circle cx="32" cy="27.5" r="16" fill="#fcfaf3"/>
+            <ellipse cx="25.6" cy="27.5" rx="5.3" ry="6.1" fill="#272320" transform="rotate(-14 25.6 27.5)"/>
+            <ellipse cx="38.4" cy="27.5" rx="5.3" ry="6.1" fill="#272320" transform="rotate(14 38.4 27.5)"/>
+            <circle cx="26.4" cy="26" r="1.9" fill="#fff"/>
+            <circle cx="39.2" cy="26" r="1.9" fill="#fff"/>
+            <ellipse cx="32" cy="33.6" rx="2.4" ry="1.8" fill="#272320"/>
+            <path d="M29.2 36.6q2.8 2.3 5.6 0" fill="none" stroke="#272320" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+        </svg>`,
+      chick: `
+        <svg class="mini-svg" viewBox="0 0 64 78" aria-hidden="true" focusable="false">
+          <ellipse cx="32" cy="74" rx="15" ry="3.2" fill="rgba(45,34,24,.24)"/>
+          <g stroke="#eda63b" stroke-width="3" stroke-linecap="round" fill="none">
+            <g class="mini-leg l"><path d="M27 62v7"/><path d="M27 69l-3.4 2"/><path d="M27 69l3.4 1.6"/></g>
+            <g class="mini-leg r"><path d="M37 62v7"/><path d="M37 69l-3.4 1.6"/><path d="M37 69l3.4 2"/></g>
+          </g>
+          <g class="mini-torso">
+            <ellipse cx="15.5" cy="50" rx="5.2" ry="9.4" fill="#f0cb4c" transform="rotate(12 15.5 50)"/>
+            <ellipse cx="48.5" cy="50" rx="5.2" ry="9.4" fill="#efc846" transform="rotate(-12 48.5 50)"/>
+            <ellipse cx="32" cy="50" rx="16" ry="15.5" fill="#f8db63"/>
+            <ellipse cx="32" cy="54" rx="11" ry="10" fill="#fdf0b8" opacity="0.92"/>
+            <path d="M30 14.5c-.6-4.6 3.4-7.4 7.4-5.4-2.8.9-4 3-3.4 5.4z" fill="#eec84a"/>
+            <circle cx="32" cy="28.5" r="14.6" fill="#f9de6e"/>
+            <circle cx="20" cy="33" r="2.7" fill="#f2b39f" opacity="0.8"/>
+            <circle cx="44" cy="33" r="2.7" fill="#f2b39f" opacity="0.8"/>
+            <circle cx="26.4" cy="27" r="2.5" fill="#3a2f24"/>
+            <circle cx="37.6" cy="27" r="2.5" fill="#3a2f24"/>
+            <circle cx="27.2" cy="26.2" r="0.9" fill="#fff"/>
+            <circle cx="38.4" cy="26.2" r="0.9" fill="#fff"/>
+            <path d="M32 31.6l4.6 3.4-4.6 3-4.6-3z" fill="#efa63a"/>
+          </g>
+        </svg>`,
+      hedgehog: `
+        <svg class="mini-svg" viewBox="0 0 64 78" aria-hidden="true" focusable="false">
+          <ellipse cx="32" cy="74" rx="17" ry="3.4" fill="rgba(45,34,24,.24)"/>
+          <g fill="#6d4a30">
+            <ellipse class="mini-leg l" cx="25.5" cy="70" rx="5.4" ry="3.6"/>
+            <ellipse class="mini-leg r" cx="38.5" cy="70" rx="5.4" ry="3.6"/>
+          </g>
+          <g class="mini-torso">
+            <path d="${hedgehogShell()}" fill="#7c5335"/>
+            <ellipse cx="32" cy="41" rx="18.5" ry="20.5" fill="#8a6041"/>
+            <ellipse cx="32" cy="45" rx="12" ry="11" fill="#f0dcbe"/>
+            <circle cx="23.4" cy="35.5" r="3.2" fill="#7c5335"/>
+            <circle cx="40.6" cy="35.5" r="3.2" fill="#7c5335"/>
+            <circle cx="27.8" cy="44" r="2.1" fill="#2e2620"/>
+            <circle cx="36.2" cy="44" r="2.1" fill="#2e2620"/>
+            <circle cx="28.4" cy="43.3" r="0.8" fill="#fff"/>
+            <circle cx="36.8" cy="43.3" r="0.8" fill="#fff"/>
+            <ellipse cx="32" cy="49.4" rx="2.6" ry="2" fill="#2e2620"/>
+            <path d="M20 57c0 8 5.4 12.4 12 12.4S44 65 44 57z" fill="#556f5b"/>
+            <rect x="36" y="51" width="9" height="11" rx="1.6" fill="#f7f3e8" transform="rotate(9 40.5 56.5)"/>
+            <path d="M38 55h5M38 58h4" stroke="#c4b79c" stroke-width="1"/>
+            <ellipse cx="43.5" cy="59.5" rx="3.2" ry="3.6" fill="#e8d0b0"/>
+          </g>
+        </svg>`,
+      otter: `
+        <svg class="mini-svg" viewBox="0 0 64 78" aria-hidden="true" focusable="false">
+          <ellipse cx="32" cy="74" rx="16" ry="3.2" fill="rgba(45,34,24,.24)"/>
+          <path d="M44 60c9 4 11 11 6 14-4 2.4-9-1-9.6-6z" fill="#8b5f3f"/>
+          <g fill="#7a5236">
+            <ellipse class="mini-leg l" cx="25" cy="70" rx="5.6" ry="3.8"/>
+            <ellipse class="mini-leg r" cx="38" cy="70" rx="5.6" ry="3.8"/>
+          </g>
+          <g class="mini-torso">
+            <ellipse cx="32" cy="52" rx="15.5" ry="15" fill="#9c6e4a"/>
+            <ellipse cx="32" cy="56" rx="10.5" ry="10" fill="#e8cfae"/>
+            <circle cx="20.5" cy="19.5" r="4.6" fill="#8b5f3f"/>
+            <circle cx="43.5" cy="19.5" r="4.6" fill="#8b5f3f"/>
+            <circle cx="21" cy="20" r="2.2" fill="#c79f7c"/>
+            <circle cx="43" cy="20" r="2.2" fill="#c79f7c"/>
+            <circle cx="32" cy="29.5" r="14.4" fill="#a07350"/>
+            <ellipse cx="32" cy="35" rx="9.4" ry="7.4" fill="#efdbbd"/>
+            <circle cx="26.4" cy="28" r="2.5" fill="#33291f"/>
+            <circle cx="37.6" cy="28" r="2.5" fill="#33291f"/>
+            <circle cx="27.2" cy="27.2" r="0.9" fill="#fff"/>
+            <circle cx="38.4" cy="27.2" r="0.9" fill="#fff"/>
+            <ellipse cx="32" cy="32.6" rx="2.7" ry="2" fill="#33291f"/>
+            <path d="M32 34.6v2.2M28 36.6q2 1.4 4 0M36 36.6q-2 1.4-4 0" stroke="#a98a68" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+            <path d="M21.5 33.5h-5M21.5 36.6h-4.6" stroke="#cbb08f" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M42.5 33.5h5M42.5 36.6h4.6" stroke="#cbb08f" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M40 50h9v8.6a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3z" fill="#f8f3e7"/>
+            <path d="M49 52.6c3 0 3.6 5 0 5" fill="none" stroke="#efe7d6" stroke-width="1.4"/>
+            <ellipse cx="44.5" cy="50" rx="4.6" ry="1.5" fill="#e7dcc6"/>
+          </g>
+        </svg>`,
+    };
+
+    const MINI_WORKERS = [
+      {
+        staff: "bamboo", kind: "panda", w: "4.3%",
+        path: [[17.4, 43.2], [20.6, 43.9], [23.6, 44.6]],
+        speed: 3.1, rest: [1.6, 3.2],
+      },
+      {
+        staff: "mango", kind: "chick", w: "3.8%",
+        path: [[52.9, 38.8], [57.6, 39.4], [62.3, 40.0]],
+        speed: 3.4, rest: [1.1, 2.7],
+      },
+      {
+        staff: "hodu", kind: "hedgehog", w: "4.2%",
+        path: [[38.3, 85.4], [41.6, 86.0], [45.1, 86.5]],
+        speed: 2.5, rest: [1.8, 3.6],
+      },
+      {
+        staff: "pepper", kind: "otter", w: "4.2%",
+        path: [[58.3, 82.9], [61.1, 82.1], [63.6, 83.5]],
+        speed: 2.8, rest: [1.6, 3.4],
+      },
+    ];
+
+    const miniLayer = document.getElementById("mini-layer");
+    const miniRuntime = [];
+
+    function buildMinis() {
+      if (!miniLayer) return;
+      MINI_WORKERS.forEach((def) => {
+        const who = STAFF.find((s) => s.id === def.staff);
+        if (!who) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini";
+        btn.dataset.staff = def.staff;
+        btn.style.setProperty("--w", def.w);
+        btn.style.left = def.path[0][0] + "%";
+        btn.style.top = def.path[0][1] + "%";
+        btn.setAttribute("aria-label", `${who.name} 미니 일꾼 · ${who.role}`);
+        btn.title = `${who.name} · ${who.role}`;
+
+        const inner = document.createElement("span");
+        inner.className = "mini-inner";
+        inner.innerHTML = MINI_SVG[def.kind] || "";
+
+        const tag = document.createElement("span");
+        tag.className = "mini-tag";
+        tag.textContent = `${who.emoji} ${who.name}`;
+
+        btn.appendChild(inner);
+        btn.appendChild(tag);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectStaff(def.staff);
+        });
+        miniLayer.appendChild(btn);
+
+        miniRuntime.push({
+          def,
+          el: btn,
+          inner,
+          i: 0,
+          j: 1,
+          dir: 1,
+          t: 0,
+          wait: 0.6 + Math.random() * 2.2,
+          x: def.path[0][0],
+          y: def.path[0][1],
+          flip: false,
+        });
+      });
+      syncMiniSelection();
+    }
+
+    function syncMiniSelection() {
+      miniRuntime.forEach((m) => {
+        m.el.classList.toggle("is-active", m.def.staff === selectedId);
+      });
+    }
+
+    function stepMinis(dt) {
+      miniRuntime.forEach((m) => {
+        const def = m.def;
+        if (m.wait > 0) {
+          m.wait -= dt;
+          if (m.wait <= 0) m.el.classList.remove("is-resting");
+          return;
+        }
+        const a = def.path[m.i];
+        const b = def.path[m.j];
+        const dx = b[0] - a[0];
+        const dy = (b[1] - a[1]) * 0.68;
+        const len = Math.hypot(dx, dy) || 0.001;
+        m.t += (def.speed * dt) / len;
+        if (m.t >= 1) {
+          m.t = 0;
+          m.i = m.j;
+          const last = def.path.length - 1;
+          if (m.i >= last || m.i <= 0) {
+            m.dir = m.i >= last ? -1 : 1;
+            m.wait = def.rest[0] + Math.random() * (def.rest[1] - def.rest[0]);
+            m.el.classList.add("is-resting");
+          }
+          m.j = Math.max(0, Math.min(last, m.i + m.dir));
+          m.x = def.path[m.i][0];
+          m.y = def.path[m.i][1];
+        } else {
+          m.x = a[0] + dx * m.t;
+          m.y = a[1] + (b[1] - a[1]) * m.t;
+          const goingLeft = (dx < -0.05) || (Math.abs(dx) <= 0.05 && m.dir < 0);
+          if (goingLeft !== m.flip) {
+            m.flip = goingLeft;
+            m.inner.classList.toggle("flip", goingLeft);
+          }
+        }
+        m.el.style.left = m.x.toFixed(2) + "%";
+        m.el.style.top = m.y.toFixed(2) + "%";
+      });
+    }
+
+    // 선택된 방의 말풍선·방 라벨이 톡톡 튀어 오르는 인터랙션
+    document.addEventListener("leon:select", (e) => {
+      const who = STAFF.find((s) => s.id === (e.detail && e.detail.id));
+      if (!who) return;
+      syncMiniSelection();
+      const targets = [bubbleEls[who.room], document.querySelector(`.hotspot[data-room="${who.room}"]`)];
+      targets.forEach((el) => {
+        if (!el) return;
+        el.classList.remove("bounce");
+        void el.offsetWidth;
+        el.classList.add("bounce");
+      });
+    });
+
+    document.querySelectorAll(".bubble, .hotspot").forEach((el) => {
+      el.addEventListener("animationend", (ev) => {
+        if (ev.animationName === "bubblePop" || ev.animationName === "hotspotPop") {
+          el.classList.remove("bounce");
+        }
+      });
+    });
+
+    buildMinis();
+
+    // --- 일러스트 카드 입체 틸트 (마우스 · 터치 드래그) ---
+    const tiltWrap = document.querySelector(".map-wrap");
+    const tiltCard = document.getElementById("illustration-tilt");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+    let tiltX = 0;
+    let tiltY = 0;
+    let lastPointerAt = 0;
+    let touchDragging = false;
+
+    function aimTilt(clientX, clientY) {
+      if (!tiltWrap) return;
+      const rect = tiltWrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height) * 2 - 1));
+      targetTiltY = nx * 2;
+      targetTiltX = -ny * 1.5;
+      lastPointerAt = performance.now();
+    }
+
+    if (tiltWrap && tiltCard) {
+      tiltWrap.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") {
+          if (touchDragging) aimTilt(e.clientX, e.clientY);
+          return;
+        }
+        aimTilt(e.clientX, e.clientY);
+      });
+      tiltWrap.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") {
+          touchDragging = true;
+          aimTilt(e.clientX, e.clientY);
+        }
+      });
+      tiltWrap.addEventListener("pointerleave", () => {
+        if (touchDragging) return;
+        targetTiltX = 0;
+        targetTiltY = 0;
+      });
+      window.addEventListener("pointerup", () => { touchDragging = false; });
+      window.addEventListener("pointercancel", () => { touchDragging = false; });
+    }
+
+    let lastFrame = performance.now();
+
+    function aliveLoop(now) {
+      const dt = Math.min((now - lastFrame) / 1000, 0.06);
+      lastFrame = now;
+      const illustrationVisible = !document.getElementById("view-illustration").hidden;
+      if (illustrationVisible && !document.hidden) {
+        stepMinis(dt);
+        if (!reduceMotion && tiltCard) {
+          const t = now / 1000;
+          let goalX = targetTiltX;
+          let goalY = targetTiltY;
+          if (now - lastPointerAt > 2600) {
+            goalX = Math.sin(t * 0.55) * 0.5;
+            goalY = Math.cos(t * 0.42) * 0.65;
+          }
+          tiltX += (goalX - tiltX) * 0.085;
+          tiltY += (goalY - tiltY) * 0.085;
+          const scale = 1.035 + Math.sin(t * 0.8) * 0.0022;
+          tiltCard.style.transform =
+            `perspective(1100px) rotateX(${tiltX.toFixed(3)}deg) rotateY(${tiltY.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+        }
+      }
+      requestAnimationFrame(aliveLoop);
+    }
+
+    requestAnimationFrame(aliveLoop);
 
     // --- 뷰 모드 전환 ---
     let viewMode = "illustration";

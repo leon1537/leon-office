@@ -241,8 +241,8 @@
     .fx-screens .scan {
       position: absolute;
       inset: 0;
-      background: repeating-linear-gradient(180deg, rgba(170, 232, 255, 0.18) 0 1px, transparent 1px 4px);
-      opacity: 0.55;
+      background: repeating-linear-gradient(180deg, rgba(170, 232, 255, 0.2) 0 1px, transparent 1px 4px);
+      opacity: 0.6;
       animation: scanMove 2.6s linear infinite;
     }
 
@@ -852,7 +852,7 @@
             <button class="bubble" data-room="command" style="left: 79%; top: 38%; animation-delay: 0.8s;">
               <span class="bubble-txt">⚡ 지휘 중</span>
             </button>
-            <button class="bubble" data-room="archive" style="left: 12.5%; top: 81%; animation-delay: 1.6s;">
+            <button class="bubble" data-room="archive" style="left: 13.5%; top: 75.5%; animation-delay: 1.6s;">
               <span class="bubble-txt">📝 기록 중</span>
             </button>
             <button class="bubble" data-room="lounge" style="left: 68%; top: 84%; animation-delay: 2.4s;">
@@ -2182,19 +2182,25 @@
 
     function makeSelectionRing() {
       const group = new THREE.Group();
+      const glow = new THREE.Mesh(
+        new THREE.CircleGeometry(0.72, 40),
+        new THREE.MeshBasicMaterial({ color: 0x8fd6ac, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false })
+      );
+      glow.rotation.x = -Math.PI / 2;
+      glow.position.y = -0.001;
       const inner = new THREE.Mesh(
-        new THREE.RingGeometry(0.33, 0.42, 48),
-        new THREE.MeshBasicMaterial({ color: 0x4c7f63, transparent: true, opacity: 0.95, side: THREE.DoubleSide })
+        new THREE.RingGeometry(0.4, 0.5, 48),
+        new THREE.MeshBasicMaterial({ color: 0x356b4d, transparent: true, opacity: 0.95, side: THREE.DoubleSide })
       );
       inner.rotation.x = -Math.PI / 2;
       const outer = new THREE.Mesh(
-        new THREE.RingGeometry(0.47, 0.53, 48),
-        new THREE.MeshBasicMaterial({ color: 0x74b391, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+        new THREE.RingGeometry(0.6, 0.67, 48),
+        new THREE.MeshBasicMaterial({ color: 0x86cfa6, transparent: true, opacity: 0.7, side: THREE.DoubleSide })
       );
       outer.rotation.x = -Math.PI / 2;
       outer.position.y = 0.002;
-      group.add(inner, outer);
-      group.position.y = 0.03;
+      group.add(glow, inner, outer);
+      group.position.y = 0.05;
       group.userData.outer = outer;
       return group;
     }
@@ -2204,7 +2210,7 @@
       selectedId = id;
       const animal = animals.find((a) => a.userData.staffId === id) || animals[0];
       if (animal && ringGroup) {
-        ringGroup.position.set(animal.position.x, 0.03, animal.position.z);
+        ringGroup.position.set(animal.position.x, 0.05, animal.position.z);
         ringGroup.visible = true;
       }
       document.querySelectorAll(".chip3d").forEach((c) => c.classList.remove("active"));

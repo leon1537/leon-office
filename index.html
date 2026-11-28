@@ -1313,10 +1313,10 @@
       const w = Math.max(stage.clientWidth, 320);
       const h = Math.max(stage.clientHeight, 320);
       camera = new THREE.PerspectiveCamera(w / h < 1.15 ? 60 : 42, w / h, 0.1, 200);
-      camera.position.set(13.1, 20.3, 15.6);
+      camera.position.set(14.0, 21.9, 16.6);
 
       controls = new OrbitControls(camera, renderer.domElement);
-      controls.target.set(0, 0.85, 0);
+      controls.target.set(0, 0.3, 0);
       controls.enableDamping = true;
       controls.dampingFactor = 0.075;
       controls.enablePan = false;
@@ -2238,7 +2238,7 @@
       const w = stageRect.width, h = stageRect.height;
       ROOM_LABELS.forEach((r) => {
         if (!r.el) return;
-        tmpVec.set(r.cx, 4.7, r.cz).project(camera);
+        tmpVec.set(r.cx, 3.7, r.cz).project(camera);
         const x = (tmpVec.x * 0.5 + 0.5) * w;
         const y = (-tmpVec.y * 0.5 + 0.5) * h;
         const visible = tmpVec.z < 1 && x > -60 && x < w + 60 && y > -40 && y < h + 40;
@@ -2255,6 +2255,7 @@
 
       el.addEventListener("pointerdown", (e) => {
         down = { x: e.clientX, y: e.clientY, t: performance.now() };
+        if (window.__pick) window.__pick.down++;
       });
 
       el.addEventListener("pointercancel", () => { down = null; });
@@ -2266,6 +2267,7 @@
         const dist = Math.hypot(dx, dy);
         const dt = performance.now() - down.t;
         down = null;
+        if (window.__pick) window.__pick.up++;
         if (dist > 9 || dt > 700) return;
 
         const rect = renderer.domElement.getBoundingClientRect();
@@ -2273,10 +2275,11 @@
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
         const hits = raycaster.intersectObjects(animalRoots, true);
-        if (!hits.length) return;
+        if (!hits.length) { if (window.__pick) window.__pick.miss++; return; }
         let obj = hits[0].object;
         while (obj && !obj.userData.staffId) obj = obj.parent;
-        if (!obj) return;
+        if (!obj) { if (window.__pick) window.__pick.miss++; return; }
+        if (window.__pick) window.__pick.hit++;
 
         const id = obj.userData.staffId;
         window.selectStaff(id);
@@ -2442,6 +2445,17 @@
     // expose a tiny read-only handle for diagnostics
     window.leon3d = {
       get ready() { return !!window.__leon3dReady; },
+      hitTest(clientX, clientY) {
+        if (!inited) return { ready: false };
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(animalRoots, true);
+        let o = hits[0] && hits[0].object;
+        while (o && !o.userData.staffId) o = o.parent;
+        return { hits: hits.length, id: o ? o.userData.staffId : null, roots: animalRoots.length, rect: [rect.left, rect.top, rect.width, rect.height] };
+      },
       stats() {
         if (!inited) return { ready: false };
         let meshes = 0;

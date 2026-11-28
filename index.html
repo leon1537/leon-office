@@ -132,6 +132,8 @@
       border: 1px solid #e4d8c5;
     }
 
+    .map-wrap picture { display: block; }
+
     .map-wrap img {
       display: block;
       width: 100%;
@@ -443,7 +445,10 @@
     <!-- Large Officetel Map -->
     <section class="map-card">
       <div class="map-wrap">
-        <img src="office-3d.jpg" alt="레온 오피스텔 3D 사무실" />
+        <picture>
+          <source srcset="office-3d.webp" type="image/webp" />
+          <img src="office-3d.jpg" alt="레온 오피스텔 3D 사무실" />
+        </picture>
         <button class="hotspot active" style="left: 25%; top: 41%;" data-room="meeting">
           <span class="dot dot-meeting"></span> 회의실
         </button>

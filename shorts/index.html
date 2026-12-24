@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하루의 일본어 · 쇼츠 다운로드 (Day 1~27)</title>
+<meta name="description" content="매일 아침 하루와 배우는 일본어 30초 쇼츠를 PC에서 바로 미리 보고 원클릭으로 내려받는 페이지">
+<script>
+(function(){try{var t=localStorage.getItem('haru-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#f4f5f9; --bg-soft:#eceef5; --panel:#ffffff; --panel-2:#f8f9fc;
+  --text:#141821; --muted:#5c6678; --line:#dfe3ec;
+  --accent:#e8436b; --accent-2:#5b6cff; --accent-ink:#ffffff;
+  --ok:#12805c; --shadow:0 10px 30px rgba(20,24,33,.08), 0 2px 6px rgba(20,24,33,.05);
+  --radius:18px;
+}
+html[data-theme="dark"]{
+  --bg:#0c0f16; --bg-soft:#111521; --panel:#151a26; --panel-2:#1a2130;
+  --text:#eef1f7; --muted:#98a3b8; --line:#262f42;
+  --accent:#ff5d84; --accent-2:#7c8cff; --accent-ink:#17060c;
+  --ok:#4bd6a3; --shadow:0 12px 34px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3);
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){
+    --bg:#0c0f16; --bg-soft:#111521; --panel:#151a26; --panel-2:#1a2130;
+    --text:#eef1f7; --muted:#98a3b8; --line:#262f42;
+    --accent:#ff5d84; --accent-2:#7c8cff; --accent-ink:#17060c;
+    --ok:#4bd6a3; --shadow:0 12px 34px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  line-height:1.5; -webkit-font-smoothing:antialiased;
+  transition:background .25s ease, color .25s ease;
+}
+.jp{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP","Noto Sans JP","Apple SD Gothic Neo",sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.top{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.brand b{font-size:17px;letter-spacing:-.01em;display:block;white-space:nowrap}
+.brand small{display:block;font-size:12px;color:var(--muted);margin-top:-2px;white-space:nowrap}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.stat-pill{
+  display:none;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel);
+}
+@media(min-width:760px){.stat-pill{display:inline-flex}}
+.icon-btn{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+  display:grid;place-items:center;font-size:17px;transition:transform .15s ease, background .15s;
+}
+.icon-btn:hover{transform:translateY(-1px);background:var(--panel-2)}
+
+/* hero */
+.hero{padding:30px 0 8px}
+.hero-card{
+  position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0;
+  background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.hero-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 300px at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+             radial-gradient(700px 260px at 100% 100%, color-mix(in srgb, var(--accent-2) 13%, transparent), transparent 60%);
+}
+.hero-media{position:relative;background:#000;display:flex;align-items:center;justify-content:center;min-height:300px}
+.hero-media video{width:100%;height:100%;max-height:460px;object-fit:contain;background:#000;display:block}
+.hero-body{padding:28px 30px 26px;position:relative;display:flex;flex-direction:column;gap:14px;min-width:0}
+.new-tag{
+  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+  font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),#ff8a5c);
+  padding:5px 12px;border-radius:999px;letter-spacing:.01em;
+}
+.new-tag .dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.day-chip{
+  display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;
+  color:var(--accent);background:color-mix(in srgb, var(--accent) 12%, transparent);
+  padding:4px 11px;border-radius:999px;border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.hero-meta .badge{font-size:13px;color:var(--muted)}
+.hero-meta .date{font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(21px,2.6vw,30px);line-height:1.28;letter-spacing:-.02em;margin:0}
+.hero .story{margin:0;color:var(--muted);font-size:14.5px;max-width:62ch}
+.dialog{display:grid;gap:8px}
+.dialog .line{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;font-size:14px}
+.dialog .jp{font-size:16px;font-weight:700}
+.dialog .kr{color:var(--muted);font-size:13.5px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.word{
+  display:inline-flex;align-items:baseline;gap:6px;font-size:13px;
+  border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:5px 10px;
+}
+.word .wjp{font-weight:700;font-size:14.5px}
+.word .wkr{color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:13px;font-size:14.5px;font-weight:700;text-decoration:none;
+  border:1px solid var(--line);background:var(--panel-2);transition:transform .12s ease, box-shadow .15s, background .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{
+  background:linear-gradient(135deg,var(--accent),#ff7a5f);color:#fff;border-color:transparent;
+  box-shadow:0 8px 20px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.btn.ghost:hover{background:var(--bg-soft)}
+.btn .size{font-weight:600;font-size:12.5px;opacity:.8}
+
+/* toolbar */
+.toolbar{padding:26px 0 6px;display:flex;flex-direction:column;gap:14px}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{
+  flex:1 1 260px;min-width:0;position:relative;
+}
+.search input{
+  width:100%;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--panel);
+  padding:0 14px 0 40px;font:inherit;font-size:14.5px;color:var(--text);outline:none;
+}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;
+  font-size:13.5px;font-weight:600;color:var(--muted);transition:all .15s ease;white-space:nowrap;
+}
+.chip:hover{color:var(--text);border-color:color-mix(in srgb, var(--accent) 40%, var(--line))}
+.chip[aria-pressed="true"]{
+  background:var(--text);color:var(--bg);border-color:var(--text);
+}
+.sort-box{margin-left:auto;display:flex;gap:6px}
+.sort-box button{
+  border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--muted);
+}
+.sort-box button[aria-pressed="true"]{color:var(--text);border-color:var(--text);background:var(--panel-2)}
+.result-line{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:20px}
+.result-line b{color:var(--text)}
+
+/* grid */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;
+  padding:10px 0 40px;
+}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(20,24,33,.04);
+  transition:transform .16s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}
+.thumb{
+  position:relative;aspect-ratio:16/9;background:#0b0d12;overflow:hidden;cursor:pointer;border:0;padding:0;display:block;width:100%;text-align:left;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;transition:transform .35s ease;filter:saturate(1.03)}
+.thumb:hover img{transform:scale(1.04)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.28) 0%, transparent 32%, transparent 62%, rgba(0,0,0,.55) 100%)}
+.thumb .play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.92);color:#141821;font-size:19px;box-shadow:0 8px 24px rgba(0,0,0,.35);
+  transition:transform .15s ease;
+}
+.thumb:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.thumb .d-badge{
+  position:absolute;left:10px;top:10px;z-index:2;background:rgba(10,12,18,.72);color:#fff;
+  font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);
+  letter-spacing:.02em;
+}
+.thumb .d-dur{
+  position:absolute;right:10px;bottom:10px;z-index:2;color:#fff;font-size:12px;font-weight:700;
+  background:rgba(10,12,18,.7);padding:3px 8px;border-radius:7px;backdrop-filter:blur(6px);
+}
+.card-body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{
+  font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:color-mix(in srgb, var(--accent-2) 12%, transparent);color:var(--accent-2);
+  border:1px solid color-mix(in srgb, var(--accent-2) 26%, transparent);
+}
+.card-date{font-size:12px;color:var(--muted)}
+.card h3{margin:0;font-size:15.5px;line-height:1.38;letter-spacing:-.01em;font-weight:700;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .words{gap:6px}
+.card .word{font-size:12px;padding:3px 8px;border-radius:8px}
+.card .word .wjp{font-size:13.5px}
+.card .word .wkr{display:none}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:4px}
+.card-foot .size{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.card-foot .spacer{flex:1}
+.btn.sm{padding:8px 13px;border-radius:11px;font-size:13px}
+.btn.sm.primary{padding:8px 15px}
+.empty{
+  grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);
+  border:1px dashed var(--line);border-radius:var(--radius);background:var(--panel);
+}
+.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:6px}
+
+/* modal */
+dialog.modal{
+  border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;
+  margin:0;
+}
+dialog.modal::backdrop{background:rgba(6,8,13,.72);backdrop-filter:blur(6px)}
+.modal-inner{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal-card{
+  width:min(980px,100%);max-height:min(92vh,860px);background:var(--panel);border:1px solid var(--line);
+  border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);
+  box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .18s ease;
+}
+@keyframes pop{from{transform:translateY(8px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+.modal-video{background:#000;display:flex;align-items:center;justify-content:center;min-height:260px}
+.modal-video video{width:100%;height:100%;max-height:min(92vh,860px);object-fit:contain;background:#000;display:block}
+.modal-info{padding:24px 26px;overflow:auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+.modal-close{
+  position:absolute;right:22px;top:22px;z-index:3;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:18px;
+  box-shadow:var(--shadow);
+}
+.modal h2{margin:0;font-size:21px;line-height:1.34;letter-spacing:-.02em}
+.modal .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.modal .story{color:var(--muted);font-size:14px;margin:0}
+.modal h4{margin:4px 0 0;font-size:12.5px;letter-spacing:.06em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.modal .dlg{display:grid;gap:10px}
+.modal .dlg-line{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel-2);display:grid;gap:2px}
+.modal .dlg-line .jp{font-size:16px;font-weight:700;white-space:pre-line}
+.modal .dlg-line .rom{font-size:13px;color:var(--accent-2);font-weight:600}
+.modal .dlg-line .kr{font-size:13.5px;color:var(--muted);white-space:pre-line}
+.modal .words .word{font-size:13px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+@media (max-width:860px){
+  .hero-card{grid-template-columns:1fr}
+  .hero-media{min-height:0;aspect-ratio:16/10}
+  .hero-media video{max-height:340px}
+  .hero-body{padding:20px}
+  .modal-card{grid-template-columns:1fr;max-height:94vh;overflow:auto}
+  .modal-video{max-height:50vh}
+  .modal-video video{max-height:50vh}
+  .sort-box{margin-left:0}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .hero{padding-top:18px}
+  .top-in{height:58px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <div class="logo jp" aria-hidden="true">ハ</div>
+      <div>
+        <b>하루의 일본어 <span style="color:var(--accent)">쇼츠</span></b>
+        <small>PC용 미리보기 · 원클릭 다운로드</small>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="stat-pill" id="statPill"></span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero" aria-label="최신 회차"></section>
+
+  <section class="toolbar" aria-label="검색과 필터">
+    <div class="toolbar-row">
+      <label class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        <input id="q" type="search" placeholder="회차·제목·단어 검색 (예: 크리스마스, プリン, 탁음)" autocomplete="off">
+      </label>
+      <div class="sort-box" role="group" aria-label="정렬">
+        <button type="button" data-sort="desc" aria-pressed="true">최신순</button>
+        <button type="button" data-sort="asc" aria-pressed="false">Day 오름차순</button>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="회차 범위 필터"></div>
+    <div class="result-line" id="resultLine"></div>
+  </section>
+
+  <section class="grid" id="grid" aria-label="쇼츠 목록"></section>
+</main>
+
+<footer class="wrap">
+  <span>하루의 일본어 · 매일 새벽 5시 새 회차 업데이트 · 페이지 빌드 2026-12-25 06:03</span>
+  <a href="https://github.com/leon1537/leon-office" target="_blank" rel="noopener">GitHub 저장소</a>
+</footer>
+
+<dialog class="modal" id="modal" aria-label="영상 미리보기">
+  <div class="modal-inner" id="modalInner">
+    <div class="modal-card" role="document">
+      <div class="modal-video"><video id="mVideo" controls playsinline preload="metadata"></video></div>
+      <div class="modal-info" id="mInfo"></div>
+    </div>
+    <button class="modal-close" id="mClose" type="button" aria-label="닫기">✕</button>
+  </div>
+</dialog>
+
+<script>
+const LESSONS = [{"day": 27, "date": "2026-12-25", "title": "가타카나 탁음 ダ행·バ행·반탁음 パ행 · 도쿄 디저트 숍 선물 주문", "badge": "크리스마스 스페셜", "story": "눈 내리는 크리스마스 아침, 따뜻한 조명이 켜진 도쿄 디저트 숍! 붉은 코트와 초록 체크 머플러를 두른 하루가 점원과 눈을 맞추며 푸딩과 바나나 케이크를 선물용으로 주문하고 리본 포장까지 부탁해요.", "words": [{"jp": "プリン", "reading": "푸린", "kr": "푸딩"}, {"jp": "バナナケーキ", "reading": "바나나케키", "kr": "바나나 케이크"}, {"jp": "プレゼント", "reading": "프레젠토", "kr": "선물"}], "dialogue": {"jp": "[하루] プリンとバナナケーキをください！\n[점원] はい！プレゼント用ですか？", "romaji": "푸린토 바나나케키오 쿠다사이! / 하이! 프레젠토요데스카?", "kr": "푸딩이랑 바나나 케이크 주세요! / 네! 선물용이신가요?", "subJp": "[하루] はい、お願いします！\n[점원] かしこまりました！リボンをお付けしますね。", "subKr": "네, 부탁드려요! / 알겠습니다! 리본 달아 드릴게요."}, "size": 3828115, "sizeText": "3.7 MB", "file": "videos/haru-day27-shorts-30s.mp4", "thumb": "thumbs/haru-day27.jpg"}, {"day": 26, "date": "2026-12-24", "title": "가타카나 탁음 ガ행·ザ행 · 도쿄 버거숍 2인 주문 대화", "badge": "가타카나 탁음 시작", "story": "햇살 따뜻한 오후 도쿄 버거숍! 데님 재킷에 화이트 후드를 걸친 하루가 카운터에서 점원과 정확히 눈을 맞추며 햄버거를 주문하고, 세트 음료로 포도주스를 고르는 자연스러운 4줄 티키타카 대화예요.", "words": [{"jp": "ハンバーガー", "reading": "한바가", "kr": "햄버거"}, {"jp": "チキンナゲット", "reading": "치킨나겟토", "kr": "치킨너겟"}, {"jp": "グレープジュース", "reading": "그레푸쥬스", "kr": "포도주스"}], "dialogue": {"jp": "[하루] ハンバーガーを一つください！\n[점원] はい！セットのドリンクは何にしますか？", "romaji": "한바가오 히토츠 쿠다사이! / 하이! 셋토노 도린쿠와 나니니 시마스카?", "kr": "햄버거 하나 주세요! / 네! 세트 음료는 뭘로 하시겠어요?", "subJp": "[하루] グレープジュースをお願いします！\n[점원] かしこまりました！少々お待ちください。", "subKr": "포도주스 부탁드려요! / 알겠습니다! 잠시만 기다려 주세요."}, "size": 3848389, "sizeText": "3.7 MB", "file": "videos/haru-day26-shorts-30s.mp4", "thumb": "thumbs/haru-day26.jpg"}, {"day": 25, "date": "2026-12-23", "title": "가타카나 ワ행·ン · 도쿄 빵집 2인 주문 대화", "badge": "가타카나 청음 완주", "story": "햇살 가득한 아침 도쿄 빵집! 머스터드 니트와 남색 스커트 차림의 하루가 쟁반에 크루아상과 멜론빵을 담아 카운터로 다가가 주문하고, 점원이 오렌지주스도 함께 추천해 주는 실제 2인 대화 상황극이에요.", "words": [{"jp": "クロワッサン", "reading": "크로왓상", "kr": "크루아상"}, {"jp": "メロンパン", "reading": "메론판", "kr": "멜론빵"}, {"jp": "オレンジジュース", "reading": "오렌지쥬스", "kr": "오렌지주스"}], "dialogue": {"jp": "[하루] クロワッサンとメロンパンをください！\n[점원] はい！オレンジジュースもいかがですか？", "romaji": "크로왓상토 메론판오 쿠다사이! / 하이! 오렌지쥬스모 이카가데스카?", "kr": "크루아상이랑 멜론빵 주세요! / 네! 오렌지주스도 어떠세요?", "subJp": "[하루] お願いします！\n[점원] ありがとうございます！少々お待ちください。", "subKr": "부탁드려요! / 감사합니다! 잠시만 기다려 주세요."}, "size": 4076492, "sizeText": "3.9 MB", "file": "videos/haru-day25-shorts-30s.mp4", "thumb": "thumbs/haru-day25.jpg"}, {"day": 24, "date": "2026-12-22", "title": "가타카나 ラ행 · 도쿄 커피숍 2인 주문 대화", "badge": "가타카나 청음", "story": "오후의 도쿄 커피숍! 하루가 가방을 메고 카운터로 다가가 점원에게 메뉴판을 가리키며 따뜻한 라떼(ラテ)와 레몬티(レモンティー)를 주문하고, 점원이 밝게 응대하는 실제 2인 대화 상황극이에요.", "words": [{"jp": "ラテ", "reading": "라테", "kr": "라떼"}, {"jp": "レモンティー", "reading": "레몬티", "kr": "레몬티"}, {"jp": "ロールケーキ", "reading": "로루케키", "kr": "롤케이크"}], "dialogue": {"jp": "[하루] ホットラテとレモンティーをください！", "romaji": "홋토 라테토 레몬티오 쿠다사이!", "kr": "따뜻한 라떼랑 레몬티 주세요!", "subJp": "[점원] かしこまりました！少々お待ちください。", "subKr": "알겠습니다! 잠시만 기다려 주세요."}, "size": 11010096, "sizeText": "10.5 MB", "file": "videos/haru-day24-shorts-30s.mp4", "thumb": "thumbs/haru-day24.jpg"}, {"day": 23, "date": "2026-12-21", "title": "가타카나 ヤ행 · 월요일 아침의 샐러드", "badge": "가타카나 청음", "story": "월요일 아침, 햇살이 들어오는 도쿄 카페 카운터에 하루가 하얀 백합(ユリ)을 꽂아 두었어요. 아침 식사로 신선한 채소(ヤサイ) 샐러드와 베리를 올린 요거트(ヨーグルト)까지 챙겨 주며 레온님의 한 주를 응원하는 상황이에요.", "words": [{"jp": "ヤサイ", "reading": "야사이", "kr": "채소, 야채"}, {"jp": "ユリ", "reading": "유리", "kr": "백합"}, {"jp": "ヨーグルト", "reading": "요구르토", "kr": "요거트"}], "dialogue": {"jp": "[하루] ヨーグルトとヤサイのサラダをどうぞ！", "romaji": "요구루토토 야사이노 사라다오 도-조!", "kr": "요거트랑 야채 샐러드 드세요!", "subJp": "[손님] おはようございます！きょうも がんばりましょう！", "subKr": "좋은 아침이에요! 오늘도 힘내요!"}, "size": 9770385, "sizeText": "9.3 MB", "file": "videos/haru-day23-shorts-30s.mp4", "thumb": "thumbs/haru-day23.jpg"}, {"day": 22, "date": "2026-12-20", "title": "가타카나 マ행 · 도쿄 카페 창가의 일요일 아침", "badge": "가타카나 청음", "story": "도쿄타워가 보이는 햇살 좋은 카페 창가 자리에 앉은 하루! 작은 메모장(メモ)과 펜을 꺼내 오늘 배울 글자를 적으려다, 레온님께 따뜻한 우유(ミルク)와 갓 구운 머핀(マフィン)을 권하며 활짝 웃어요.", "words": [{"jp": "メモ", "reading": "메모", "kr": "메모, 메모장"}, {"jp": "ミルク", "reading": "미루쿠", "kr": "우유, 밀크"}, {"jp": "マフィン", "reading": "마핀", "kr": "머핀"}], "dialogue": {"jp": "[하루] あたたかいミルクもどうぞ！", "romaji": "아타타카이 미루쿠모 도-조!", "kr": "따뜻한 우유도 드세요!", "subJp": "[친구] わあ、ありがとう！マフィンも おいしそう！", "subKr": "와, 고마워! 머핀도 맛있겠다!"}, "size": 9923566, "sizeText": "9.5 MB", "file": "videos/haru-day22-shorts-30s.mp4", "thumb": "thumbs/haru-day22.jpg"}, {"day": 21, "date": "2026-12-19", "title": "가타카나 ハ행 · 토요일 아침 도쿄 호텔 라운지", "badge": "가타카나 청음", "story": "도쿄의 햇살 좋은 토요일 아침, 하루가 호텔(ホテル) 라운지에 먼저 앉아 있어요. 테이블 위엔 따뜻한 커피(コーヒー)와 햄(ハム) 샌드위치! 레온님을 보자마자 환하게 아침 인사를 건네네요.", "words": [{"jp": "ホテル", "reading": "호테루", "kr": "호텔"}, {"jp": "ハム", "reading": "하무", "kr": "햄"}, {"jp": "コーヒー", "reading": "코-히-", "kr": "커피"}], "dialogue": {"jp": "[하루] ホテルで コーヒーを のみましょう！", "romaji": "호테루데 코-히-오 노미마쇼-!", "kr": "호텔에서 커피를 마셔요!", "subJp": "[친구] うん！ハムの サンドも たべよう！", "subKr": "응! 햄 샌드위치도 먹자!"}, "size": 9440006, "sizeText": "9.0 MB", "file": "videos/haru-day21-shorts-30s.mp4", "thumb": "thumbs/haru-day21.jpg"}, {"day": 20, "date": "2026-12-18", "title": "가타카나 ナ행 · 저녁 골목의 삼색 고양이", "badge": "가타카나 청음", "story": "초밥집에서 식사를 마치고 도쿄의 등불 켜진 골목길을 걷던 하루와 레온님! 길모퉁이에 얌전히 앉아 있는 귀여운 삼색 고양이(ネコ)를 발견하고, 하루가 가방에서 작은 노트(ノート)를 꺼내 오늘의 단어를 적어 보기로 했어요.", "words": [{"jp": "ノート", "reading": "노-토", "kr": "노트, 공책"}, {"jp": "ネコ", "reading": "네코", "kr": "고양이"}, {"jp": "ナイス", "reading": "나이스", "kr": "나이스, 멋져!"}], "dialogue": {"jp": "[하루] きょうのノートにメモしましょう！", "romaji": "쿄-노 노-토니 메모시마쇼-!", "kr": "오늘의 노트에 메모해요!", "subJp": "[친구] ナイス！かわいい ネコだね！", "subKr": "나이스! 귀여운 고양이네!"}, "size": 10134749, "sizeText": "9.7 MB", "file": "videos/haru-day20-shorts-30s.mp4", "thumb": "thumbs/haru-day20.jpg"}, {"day": 19, "date": "2026-12-17", "title": "가타카나 タ행 · 도쿄 초밥집 테이블", "badge": "가타카나 청음", "story": "공원 산책을 마친 하루와 함께 도쿄 타워가 보이는 아늑한 초밥집 테이블에 마주 앉았어요. 하루는 메뉴 중에서도 특히 문어(タコ) 초밥을 제일 좋아한다네요!", "words": [{"jp": "テーブル", "reading": "테-부루", "kr": "테이블, 식탁"}, {"jp": "タコ", "reading": "타코", "kr": "문어"}, {"jp": "トマト", "reading": "토마토", "kr": "토마토"}], "dialogue": {"jp": "[하루] わたしは タコが すきです！", "romaji": "와타시와 타코가 스키데스!", "kr": "저는 문어가 좋아요!", "subJp": "[친구] じゃあ、タコの おすしを とりましょう！", "subKr": "그럼 문어 초밥을 가져오죠!"}, "size": 9887582, "sizeText": "9.4 MB", "file": "videos/haru-day19-shorts-30s.mp4", "thumb": "thumbs/haru-day19.jpg"}, {"day": 18, "date": "2026-12-16", "title": "가타카나 サ행 · 도쿄 공원 산책길", "badge": "가타카나 청음", "story": "카페 일을 마친 하루가 햇살 좋은 도쿄 공원 산책길로 레온님을 불렀어요. 시원한 소다(ソーダ)를 한 모금 마시며, 산책 끝나고 저녁으로 초밥(スシ)을 먹자고 하네요!", "words": [{"jp": "ソーダ", "reading": "소-다", "kr": "소다, 탄산음료"}, {"jp": "サンド", "reading": "산도", "kr": "샌드위치"}, {"jp": "スシ", "reading": "스시", "kr": "초밥"}], "dialogue": {"jp": "[하루] さんぽのあと、スシを食べましょう！", "romaji": "산포노 아토, 스시오 타베마쇼-!", "kr": "산책 끝나고 초밥 먹어요!", "subJp": "[친구] いいね！ソーダで かんぱいしよう！", "subKr": "좋아! 소다로 건배하자!"}, "size": 16966855, "sizeText": "16.2 MB", "file": "videos/haru-day18-shorts-30s.mp4", "thumb": "thumbs/haru-day18.jpg"}, {"day": 17, "date": "2026-12-15", "title": "가타카나 カ행 · 카페 추천 메뉴", "badge": "가타카나 청음", "story": "어제 아이스커피를 마셨던 창가 자리에 오늘은 따끈한 커피 향이 퍼져요. 하루가 김이 모락모락 나는 머그잔과 달콤한 딸기 케이크(ケーキ)를 가리키며 오늘의 추천 메뉴를 소개해 주네요.", "words": [{"jp": "コーヒー", "reading": "코-히-", "kr": "커피"}, {"jp": "ケーキ", "reading": "케-키", "kr": "케이크"}, {"jp": "カレー", "reading": "카레-", "kr": "카레"}], "dialogue": {"jp": "[하루] あたたかいコーヒーと、甘いケーキはいかがですか？", "romaji": "아타타카이 코-히-토, 아마이 케-키와 이카가데스카?", "kr": "따뜻한 커피와 달콤한 케이크는 어떠세요?", "subJp": "[친구] わあ、おいしそう！じゃあ、それに します！", "subKr": "와, 맛있겠다! 그럼 그걸로 할게요!"}, "size": 10656457, "sizeText": "10.2 MB", "file": "videos/haru-day17-shorts-30s.mp4", "thumb": "thumbs/haru-day17.jpg"}, {"day": 16, "date": "2026-12-14", "title": "가타카나 ア행 · 도쿄 카페 첫 아침", "badge": "가타카나 청음", "story": "도쿄 타워가 보이는 카페 창가에서 하루가 아침 문을 열었어요. 오늘부터는 외래어나 메뉴판에서 정말 자주 보이는 '가타카나' 차례예요. 하루가 건넨 모닝 음료 중에서 오늘의 글자를 만나 볼까요?", "words": [{"jp": "アイス", "reading": "아이스", "kr": "아이스(얼음, 차가운)"}, {"jp": "オレンジ", "reading": "오렌지", "kr": "오렌지"}, {"jp": "メニュー", "reading": "메뉴-", "kr": "메뉴"}], "dialogue": {"jp": "[하루] つめたいアイスコーヒーとオレンジ、どちらがいいですか？", "romaji": "츠메타이 아이스코-히-토 오렌지, 도치라가 이이데스카?", "kr": "시원한 아이스커피와 오렌지, 어느 쪽이 좋으세요?", "subJp": "[손님] じゃあ、オレンジを おねがいします！", "subKr": "그럼 오렌지로 부탁해요!"}, "size": 9478754, "sizeText": "9.0 MB", "file": "videos/haru-day16-shorts-30s.mp4", "thumb": "thumbs/haru-day16.jpg"}, {"day": 15, "date": "2026-12-13", "title": "히라가나 요음 · きゃ·しゃ·ちゃ·きゅ·りょ", "badge": "히라가나 완주", "story": "오늘로 히라가나 마지막 날이에요! い단 글자 뒤에 작은 ゃ·ゅ·ょ가 붙으면 두 글자가 합쳐져 한 박자로 소리 나는 '요음'을 배워 봐요.", "words": [{"jp": "しゃしん", "reading": "샤신", "kr": "사진"}, {"jp": "おちゃ", "reading": "오챠", "kr": "차 (녹차)"}, {"jp": "りょこう", "reading": "료코우", "kr": "여행"}], "dialogue": {"jp": "[하루] すみません、しゃしんを とっても いいですか？", "romaji": "스미마센, 샤신오 톳테모 이이데스카?", "kr": "저기요, 사진 찍어도 될까요?", "subJp": "[아저씨] もちろん！はい、チーズ！", "subKr": "물론이죠! 자, 치즈!"}, "size": 13356303, "sizeText": "12.7 MB", "file": "videos/haru-day15-shorts-30s.mp4", "thumb": "thumbs/haru-day15.jpg"}, {"day": 14, "date": "2026-12-12", "title": "히라가나 탁음·반탁음 ば·ぱ행", "badge": "히라가나 탁음·반탁음", "story": "は행(は·ひ·ふ·へ·ほ)에는 점 두 개(゛)와 동그라미(゜) 두 가지가 붙어요! 점 두 개는 ㅂ 소리(ば행), 동그라미는 '빵!' 터지는 ㅍ 소리(ぱ행)예요.", "words": [{"jp": "かばん", "reading": "카반", "kr": "가방"}, {"jp": "たべる", "reading": "타베루", "kr": "먹다"}, {"jp": "えんぴつ", "reading": "엔피츠", "kr": "연필"}], "dialogue": {"jp": "[하루] よし、がんばります！", "romaji": "요시, 간바리마스!", "kr": "좋아, 열심히 할게요!", "subJp": "[친구] うん！おべんとうは あとで たべようね！", "subKr": "응! 도시락은 나중에 먹자!"}, "size": 10521497, "sizeText": "10.0 MB", "file": "videos/haru-day14-shorts-30s.mp4", "thumb": "thumbs/haru-day14.jpg"}, {"day": 13, "date": "2026-12-11", "title": "히라가나 탁음 だ행", "badge": "히라가나 탁음", "story": "た행(た·ち·つ·て·と) 오른쪽 위에 점 두 개(゛)를 붙이면 ㄷ/ㅈ 소리가 나는 だ행이 돼요!", "words": [{"jp": "だれ", "reading": "다레", "kr": "누구"}, {"jp": "でんわ", "reading": "덴와", "kr": "전화"}, {"jp": "まど", "reading": "마도", "kr": "창문"}], "dialogue": {"jp": "[하루] この ぬいぐるみ、だいすきです！", "romaji": "코노 누이구루미, 다이스키데스!", "kr": "이 인형, 정말 좋아해요!", "subJp": "[친구] えっ、だれに もらったの？", "subKr": "어, 누구한테 받았어?"}, "size": 10005379, "sizeText": "9.5 MB", "file": "videos/haru-day13-shorts-30s.mp4", "thumb": "thumbs/haru-day13.jpg"}, {"day": 12, "date": "2026-12-10", "title": "히라가나 탁음 ざ행", "badge": "히라가나 탁음", "story": "이틀째 탁음! さ행 오른쪽 위에 점 두 개(゛)를 찍으면 ざ행(자·지·즈·제·조)이 돼요. 식당에서 물 주문하는 필수 문장도 함께 익혀요.", "words": [{"jp": "かざん", "reading": "카잔", "kr": "화산"}, {"jp": "ちず", "reading": "치즈", "kr": "지도"}, {"jp": "みず", "reading": "미즈", "kr": "물"}], "dialogue": {"jp": "[하루] すみません、みずを ください。", "romaji": "스미마센, 미즈오 쿠다사이.", "kr": "저기요, 물 좀 주세요.", "subJp": "[점원] はい、すぐ おもちします！", "subKr": "네, 바로 가져다 드릴게요!"}, "size": 9289875, "sizeText": "8.9 MB", "file": "videos/haru-day12-shorts-30s.mp4", "thumb": "thumbs/haru-day12.jpg"}, {"day": 11, "date": "2026-12-09", "title": "히라가나 탁음 が행", "badge": "히라가나 탁음", "story": "청음 46자 완주 후 첫걸음! か행(か·き·く·け·こ) 오른쪽 위에 점 두 개(゛)가 붙으면 탁음 が행(가·기·구·게·고)이 돼요.", "words": [{"jp": "かぎ", "reading": "카기", "kr": "열쇠"}, {"jp": "ごご", "reading": "고고", "kr": "오후"}, {"jp": "えいが", "reading": "에이가", "kr": "영화"}], "dialogue": {"jp": "[하루] チケット、ありがとうございます！", "romaji": "치켓토, 아리가토오고자이마스!", "kr": "티켓 감사합니다!", "subJp": "[점원] どういたしまして！じゅうにばん スクリーンですよ。", "subKr": "천만에요! 12번 스크린이에요."}, "size": 9718086, "sizeText": "9.3 MB", "file": "videos/haru-day11-shorts-30s.mp4", "thumb": "thumbs/haru-day11.jpg"}, {"day": 10, "date": "2026-12-08", "title": "히라가나 わ행·ん · 청음 46자 완주!", "badge": "히라가나 청음", "story": "축하해요! 오늘 배운 わ·を·ん까지 모이면 일본어 기본 글자(히라가나 청음) 46자 전부 완주예요!", "words": [{"jp": "わたし", "reading": "와타시", "kr": "나, 저"}, {"jp": "にほん", "reading": "니혼", "kr": "일본"}, {"jp": "おんせん", "reading": "온센", "kr": "온천"}], "dialogue": {"jp": "[하루] この ほんを かいます！", "romaji": "코노 혼오 카이마스!", "kr": "이 책을 살게요!", "subJp": "[점원] ありがとうございます！にほんの おんせんの ほんですね。", "subKr": "감사합니다! 일본 온천 책이네요."}, "size": 11743957, "sizeText": "11.2 MB", "file": "videos/haru-day10-shorts-30s.mp4", "thumb": "thumbs/haru-day10.jpg"}, {"day": 9, "date": "2026-12-07", "title": "히라가나 ら행", "badge": "히라가나 청음", "story": "일본어 '라행'은 영어의 R과 L 중간처럼 혀끝을 입천장에 가볍게 한 번 튕겨서 발음해요. 내일 Day 10만 지나면 청음 46자 완주예요!", "words": [{"jp": "さくら", "reading": "사쿠라", "kr": "벚꽃"}, {"jp": "くるま", "reading": "쿠루마", "kr": "자동차"}, {"jp": "そら", "reading": "소라", "kr": "하늘"}], "dialogue": {"jp": "[하루] さようなら！また あしたね！", "romaji": "사요오나라! 마타 아시타네!", "kr": "안녕히 가세요! 내일 또 봐요!", "subJp": "[친구] うん、また あした！くるまに きをつけてね。", "subKr": "응, 내일 봐! 차 조심해."}, "size": 10784724, "sizeText": "10.3 MB", "file": "videos/haru-day9-shorts-30s.mp4", "thumb": "thumbs/haru-day9.jpg"}, {"day": 8, "date": "2026-12-06", "title": "히라가나 や행", "badge": "히라가나 청음", "story": "오늘은 や·ゆ·よ 3글자뿐이라 가볍게 끝낼 수 있어요! 산(やま), 눈(ゆき), 꿈(ゆめ)처럼 예쁜 단어들을 읽어 봐요.", "words": [{"jp": "やま", "reading": "야마", "kr": "산"}, {"jp": "ゆき", "reading": "유키", "kr": "눈"}, {"jp": "ゆめ", "reading": "유메", "kr": "꿈"}], "dialogue": {"jp": "[하루] おやすみなさい。いい ゆめを！", "romaji": "오야스미나사이. 이이 유메오!", "kr": "안녕히 주무세요. 좋은 꿈 꿔요!", "subJp": "[친구] おやすみ！あしたは やまに のぼりましょう！", "subKr": "잘 자! 내일은 산에 올라가요!"}, "size": 8082891, "sizeText": "7.7 MB", "file": "videos/haru-day8-shorts-30s.mp4", "thumb": "thumbs/haru-day8.jpg"}, {"day": 7, "date": "2026-12-05", "title": "히라가나 ま행", "badge": "히라가나 청음", "story": "오늘은 ま·み·む·め·も 5글자를 익히고, 곰(くま)·귀(みみ)·비(あめ) 같은 귀여운 단어들을 바로 읽어 봐요!", "words": [{"jp": "くま", "reading": "쿠마", "kr": "곰"}, {"jp": "みみ", "reading": "미미", "kr": "귀"}, {"jp": "あめ", "reading": "아메", "kr": "비 (또는 사탕)"}], "dialogue": {"jp": "[하루] もう いちど おねがいします。", "romaji": "모오 이치도 오네가이시마스.", "kr": "다시 한 번 부탁드려요.", "subJp": "[점원] はい！この くまは にせんえん ですよ。", "subKr": "네! 이 곰은 2,000엔이에요."}, "size": 10783410, "sizeText": "10.3 MB", "file": "videos/haru-day7-shorts-30s.mp4", "thumb": "thumbs/haru-day7.jpg"}, {"day": 6, "date": "2026-12-04", "title": "히라가나 は행", "badge": "히라가나 청음", "story": "오늘은 입술로 바람을 부는 느낌의 5글자 は·ひ·ふ·へ·ほ를 배워요. 첫 만남 인사 'はじめまして'도 함께 익혀 봐요!", "words": [{"jp": "はな", "reading": "하나", "kr": "꽃 · 코"}, {"jp": "ひと", "reading": "히토", "kr": "사람"}, {"jp": "ふね", "reading": "후네", "kr": "배"}], "dialogue": {"jp": "[하루] はじめまして！いい はなですね。", "romaji": "하지메마시테! 이이 하나데스네.", "kr": "처음 뵙겠습니다! 꽃이 예쁘네요.", "subJp": "[점원] ありがとうございます！ゆっくり みてくださいね。", "subKr": "감사합니다! 천천히 구경하세요."}, "size": 15350181, "sizeText": "14.6 MB", "file": "videos/haru-day6-shorts-30s.mp4", "thumb": "thumbs/haru-day6.jpg"}, {"day": 5, "date": "2026-12-03", "title": "히라가나 な행", "badge": "히라가나 청음", "story": "오늘은 강아지(いぬ), 고양이(ねこ), 물고기(さかな)를 읽을 수 있는 な·に·ぬ·ね·の 5글자를 배워요!", "words": [{"jp": "いぬ", "reading": "이누", "kr": "강아지"}, {"jp": "ねこ", "reading": "네코", "kr": "고양이"}, {"jp": "さかな", "reading": "사카나", "kr": "물고기"}], "dialogue": {"jp": "[하루] ただいま！", "romaji": "타다이마!", "kr": "다녀왔습니다!", "subJp": "[친구] おかえり！いぬと ねこが まってたよ。", "subKr": "어서 와! 강아지랑 고양이가 기다렸어."}, "size": 10337148, "sizeText": "9.9 MB", "file": "videos/haru-day5-shorts-30s.mp4", "thumb": "thumbs/haru-day5.jpg"}, {"day": 4, "date": "2026-12-02", "title": "히라가나 た행", "badge": "히라가나 청음", "story": "벌써 Day 4! 오늘은 た·ち·つ·て·と를 배워요. 'ち(치)'와 'つ(츠)'처럼 발음이 달라지는 글자가 포인트예요.", "words": [{"jp": "て", "reading": "테", "kr": "손"}, {"jp": "くつ", "reading": "쿠츠", "kr": "신발"}, {"jp": "とけい", "reading": "토케이", "kr": "시계"}], "dialogue": {"jp": "[하루] いってきます！", "romaji": "잇테키마스!", "kr": "다녀오겠습니다!", "subJp": "[엄마] いってらっしゃい！とけい、わすれないでね。", "subKr": "다녀오세요! 시계 잊지 마세요."}, "size": 11568508, "sizeText": "11.0 MB", "file": "videos/haru-day4-shorts-30s.mp4", "thumb": "thumbs/haru-day4.jpg"}, {"day": 3, "date": "2026-12-01", "title": "히라가나 さ행", "badge": "히라가나 청음", "story": "12월 첫날! 오늘 배울 さ·し·す·せ·そ에서는 'し'만 '시'로 발음되는 게 포인트예요. 초밥(すし)과 우산(かさ)도 바로 읽을 수 있어요.", "words": [{"jp": "かさ", "reading": "카사", "kr": "우산"}, {"jp": "すし", "reading": "스시", "kr": "초밥"}, {"jp": "いす", "reading": "이스", "kr": "의자"}], "dialogue": {"jp": "[하루] すみません、すしやは どこですか？", "romaji": "스미마센, 스시야와 도코데스카?", "kr": "저기요, 초밥집은 어디예요?", "subJp": "[역무원] ２かいを でて みぎですよ。", "subKr": "2층에서 내려서 오른쪽이에요."}, "size": 9636173, "sizeText": "9.2 MB", "file": "videos/haru-day3-shorts-30s.mp4", "thumb": "thumbs/haru-day3.jpg"}, {"day": 2, "date": "2026-11-30", "title": "히라가나 か행", "badge": "히라가나 청음", "story": "어제 배운 あ행에 'ㅋ' 소리만 얹으면 돼요! か·き·く·け·こ 5글자로 얼굴(かお), 나무(き), 연못(いけ)을 바로 읽어 봐요.", "words": [{"jp": "かお", "reading": "카오", "kr": "얼굴"}, {"jp": "き", "reading": "키", "kr": "나무"}, {"jp": "いけ", "reading": "이케", "kr": "연못"}], "dialogue": {"jp": "[하루] ありがとうございます！", "romaji": "아리가토오고자이마스!", "kr": "감사합니다!", "subJp": "[아저씨] どういたしまして。いい いけですね。", "subKr": "천만에요. 좋은 연못이네요."}, "size": 11947457, "sizeText": "11.4 MB", "file": "videos/haru-day2-shorts-30s.mp4", "thumb": "thumbs/haru-day2.jpg"}, {"day": 1, "date": "2026-11-29", "title": "히라가나 あ행 · 첫 10분 일본어", "badge": "히라가나 청음", "story": "매일 새벽 5시, 딱 10분 일본어 첫날이에요! 모음 기본 5글자 あ·い·う·え·お만 눈으로 익히고 첫 단어를 읽어 봐요.", "words": [{"jp": "あい", "reading": "아이", "kr": "사랑"}, {"jp": "いえ", "reading": "이에", "kr": "집"}, {"jp": "うえ", "reading": "우에", "kr": "위"}], "dialogue": {"jp": "[하루] おはようございます！", "romaji": "오하요오고자이마스!", "kr": "좋은 아침이에요!", "subJp": "[이웃] おはようございます！きょうも いい てんきですね。", "subKr": "좋은 아침이에요! 오늘도 날씨가 좋네요."}, "size": 13103547, "sizeText": "12.5 MB", "file": "videos/haru-day1-shorts-30s.mp4", "thumb": "thumbs/haru-day1.jpg"}];
+const TOTAL_BYTES = 275250582;
+const LATEST_DAY = 27;
+
+const FMT = {
+  size(n){
+    if(n>=1048576) return (n/1048576).toFixed(1)+' MB';
+    if(n>=1024) return (n/1024).toFixed(0)+' KB';
+    return n+' B';
+  },
+  date(d){
+    if(!d) return '';
+    const [y,m,dd]=d.split('-').map(Number);
+    const w=['일','월','화','수','목','금','토'][new Date(Date.UTC(y,m-1,dd)).getUTCDay()];
+    return `${y}.${String(m).padStart(2,'0')}.${String(dd).padStart(2,'0')} (${w})`;
+  },
+  esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+};
+
+const RANGES = [
+  {id:'all', label:'전체', test:()=>true},
+  {id:'latest', label:'최신', test:l=>l.day===LATEST_DAY},
+  {id:'hira', label:'히라가나 (Day 1–15)', test:l=>l.day<=15},
+  {id:'kata', label:'가타카나 청음 (Day 16–25)', test:l=>l.day>=16&&l.day<=25},
+  {id:'advanced', label:'가타카나 탁음·회화 (Day 26+)', test:l=>l.day>=26},
+];
+
+let state={q:'',range:'all',sort:'desc'};
+
+function wordsHtml(words, hideKr){
+  return (words||[]).map(w=>`<span class="word"><span class="wjp jp">${FMT.esc(w.jp)}</span><span class="wkr">${FMT.esc(w.kr||'')}</span></span>`).join('');
+}
+
+function renderHero(){
+  const l = LESSONS.find(x=>x.day===LATEST_DAY) || LESSONS[0];
+  if(!l) return;
+  const hero=document.getElementById('hero');
+  const dlg=l.dialogue||{};
+  const mainLines=String(dlg.jp||'').split('\n').filter(Boolean);
+  const krLines=String(dlg.kr||'').split(' / ').map(s=>s.trim()).filter(Boolean);
+  const dialogHtml=mainLines.map((jp,i)=>{
+    const kr=krLines[i]||'';
+    return `<div class="line"><span class="jp jp">${FMT.esc(jp)}</span><span class="kr">${FMT.esc(kr)}</span></div>`;
+  }).join('');
+  hero.innerHTML=`
+    <div class="hero-card">
+      <div class="hero-media">
+        <video id="heroVideo" controls playsinline preload="metadata" poster="${FMT.esc(l.thumb)}" src="${FMT.esc(l.file)}"></video>
+      </div>
+      <div class="hero-body">
+        <span class="new-tag"><span class="dot"></span>NEW · 오늘의 최신 회차</span>
+        <div class="hero-meta">
+          <span class="day-chip">Day ${l.day}</span>
+          <span class="badge">${FMT.esc(l.badge)}</span>
+          <span class="date">${FMT.date(l.date)}</span>
+          <span class="date">· 9:16 · 30초 쇼츠 · ${FMT.esc(l.sizeText)}</span>
+        </div>
+        <h1 class="jp" style="font-family:inherit">${FMT.esc(l.title)}</h1>
+        ${l.story?`<p class="story">${FMT.esc(l.story)}</p>`:''}
+        <div class="dialog">${dialogHtml}</div>
+        <div class="words">${wordsHtml(l.words,false)}</div>
+        <div class="hero-actions">
+          <a class="btn primary" href="${FMT.esc(l.file)}" download="haru-day${l.day}-shorts-30s.mp4">⬇ 이번 회차 다운로드 <span class="size">${FMT.esc(l.sizeText)}</span></a>
+          <button class="btn ghost" type="button" data-open="${l.day}">🔍 자세히 보기</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderChips(){
+  const box=document.getElementById('chips');
+  box.innerHTML=RANGES.map(r=>`<button type="button" class="chip" data-range="${r.id}" aria-pressed="${r.id===state.range}">${r.label}</button>`).join('');
+}
+
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  let list=LESSONS.filter(l=>{
+    const r=RANGES.find(x=>x.id===state.range)||RANGES[0];
+    if(!r.test(l)) return false;
+    if(!q) return true;
+    const hay=[String(l.day),'day '+l.day,l.date,l.title,l.badge,l.story,(l.words||[]).map(w=>`${w.jp} ${w.reading||''} ${w.kr||''}`).join(' '),(l.dialogue||{}).jp,(l.dialogue||{}).kr].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  list.sort((a,b)=>state.sort==='asc'?a.day-b.day:b.day-a.day);
+  return list;
+}
+
+function renderGrid(){
+  const list=filtered();
+  const grid=document.getElementById('grid');
+  const line=document.getElementById('resultLine');
+  line.innerHTML=`<b>${list.length}편</b> / 전체 ${LESSONS.length}편 · 총 ${FMT.size(TOTAL_BYTES)}${state.q?` · 검색어 “${FMT.esc(state.q)}”`:''}`;
+  if(!list.length){
+    grid.innerHTML=`<div class="empty"><b>검색 결과가 없어요</b>다른 단어로 검색하거나 필터를 ‘전체’로 바꿔 보세요.</div>`;
+    return;
+  }
+  grid.innerHTML=list.map(l=>`
+    <article class="card">
+      <button class="thumb" type="button" data-open="${l.day}" aria-label="Day ${l.day} 미리보기">
+        <img loading="lazy" src="${FMT.esc(l.thumb)}" alt="Day ${l.day} 쇼츠 장면">
+        <span class="d-badge">Day ${l.day}</span>
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="d-dur">30초 · 9:16</span>
+      </button>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="pill">${FMT.esc(l.badge)}</span>
+          <span class="card-date">${FMT.date(l.date)}</span>
+        </div>
+        <h3>${FMT.esc(l.title)}</h3>
+        <div class="words">${wordsHtml(l.words,true)}</div>
+        <div class="card-foot">
+          <span class="size">${FMT.esc(l.sizeText)}</span>
+          <span class="spacer"></span>
+          <button class="btn sm ghost" type="button" data-open="${l.day}">미리보기</button>
+          <a class="btn sm primary" href="${FMT.esc(l.file)}" download="haru-day${l.day}-shorts-30s.mp4">⬇ 다운로드</a>
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+function openModal(day){
+  const l=LESSONS.find(x=>x.day===Number(day));
+  if(!l) return;
+  const dlg=l.dialogue||{};
+  const lines=String(dlg.jp||'').split('\n').filter(Boolean);
+  const rom=String(dlg.romaji||'').split(' / ');
+  const kr=String(dlg.kr||'').split(' / ');
+  const info=document.getElementById('mInfo');
+  info.innerHTML=`
+    <div class="meta">
+      <span class="day-chip">Day ${l.day}</span>
+      <span class="pill">${FMT.esc(l.badge)}</span>
+      <span>${FMT.date(l.date)}</span>
+      <span>· ${FMT.esc(l.sizeText)}</span>
+    </div>
+    <h2 class="jp" style="font-family:inherit">${FMT.esc(l.title)}</h2>
+    ${l.story?`<p class="story">${FMT.esc(l.story)}</p>`:''}
+    <h4>오늘의 회화</h4>
+    <div class="dlg">${lines.map((jp,i)=>`
+      <div class="dlg-line">
+        <span class="jp jp">${FMT.esc(jp)}</span>
+        ${rom[i]?`<span class="rom">${FMT.esc(rom[i])}</span>`:''}
+        ${kr[i]?`<span class="kr">${FMT.esc(kr[i])}</span>`:''}
+      </div>`).join('')}</div>
+    <h4>스토리 속 단어</h4>
+    <div class="words">${(l.words||[]).map(w=>`<span class="word"><span class="wjp jp">${FMT.esc(w.jp)}</span><span class="wkr">${FMT.esc(w.reading?w.reading+' · ':'')}${FMT.esc(w.kr||'')}</span></span>`).join('')}</div>
+    <div class="modal-actions">
+      <a class="btn primary" href="${FMT.esc(l.file)}" download="haru-day${l.day}-shorts-30s.mp4">⬇ 다운로드 <span class="size">${FMT.esc(l.sizeText)}</span></a>
+    </div>`;
+  const v=document.getElementById('mVideo');
+  v.src=l.file; v.poster=l.thumb;
+  const m=document.getElementById('modal');
+  if(typeof m.showModal==='function'){ if(!m.open) m.showModal(); } else { m.setAttribute('open',''); }
+  document.body.style.overflow='hidden';
+  v.play().catch(()=>{});
+}
+
+function closeModal(){
+  const m=document.getElementById('modal');
+  const v=document.getElementById('mVideo');
+  try{ v.pause(); }catch(e){}
+  v.removeAttribute('src'); v.load();
+  if(m.open) m.close(); else m.removeAttribute('open');
+  document.body.style.overflow='';
+}
+
+/* theme */
+function currentTheme(){
+  const t=document.documentElement.dataset.theme;
+  if(t==='light'||t==='dark') return t;
+  return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+}
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('haru-theme',t);}catch(e){}
+  document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('statPill').textContent=`Day ${LESSONS[LESSONS.length-1]?.day??0}~${LATEST_DAY} · ${LESSONS.length}편 · ${FMT.size(TOTAL_BYTES)}`;
+  document.getElementById('themeBtn').textContent = currentTheme()==='dark'?'☀️':'🌙';
+  document.getElementById('themeBtn').addEventListener('click',()=>applyTheme(currentTheme()==='dark'?'light':'dark'));
+
+  renderHero(); renderChips(); renderGrid();
+
+  document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;renderGrid();});
+  document.getElementById('chips').addEventListener('click',e=>{
+    const b=e.target.closest('[data-range]'); if(!b) return;
+    state.range=b.dataset.range;
+    document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.range===state.range));
+    renderGrid();
+  });
+  document.querySelectorAll('.sort-box [data-sort]').forEach(b=>b.addEventListener('click',()=>{
+    state.sort=b.dataset.sort;
+    document.querySelectorAll('.sort-box [data-sort]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sort===state.sort));
+    renderGrid();
+  }));
+  document.addEventListener('click',e=>{
+    const o=e.target.closest('[data-open]'); if(o){openModal(o.dataset.open);}
+  });
+  document.getElementById('mClose').addEventListener('click',closeModal);
+  document.getElementById('modal').addEventListener('click',e=>{ if(e.target.id==='modal'||e.target.id==='modalInner') closeModal(); });
+  document.getElementById('modal').addEventListener('cancel',e=>{e.preventDefault();closeModal();});
+  document.getElementById('modal').addEventListener('close',()=>{
+    const v=document.getElementById('mVideo'); try{v.pause();}catch(e){}
+    document.body.style.overflow='';
+  });
+});
+</script>
+</body>
+</html>

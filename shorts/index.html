@@ -300,38 +300,7 @@ dialog.modal::backdrop{background:rgba(6,8,13,.72);backdrop-filter:blur(6px)}
 .modal .words .word{font-size:13px}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 
-/* series (16:9 드라마 · 브이로그) */
-.series-sec{padding:26px 0 4px}
-.series-sec:empty{display:none}
-.series-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.series-head h2{margin:0;font-size:19px;letter-spacing:-.02em}
-.series-head .sub{font-size:13px;color:var(--muted)}
-.grid.s-grid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));padding:0 0 6px}
-.series-sec .grid.s-grid{padding-bottom:8px}
-.card.series-card .thumb img{object-position:50% 50%}
-.card.series-card .d-dur{font-size:12px}
-.card.series-card .pill{font-weight:700}
-.card.series-card.drama .pill{background:color-mix(in srgb,#ff5d84 13%, transparent);color:#d92b5a;border-color:color-mix(in srgb,#ff5d84 32%, transparent)}
-html[data-theme="dark"] .card.series-card.drama .pill{color:#ff8aa5}
-@media (prefers-color-scheme: dark){
-  html:not([data-theme="light"]) .card.series-card.drama .pill{color:#ff8aa5}
-}
-.card.series-card.vlog .pill{background:color-mix(in srgb,#f2a516 15%, transparent);color:#a86b00;border-color:color-mix(in srgb,#f2a516 34%, transparent)}
-html[data-theme="dark"] .card.series-card.vlog .pill{color:#ffd257}
-@media (prefers-color-scheme: dark){
-  html:not([data-theme="light"]) .card.series-card.vlog .pill{color:#ffd257}
-}
-.card-sum{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card.series-card .yt-copy-bar{margin-top:0}
-.card.series-card .yt-copy-bar .btn{font-size:12px;padding:6px 10px;border-radius:9px}
-.modal-card.land{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);width:min(880px,100%);max-height:min(94vh,920px)}
-.modal-card.land .modal-video{min-height:0;background:#000}
-.modal-card.land .modal-video video{width:100%;height:auto;max-height:56vh;aspect-ratio:16/9;object-fit:contain}
-.modal-card.land .modal-info{min-height:0;padding:20px 24px 22px;gap:12px}
-.chapter-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
-.chapter-list li{display:flex;gap:10px;font-size:12.5px;color:var(--muted);border-bottom:1px dashed var(--line);padding:5px 0}
-.chapter-list li:last-child{border-bottom:0}
-.chapter-list li b{color:var(--accent-2);font-variant-numeric:tabular-nums;flex:0 0 auto}
+
 
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 footer a{color:var(--muted)}
@@ -344,8 +313,7 @@ footer a{color:var(--muted)}
   .modal-card{grid-template-columns:1fr;max-height:94vh;overflow:auto}
   .modal-video{max-height:50vh}
   .modal-video video{max-height:50vh}
-  .modal-card.land .modal-video video{max-height:46vh}
-  .grid.s-grid{grid-template-columns:1fr}
+  
   .sort-box{margin-left:0}
 }
 @media (max-width:520px){
@@ -378,10 +346,6 @@ footer a{color:var(--muted)}
 <main class="wrap">
   <section class="teacher-sec" id="teacher" aria-label="선생님 하루 · 글자 행별 코스"></section>
 
-  <section class="series-sec" id="drama" aria-label="드라마 · 계절이 너에게 닿을 때"></section>
-
-  <section class="series-sec" id="vlog" aria-label="하루의 브이로그"></section>
-
   <section class="hero" id="hero" aria-label="최신 회차"></section>
 
   <section class="toolbar" aria-label="검색과 필터">
@@ -403,7 +367,7 @@ footer a{color:var(--muted)}
 </main>
 
 <footer class="wrap">
-  <span>하루의 일본어 · 매일 새벽 5시 새 회차 업데이트 · 최신 회차 Day 27 (2026.12.25) · ❤️ 드라마 · ☀️ 브이로그</span>
+  <span>하루의 일본어 · 매일 새벽 5시 새 회차 업데이트 · 최신 회차 Day 27 (2026.12.25)</span>
   <a href="https://github.com/leon1537/leon-office" target="_blank" rel="noopener">GitHub 저장소</a>
 </footer>
 
@@ -422,8 +386,8 @@ const LESSONS = [{"day": 27, "date": "2026-12-25", "title": "도쿄 디저트 �
 const TOTAL_BYTES = 274024728;
 const LATEST_DAY = 27;
 const TEACHERS = [{"ep": 1, "script": "hiragana", "scriptKo": "히라가나", "scriptNo": 1, "scriptTotal": 10, "row": "あ행", "chars": ["あ", "い", "う", "え", "お"], "readings": ["아", "이", "우", "에", "오"], "romaji": ["a", "i", "u", "e", "o"], "date": "2026-12-25", "title": "히라가나 1/10 · あ행 (あ·い·う·え·お)", "size": 2410369, "sizeText": "2.3 MB", "duration": 53.57, "file": "videos/haru-teacher-hira-a.mp4", "download": "haru-teacher-hira-a.mp4", "preview": "previews/haru-teacher-hira-a-preview.mp4", "thumb": "thumbs/haru-teacher-hira-a.jpg"}];
-const DRAMAS = [{"kind": "drama", "ep": 1, "series": "계절이 너에게 닿을 때", "title": "비가 오던 오후", "theme": "", "summary": "도쿄 출장을 앞둔 서울의 여행 콘텐츠 기획자 도윤은 \"이번엔 그냥 일만 하자\"고 다짐한다. 비를 피해 들어간 도쿄의 작은 북카페 'BOOK & DAY'에서 카페 주인 하루를 만나 떨어진 한국어 책 한 권으로 첫 대화를 나누고, '괜찮아요'와 '보고 싶어요'를 서로의 언어로 가르쳐 주며 두 사람의 계절이 조용히 시작된다.", "chapters": [{"t": "00:04", "label": "SCENE 01 · 서울 / 도윤의 집 / 아침"}, {"t": "00:30", "label": "SCENE 02 · 서울 / 회사 / 오전"}, {"t": "01:03", "label": "SCENE 03 · 도쿄 북카페 BOOK & DAY / 오후 — 첫 만남"}, {"t": "01:56", "label": "SCENE 04 · 도쿄 북카페 BOOK & DAY / 오후 늦게 — 떨어진 한국어 책"}, {"t": "03:00", "label": "SCENE 05 · 도쿄 북카페 BOOK & DAY / 저녁 — '괜찮아요' 발음 레슨"}, {"t": "03:49", "label": "SCENE 06 · 도쿄 / 호텔 / 밤 — BOOK & DAY 영수증"}, {"t": "04:18", "label": "SCENE 07 · 도쿄 북카페 BOOK & DAY / 다음 날 오후 — 기억하시네요"}, {"t": "05:00", "label": "SCENE 08 · 도쿄 북카페 BOOK & DAY / 오후 늦게 — '보고 싶어요' 발음 레슨"}, {"t": "05:44", "label": "SCENE 09 · 도쿄 / 골목길 / 저녁 — 서로의 이름을 부르며"}, {"t": "06:31", "label": "SCENE 10 · 도쿄 / 각자의 방 / 밤 — 내일도 가고 싶은 카페"}], "date": "2026-12-25", "duration": "7:22", "size": 64190752, "sizeText": "61.2 MB", "file": "videos/drama-season-ep01.mp4", "download": "drama-season-ep01.mp4", "preview": "previews/drama-season-ep01-preview.mp4", "thumb": "thumbs/drama-season-ep01.jpg", "youtube": {"title": "[드라마 1화] 계절이 너에게 닿을 때 — 비가 오던 오후 | 서울에서 도쿄로, 북카페 첫 만남 (보이스 드라마)", "desc": "❤️ 로맨스 드라마 《계절이 너에게 닿을 때》 제1화 — 「비가 오던 오후」\n\n서울의 여행 콘텐츠 기획자 '도윤'은 도쿄 출장을 앞둔 아침, \"이번엔 그냥 일만 하자\"고 다짐합니다.\n비를 피해 들어간 도쿄의 작은 북카페 'BOOK & DAY'에서 카페 주인 '하루'를 만나고, 떨어진 한국어 책 한 권과 서툰 인사가 두 사람의 첫 대화를 시작하는데… ☔📖\n\n🎬 이번 화 장면 (전 10 SCENE)\n00:04 SCENE 01 · 서울 / 도윤의 집 / 아침\n00:30 SCENE 02 · 서울 / 회사 / 오전\n01:03 SCENE 03 · 도쿄 북카페 BOOK & DAY / 오후 — 첫 만남\n01:56 SCENE 04 · 도쿄 북카페 BOOK & DAY / 오후 늦게 — 떨어진 한국어 책\n03:00 SCENE 05 · 도쿄 북카페 BOOK & DAY / 저녁 — '괜찮아요' 발음 레슨\n03:49 SCENE 06 · 도쿄 / 호텔 / 밤 — BOOK & DAY 영수증\n04:18 SCENE 07 · 도쿄 북카페 BOOK & DAY / 다음 날 오후 — 기억하시네요\n05:00 SCENE 08 · 도쿄 북카페 BOOK & DAY / 오후 늦게 — '보고 싶어요' 발음 레슨\n05:44 SCENE 09 · 도쿄 / 골목길 / 저녁 — 서로의 이름을 부르며\n06:31 SCENE 10 · 도쿄 / 각자의 방 / 밤 — 내일도 가고 싶은 카페\n\n💌 출연\n하루(하루의 일본어) · 강도윤 · 박준호 · 사토 미나 · 팀장 · 내레이션\n* 하루의 목소리는 '하루의 일본어' 시리즈와 같은 목소리로 이어집니다.\n\n📅 《계절이 너에게 닿을 때》는 전 16부작 미니시리즈로, 새 회차가 완성되는 대로 이곳에 올라옵니다.\n\n구독과 좋아요는 다음 화를 만드는 큰 힘이 됩니다 💗👍\n\n#계절이너에게닿을때 #보이스드라마 #로맨스드라마 #오리지널드라마 #하루 #하루의일본어 #AI드라마\n\n※ 본 채널의 캐릭터, 이미지, 영상 및 음성 콘텐츠는 AI(인공지능) 기술을 활용하여 제작되었습니다. 🤖", "tags": "계절이 너에게 닿을 때,계절이너에게닿을때,보이스 드라마,로맨스 드라마,로맨스,드라마,오리지널 드라마,하루,하루의 일본어,도쿄,북카페,첫만남,서울,일본어,멜로,AI 드라마,16부작,드라마 1화,voice drama,romance drama"}}];
-const VLOGS = [{"kind": "vlog", "ep": 1, "series": "하루의 브이로그", "title": "도쿄의 평범한 하루", "theme": "일상", "summary": "도쿄에서 카페를 운영하는 하루의 하루를 아침 7시부터 밤 10시까지 담은 5분 브이로그. 기상·아침 커피·출근길 골목·오전 업무·점심 도시락·서점·노을 산책·저녁 식사·밤 일기까지 9개 장면, 18개의 일본어 내레이션을 한글 발음·뜻 자막과 함께 듣는다.", "chapters": [{"t": "00:04", "label": "07:00 아침 기상 — 창문을 열고 아침 공기 마시기"}, {"t": "00:36", "label": "07:30 아침 커피 — 드립 커피와 토스트"}, {"t": "01:08", "label": "08:30 출근길 골목 — 역까지 걷는 조용한 동네"}, {"t": "01:40", "label": "10:00 오전 업무 — 창가 카페에서 집중"}, {"t": "02:13", "label": "12:30 점심 도시락 — 공원 벤치에서"}, {"t": "02:45", "label": "15:30 오후 휴식 · 서점"}, {"t": "03:17", "label": "18:30 노을 산책 — 강변의 저녁 노을"}, {"t": "03:50", "label": "20:00 저녁 식사 — 된장국과 밥"}, {"t": "04:22", "label": "22:00 밤 일기 — 허브티 한 잔과 하루 마무리"}], "date": "2026-12-25", "duration": "4:58", "size": 66285524, "sizeText": "63.2 MB", "file": "videos/haru-vlog-ep01.mp4", "download": "haru-vlog-ep01.mp4", "preview": "previews/haru-vlog-ep01-preview.mp4", "thumb": "thumbs/haru-vlog-ep01.jpg", "youtube": {"title": "[하루의 브이로그 EP.01] 도쿄의 평범한 하루 ☀️ 아침 7시부터 밤 10시까지 | 일본어 내레이션·한글 자막", "desc": "☀️ 하루의 브이로그 EP.01 — 도쿄의 평범한 하루\n\n도쿄에서 작은 카페를 운영하는 하루의 하루를 아침 7시부터 밤 10시까지 함께 걸어요.\n일본어 내레이션과 한글 발음·뜻 3줄 자막으로, 진짜 일본어 일상 표현을 브이로그처럼 듣고 따라 말해 볼 수 있어요. 🎧\n\n🕖 오늘의 시간표\n00:04 07:00 아침 기상 — おはようございます！\n00:36 07:30 아침 커피 — 드립 커피와 토스트\n01:08 08:30 출근길 골목 — 역까지 걷는 조용한 동네\n01:40 10:00 오전 업무 — 창가 카페에서 집중\n02:13 12:30 점심 도시락 — 공원 벤치에서\n02:45 15:30 오후 휴식 · 서점\n03:17 18:30 노을 산책 — 강변의 저녁 노을\n03:50 20:00 저녁 식사 — 된장국과 밥\n04:22 22:00 밤 일기 — 허브티 한 잔과 하루 마무리\n\n📝 오늘의 표현 한 줄\n· おはようございます — 좋은 아침이에요\n· 外で食べるご飯って、なんだかいつもより美味しいですよね — 밖에서 먹는 밥은 왠지 평소보다 더 맛있죠\n· 今日も一日お疲れさまでした — 오늘 하루도 수고 많으셨어요\n\n매일 새로운 하루의 일상을 브이로그로 만나요. 구독과 좋아요는 다음 이야기를 만드는 큰 힘이 됩니다 💗👍\n\n#하루의브이로그 #도쿄브이로그 #일본어공부 #일본어듣기 #일본어내레이션 #하루 #하루의일본어 #VLOG #AI\n\n※ 본 채널의 캐릭터, 이미지, 영상 및 음성 콘텐츠는 AI(인공지능) 기술을 활용하여 제작되었습니다. 🤖", "tags": "하루의 브이로그,하루의브이로그,브이로그,VLOG,도쿄 브이로그,도쿄 일상,일본어 브이로그,일본어 내레이션,일본어 공부,일본어 듣기,기초 일본어,하루,하루의 일본어,도쿄,일상,아침 루틴,카페,일본 여행,tokyo vlog,haru vlog"}}];
+const DRAMAS = [];
+const VLOGS = [];
 const AI_NOTICE = '※ 본 채널의 캐릭터, 이미지, 영상 및 음성 콘텐츠는 AI(인공지능) 기술을 활용하여 제작되었습니다. 🤖';
 
 const FMT = {
@@ -443,8 +407,7 @@ const FMT = {
 
 const RANGES = [
   {id:'all', label:'전체', test:()=>true},
-  {id:'drama', label:'❤️ 드라마 (계절이 너에게 닿을 때)', series:'drama', test:()=>false},
-  {id:'vlog', label:'☀️ 하루의 브이로그', series:'vlog', test:()=>false},
+
   {id:'teacher', label:'👩‍🏫 선생님 하루 (행별)', teacher:true, test:()=>false},
   {id:'latest', label:'최신', test:l=>l.day===LATEST_DAY},
   {id:'hira', label:'기초 문장 (Day 1–15)', test:l=>l.day<=15},
@@ -626,96 +589,7 @@ function ytCopyBarHtml(id, compact, kind){
   </div>`;
 }
 
-/* ---- 16:9 시리즈 (드라마 · 브이로그) ---- */
-function pad2(n){ return String(n).padStart(2,'0'); }
-function epTag(x){ return 'EP.'+pad2(x.ep); }
-function seriesKindLabel(kind){ return kind==='drama'?'❤️ 드라마':'☀️ 하루의 브이로그'; }
-function seriesCardTitle(x){
-  return x.kind==='drama'
-    ? `《${x.series}》 제${x.ep}화 — ${x.title}`
-    : `${x.series} ${epTag(x)} — ${x.title}`;
-}
-function seriesYtMeta(x){
-  const yt=x.youtube||{};
-  const title=String(yt.title||`[${seriesCardTitle(x)}]`).trim();
-  const tags=String(yt.tags||'').trim();
-  let desc=String(yt.desc||'').replace(/\r\n/g,'\n').trim();
-  // AI 제작 안내 문구는 설명 맨 마지막에 항상 정확히 한 번만 들어간다.
-  desc=desc.replace(/\n*※[^\n]*AI\(인공지능\)[^\n]*\s*$/,'').trim();
-  if(!desc){
-    desc=[`${seriesKindLabel(x.kind)} · ${seriesCardTitle(x)}`,'',x.summary||'','','#하루의일본어'].filter(Boolean).join('\n');
-  }
-  desc=desc+'\n\n'+AI_NOTICE;
-  return {title, desc, tags};
-}
-function seriesCardHtml(x){
-  const kind=x.kind;
-  const openId=(kind==='drama'?'d':'v')+x.ep;
-  const title=seriesCardTitle(x);
-  return `
-    <article class="card series-card ${kind}">
-      <button class="thumb" type="button" data-open="${openId}" aria-label="${FMT.esc(title)} 미리보기">
-        <img loading="lazy" src="${FMT.esc(x.thumb)}" alt="${FMT.esc(title)}">
-        <span class="d-badge">${epTag(x)}</span>
-        <span class="play" aria-hidden="true">▶</span>
-        <span class="d-dur">${FMT.esc(x.duration)} · 16:9</span>
-      </button>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="pill">${seriesKindLabel(kind)}</span>
-          <span class="card-date">${FMT.date(x.date)}</span>
-          ${x.theme?`<span class="card-date">· ${FMT.esc(x.theme)}</span>`:''}
-        </div>
-        <h3>${FMT.esc(title)}</h3>
-        ${x.summary?`<p class="card-sum">${FMT.esc(x.summary)}</p>`:''}
-        <div class="card-foot">
-          <span class="size">${FMT.esc(x.sizeText)}</span>
-          <span class="spacer"></span>
-          <button class="btn sm ghost" type="button" data-open="${openId}">미리보기</button>
-          <a class="btn sm primary" href="${FMT.esc(x.file)}" download="${FMT.esc(x.download)}">⬇ 다운로드</a>
-        </div>
-        ${ytCopyBarHtml(x.ep,true,kind)}
-      </div>
-    </article>`;
-}
-function renderSeries(){
-  const configs=[
-    {id:'drama', list:DRAMAS, title:'❤️ 드라마 · 계절이 너에게 닿을 때', sub:'전 16부작 로맨스 보이스 드라마 · 16:9 가로 풀버전'},
-    {id:'vlog', list:VLOGS, title:'☀️ 하루의 브이로그', sub:'도쿄 일상 5분 브이로그 · 일본어 내레이션 + 한글 자막'}
-  ];
-  for(const cfg of configs){
-    const sec=document.getElementById(cfg.id);
-    if(!sec) continue;
-    if(!cfg.list.length){ sec.innerHTML=''; continue; }
-    const list=[...cfg.list].sort((a,b)=>b.ep-a.ep);
-    sec.innerHTML=`
-      <div class="series-head">
-        <h2>${cfg.title}</h2>
-        <span class="sub">${cfg.sub}</span>
-      </div>
-      <div class="grid s-grid">${list.map(seriesCardHtml).join('')}</div>`;
-  }
-}
-function seriesMatches(x, q){
-  if(!q) return true;
-  const yt=x.youtube||{};
-  const hay=[x.kind,seriesKindLabel(x.kind),'EP '+x.ep,'ep'+x.ep,x.series,x.title,x.summary||'',x.theme||'',x.date,(x.chapters||[]).map(c=>c.label).join(' '),yt.title||'',yt.tags||''].join(' ').toLowerCase();
-  return hay.includes(q);
-}
-function renderSeriesGrid(kind){
-  const src=kind==='drama'?DRAMAS:VLOGS;
-  const q=state.q.trim().toLowerCase();
-  const list=src.filter(x=>seriesMatches(x,q)).sort((a,b)=>state.sort==='asc'?a.ep-b.ep:b.ep-a.ep);
-  const grid=document.getElementById('grid');
-  const line=document.getElementById('resultLine');
-  const name=kind==='drama'?'드라마 《계절이 너에게 닿을 때》':'하루의 브이로그';
-  line.innerHTML=`<b>${list.length}편</b> / ${name} 전체 ${src.length}편${state.q?` · 검색어 “${FMT.esc(state.q)}”`:''}`;
-  if(!list.length){
-    grid.innerHTML=`<div class="empty"><b>${name} 회차가 없어요</b>다른 단어로 검색하거나 필터를 ‘전체’로 바꿔 보세요.</div>`;
-    return;
-  }
-  grid.innerHTML=list.map(seriesCardHtml).join('');
-}
+
 
 function renderHero(){
   const l = LESSONS.find(x=>x.day===LATEST_DAY) || LESSONS[0];
@@ -795,7 +669,7 @@ function renderTeacherGrid(){
 function renderGrid(){
   const grid=document.getElementById('grid');
   if(state.range==='teacher'){ grid.classList.remove('s-grid'); renderTeacherGrid(); return; }
-  if(state.range==='drama'||state.range==='vlog'){ grid.classList.add('s-grid'); renderSeriesGrid(state.range); return; }
+
   grid.classList.remove('s-grid');
   const list=filtered();
   const line=document.getElementById('resultLine');
@@ -857,7 +731,7 @@ function openTeacherModal(ep){
     <span class="hint">▶ 미리보기는 360p 저용량 · 다운로드 파일은 720×1280 원본입니다.</span>`;
   const v=document.getElementById('mVideo');
   v.src=t.preview; v.poster=t.thumb;
-  document.querySelector('#modal .modal-card').classList.remove('land');
+
   const m=document.getElementById('modal');
   if(typeof m.showModal==='function'){ if(!m.open) m.showModal(); } else { m.setAttribute('open',''); }
   document.body.style.overflow='hidden';
@@ -867,8 +741,7 @@ function openTeacherModal(ep){
 function openModal(day){
   const id=String(day);
   if(id.startsWith('t')){ openTeacherModal(id.slice(1)); return; }
-  if(id.startsWith('d')){ openSeriesModal('drama', id.slice(1)); return; }
-  if(id.startsWith('v')){ openSeriesModal('vlog', id.slice(1)); return; }
+
   const l=LESSONS.find(x=>x.day===Number(day));
   if(!l) return;
   const dlg=l.dialogue||{};
@@ -905,47 +778,14 @@ function openModal(day){
     <span class="hint">▶ 미리보기는 360p 저용량 · 다운로드 파일은 720×1280 원본입니다.</span>`;
   const v=document.getElementById('mVideo');
   v.src=l.preview; v.poster=l.thumb;
-  document.querySelector('#modal .modal-card').classList.remove('land');
+
   const m=document.getElementById('modal');
   if(typeof m.showModal==='function'){ if(!m.open) m.showModal(); } else { m.setAttribute('open',''); }
   document.body.style.overflow='hidden';
   v.play().catch(()=>{});
 }
 
-function openSeriesModal(kind, ep){
-  const src=kind==='drama'?DRAMAS:VLOGS;
-  const x=src.find(i=>i.ep===Number(ep));
-  if(!x) return;
-  const meta=seriesYtMeta(x);
-  const chapters=x.chapters||[];
-  const info=document.getElementById('mInfo');
-  info.innerHTML=`
-    <div class="meta">
-      <span class="day-chip">${epTag(x)}</span>
-      <span class="pill">${seriesKindLabel(kind)}</span>
-      <span>${FMT.date(x.date)}</span>
-      <span>· 16:9 · ${FMT.esc(x.duration)} · ${FMT.esc(x.sizeText)}</span>
-    </div>
-    <h2>${FMT.esc(seriesCardTitle(x))}</h2>
-    ${x.summary?`<p class="story">${FMT.esc(x.summary)}</p>`:''}
-    ${chapters.length?`<h4>${kind==='drama'?'장면 안내':'오늘의 시간표'}</h4><ul class="chapter-list">${chapters.map(c=>`<li><b>${FMT.esc(c.t)}</b><span>${FMT.esc(c.label)}</span></li>`).join('')}</ul>`:''}
-    <div class="modal-actions">
-      <a class="btn primary" href="${FMT.esc(x.file)}" download="${FMT.esc(x.download)}">⬇ 원본 다운로드 <span class="size">${FMT.esc(x.sizeText)}</span></a>
-    </div>
-    ${ytCopyBarHtml(x.ep,true,kind)}
-    <details style="margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel-2)">
-      <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:600">유튜브 업로드용 텍스트 미리보기 (제목·설명·태그)</summary>
-      <div style="margin-top:8px;font-size:12px;white-space:pre-wrap;line-height:1.5;color:var(--text)">${FMT.esc('제목:\n'+meta.title+'\n\n설명:\n'+meta.desc+'\n\n태그:\n'+meta.tags)}</div>
-    </details>
-    <span class="hint">▶ 미리보기는 640×360 저용량 · 다운로드 파일은 1280×720 (${FMT.esc(x.duration)}) 원본입니다. (설명 복사 시 AI 제작 안내 문구가 맨 마지막에 포함됩니다.)</span>`;
-  const v=document.getElementById('mVideo');
-  v.src=x.preview; v.poster=x.thumb;
-  document.querySelector('#modal .modal-card').classList.add('land');
-  const m=document.getElementById('modal');
-  if(typeof m.showModal==='function'){ if(!m.open) m.showModal(); } else { m.setAttribute('open',''); }
-  document.body.style.overflow='hidden';
-  v.play().catch(()=>{});
-}
+
 
 function closeModal(){
   const m=document.getElementById('modal');
@@ -969,11 +809,11 @@ function applyTheme(t){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  document.getElementById('statPill').textContent=`Day ${LESSONS[LESSONS.length-1]?.day??0}~${LATEST_DAY} · ${LESSONS.length}편${TEACHERS.length?` + 선생님 ${TEACHERS.length}편`:''}${DRAMAS.length?` + 드라마 ${DRAMAS.length}편`:''}${VLOGS.length?` + 브이로그 ${VLOGS.length}편`:''} · ${FMT.size(TOTAL_BYTES)}`;
+  document.getElementById('statPill').textContent=`Day ${LESSONS[LESSONS.length-1]?.day??0}~${LATEST_DAY} · ${LESSONS.length}편${TEACHERS.length?` + 선생님 ${TEACHERS.length}편`:''} · ${FMT.size(TOTAL_BYTES)}`;
   document.getElementById('themeBtn').textContent = currentTheme()==='dark'?'☀️':'🌙';
   document.getElementById('themeBtn').addEventListener('click',()=>applyTheme(currentTheme()==='dark'?'light':'dark'));
 
-  renderHero(); renderChips(); renderTeacher(); renderSeries(); renderGrid();
+  renderHero(); renderChips(); renderTeacher(); renderGrid();
 
   document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;renderGrid();});
   document.getElementById('chips').addEventListener('click',e=>{
@@ -996,14 +836,6 @@ document.addEventListener('DOMContentLoaded',()=>{
         const t=TEACHERS.find(x=>x.ep===Number(c.dataset.teacher));
         if(!t) return;
         meta=buildTeacherYtMeta(t);
-      }else if(c.dataset.drama){
-        const x=DRAMAS.find(i=>i.ep===Number(c.dataset.drama));
-        if(!x) return;
-        meta=seriesYtMeta(x);
-      }else if(c.dataset.vlog){
-        const x=VLOGS.find(i=>i.ep===Number(c.dataset.vlog));
-        if(!x) return;
-        meta=seriesYtMeta(x);
       }else{
         const l=LESSONS.find(x=>x.day===Number(c.dataset.day));
         if(!l) return;

@@ -362,6 +362,55 @@ function wordsHtml(words, hideKr){
   return (words||[]).map(w=>`<span class="word"><span class="wjp jp">${FMT.esc(w.jp)}</span><span class="wkr">${FMT.esc(w.kr||'')}</span></span>`).join('');
 }
 
+function buildYtMeta(l){
+  const dlg=l.dialogue||{};
+  const jpLines=String(dlg.jp||'').split('\n').filter(Boolean);
+  const krLines=String(dlg.kr||'').split(' / ').map(s=>s.trim()).filter(Boolean);
+  const dlgText=jpLines.map((jp,i)=>krLines[i]?`${jp}\n(${krLines[i]})`:jp).join('\n');
+  const wordsText=(l.words||[]).map(w=>`· ${w.jp}${w.reading?' ('+w.reading+')':''} — ${w.kr||''}`).join('\n');
+  const scriptTag=l.day<=15?'#히라가나':'#가타카나';
+  const rawTitle=`[Day ${l.day}] ${l.title} #Shorts`;
+  const title=rawTitle.length>100?rawTitle.slice(0,96)+'...':rawTitle;
+  const desc=[
+    `☕🌸 하루의 일본어 Day ${l.day} — ${l.title}`,
+    l.story?`\n${l.story}`:'',
+    dlgText?`\n🗣️ 오늘의 회화\n${dlgText}`:'',
+    wordsText?`\n📝 필수 단어\n${wordsText}`:'',
+    `\n🤫 영상 뒷부분 무음 복습 타임에서 소리 없이 직접 말해 보세요!\n구독과 좋아요는 다음 이야기를 만드는 큰 힘이 됩니다 💗👍`,
+    `\n#하루의일본어 #일본어공부 #일본어회화 #기초일본어 ${scriptTag} #일본어독학 #Shorts`,
+    `\n※ 본 채널의 캐릭터, 이미지, 영상 및 음성 콘텐츠는 AI(인공지능) 기술을 활용하여 제작되었습니다. 🤖`
+  ].filter(Boolean).join('\n');
+  const tags=['하루의 일본어','일본어 공부','일본어 회화','기초 일본어','일본어 독학','일본어 입문',l.day<=15?'히라가나':'가타카나','쇼츠','Shorts',...(l.words||[]).map(w=>w.jp).filter(Boolean)].join(', ');
+  return {title,desc,tags};
+}
+
+async function copyText(text, btn){
+  const orig=btn.dataset.label||btn.textContent;
+  btn.dataset.label=orig;
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    }else{
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';
+      document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+    }
+    btn.textContent='✅ 복사됨!';
+  }catch(e){
+    btn.textContent='⚠️ 실패';
+  }
+  setTimeout(()=>{btn.textContent=orig;},1800);
+}
+
+function ytCopyBarHtml(day, compact){
+  const cls=compact?'btn sm ghost':'btn ghost';
+  return `<div class="yt-copy-bar" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:${compact?'10px':'0'}">
+    <button class="${cls}" type="button" data-copy="title" data-day="${day}">📋 제목 복사</button>
+    <button class="${cls}" type="button" data-copy="desc" data-day="${day}">📋 설명 복사</button>
+    <button class="${cls}" type="button" data-copy="tags" data-day="${day}">📋 태그 복사</button>
+  </div>`;
+}
+
 function renderHero(){
   const l = LESSONS.find(x=>x.day===LATEST_DAY) || LESSONS[0];
   if(!l) return;
@@ -394,7 +443,8 @@ function renderHero(){
           <a class="btn primary" href="${FMT.esc(l.file)}" download="haru-day${l.day}-shorts-30s.mp4">⬇ 이번 회차 다운로드 <span class="size">${FMT.esc(l.sizeText)}</span></a>
           <button class="btn ghost" type="button" data-open="${l.day}">🔍 자세히 보기</button>
         </div>
-        <span class="hint">▶ 위 영상은 빠른 재생을 위한 360p 미리보기이며, 다운로드는 원본 720×1280 파일로 받아집니다.</span>
+        ${ytCopyBarHtml(l.day,false)}
+        <span class="hint">▶ 위 영상은 빠른 재생을 위한 360p 미리보기이며, 다운로드는 원본 720×1280 파일로 받아집니다. (설명 복사 시 AI 제작 안내 문구가 함께 포함됩니다.)</span>
       </div>
     </div>`;
 }
@@ -480,6 +530,11 @@ function openModal(day){
     <div class="modal-actions">
       <a class="btn primary" href="${FMT.esc(l.file)}" download="haru-day${l.day}-shorts-30s.mp4">⬇ 원본 다운로드 <span class="size">${FMT.esc(l.sizeText)}</span></a>
     </div>
+    ${ytCopyBarHtml(l.day,true)}
+    <details style="margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel-2)">
+      <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:600">유튜브 업로드용 텍스트 미리보기 (제목·설명·태그)</summary>
+      <div style="margin-top:8px;font-size:12px;white-space:pre-wrap;line-height:1.5;color:var(--text)">${FMT.esc((()=>{const m=buildYtMeta(l);return '제목:\n'+m.title+'\n\n설명:\n'+m.desc+'\n\n태그:\n'+m.tags;})())}</div>
+    </details>
     <span class="hint">▶ 미리보기는 360p 저용량 · 다운로드 파일은 720×1280 원본입니다.</span>`;
   const v=document.getElementById('mVideo');
   v.src=l.preview; v.poster=l.thumb;
@@ -530,7 +585,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     renderGrid();
   }));
   document.addEventListener('click',e=>{
-    const o=e.target.closest('[data-open]'); if(o){openModal(o.dataset.open);}
+    const o=e.target.closest('[data-open]'); if(o){openModal(o.dataset.open); return;}
+    const c=e.target.closest('[data-copy]');
+    if(c){
+      const l=LESSONS.find(x=>x.day===Number(c.dataset.day));
+      if(!l) return;
+      const meta=buildYtMeta(l);
+      const val=meta[c.dataset.copy]||'';
+      copyText(val,c);
+    }
   });
   document.getElementById('mClose').addEventListener('click',closeModal);
   document.getElementById('modal').addEventListener('click',e=>{ if(e.target.id==='modal'||e.target.id==='modalInner') closeModal(); });

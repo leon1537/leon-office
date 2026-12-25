@@ -414,25 +414,39 @@ function wordsHtml(words, hideKr){
   return (words||[]).map(w=>`<span class="word"><span class="wjp jp">${FMT.esc(w.jp)}</span><span class="wkr">${FMT.esc(w.kr||'')}</span></span>`).join('');
 }
 
+function cleanSentenceTitle(t){
+  let s=String(t||'').trim();
+  if(s.includes('·')){
+    const parts=s.split('·').map(x=>x.trim()).filter(Boolean);
+    const keep=parts.filter(p=>!/(히라가나|가타카나|청음|탁음|반탁음|요음|장음|촉음|[あ-んア-ン]행|행)/.test(p));
+    if(keep.length) s=keep.join(' · ');
+  }
+  return s.replace(/^(히라가나|가타카나)\s*[^·|]*\s*/,'').trim()||String(t||'').trim();
+}
+
 function buildYtMeta(l){
   const dlg=l.dialogue||{};
   const jpLines=String(dlg.jp||'').split('\n').filter(Boolean);
   const krLines=String(dlg.kr||'').split(' / ').map(s=>s.trim()).filter(Boolean);
   const dlgText=jpLines.map((jp,i)=>krLines[i]?`${jp}\n(${krLines[i]})`:jp).join('\n');
   const wordsText=(l.words||[]).map(w=>`· ${w.jp}${w.reading?' ('+w.reading+')':''} — ${w.kr||''}`).join('\n');
-  const scriptTag=l.day<=15?'#히라가나':'#가타카나';
-  const rawTitle=`[Day ${l.day}] ${l.title} #Shorts`;
+  const topic=cleanSentenceTitle(l.title);
+  const rawTitle=`[Day ${l.day}] ${topic} | 일본어 문장·단어 공부 #Shorts`;
   const title=rawTitle.length>100?rawTitle.slice(0,96)+'...':rawTitle;
   const desc=[
-    `☕🌸 하루의 일본어 Day ${l.day} — ${l.title}`,
-    l.story?`\n${l.story}`:'',
-    dlgText?`\n🗣️ 오늘의 회화\n${dlgText}`:'',
-    wordsText?`\n📝 필수 단어\n${wordsText}`:'',
-    `\n🤫 영상 뒷부분 무음 복습 타임에서 소리 없이 직접 말해 보세요!\n구독과 좋아요는 다음 이야기를 만드는 큰 힘이 됩니다 💗👍`,
-    `\n#하루의일본어 #일본어공부 #일본어회화 #기초일본어 ${scriptTag} #일본어독학 #Shorts`,
+    `☕🌸 하루의 일본어 Day ${l.day} — ${topic}`,
+    ``,
+    `🎧 이렇게 공부해요`,
+    `· 실제 상황 속 짧은 2인 대화 문장을 듣고 익혀요`,
+    `· 오늘 장소와 어울리는 필수 단어를 소리 내어 읽어 봐요`,
+    `· 마지막 무음 복습 타임에서 소리 없이 직접 말해 봐요! 🤫`,
+    dlgText?`\n🗣️ 오늘의 문장\n${dlgText}`:'',
+    wordsText?`\n📝 오늘의 단어\n${wordsText}`:'',
+    `\n구독과 좋아요는 다음 이야기를 만드는 큰 힘이 됩니다 💗👍`,
+    `\n#하루의일본어 #일본어문장 #일본어단어 #일본어회화 #기초일본어 #일본어독학 #Shorts`,
     `\n※ 본 채널의 캐릭터, 이미지, 영상 및 음성 콘텐츠는 AI(인공지능) 기술을 활용하여 제작되었습니다. 🤖`
   ].filter(Boolean).join('\n');
-  const tags=['하루의 일본어','일본어 공부','일본어 회화','기초 일본어','일본어 독학','일본어 입문',l.day<=15?'히라가나':'가타카나','쇼츠','Shorts',...(l.words||[]).map(w=>w.jp).filter(Boolean)].join(', ');
+  const tags=['하루의 일본어','일본어 문장','일본어 단어','일본어 회화','일본어 공부','기초 일본어','일본어 독학','일본어 입문','쇼츠','Shorts',...(l.words||[]).map(w=>w.jp).filter(Boolean)].join(', ');
   return {title,desc,tags};
 }
 

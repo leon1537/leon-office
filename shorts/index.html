@@ -508,7 +508,7 @@ function buildTeacherYtMeta(t){
     : `[${t.seriesLabel}] 하루 선생님의 ${t.scriptKo} ${t.row} (${chars.join('·')}) #Shorts`;
   const title=rawTitle.length>100?rawTitle.slice(0,96)+'...':rawTitle;
   const desc=teacherDesc(t);
-  const tags=['하루의 일본어','하루 선생님',...(isSpec?['특수음',t.row]:[t.scriptKo,t.seriesLabel]),t.row,...chars,'일본어 글자','일본어 입문','일본어 공부','쇼츠','Shorts'].join(', ');
+  const tags=[...new Set(['하루의 일본어','하루 선생님',...(isSpec?['특수음']:[t.scriptKo,t.seriesLabel]),t.row,...chars,'일본어 글자','일본어 입문','일본어 공부','쇼츠','Shorts'])].join(', ');
   return {title,desc,tags};
 }
 

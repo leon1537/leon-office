@@ -317,6 +317,7 @@
         </div>
         <div style="display:flex;gap:6px;align-items:center">
           <button class="chip-btn primary hidden" id="inviteBtn">초대 링크 복사</button>
+          <button class="chip-btn hidden" id="switchBtn">이름 바꾸기</button>
           <button class="chip-btn hidden" id="newRoomBtn">새 방</button>
         </div>
       </div>
@@ -368,14 +369,15 @@
       }
       const topic = 'leon_tr_' + room;
 
-      let uid = localStorage.getItem('tr_uid');
+      // Use sessionStorage so even two tabs on the same phone/PC act as two separate people
+      let uid = sessionStorage.getItem('tr_uid');
       if (!uid) {
         uid = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-        localStorage.setItem('tr_uid', uid);
+        sessionStorage.setItem('tr_uid', uid);
       }
 
-      let myLang = localStorage.getItem('tr_my_lang') || 'ko';
-      let myName = localStorage.getItem('tr_my_name') || '';
+      let myLang = sessionStorage.getItem('tr_my_lang') || localStorage.getItem('tr_my_lang') || 'ko';
+      let myName = sessionStorage.getItem('tr_my_name') || '';
       let messages = [];
       let seenIds = new Set();
       let es = null;
@@ -396,6 +398,7 @@
       const elUserLabel = document.getElementById('userLabel');
       const elRoomCodeLabel = document.getElementById('roomCodeLabel');
       const elInviteBtn = document.getElementById('inviteBtn');
+      const elSwitchBtn = document.getElementById('switchBtn');
       const elNewRoomBtn = document.getElementById('newRoomBtn');
       const langKo = document.getElementById('langKo');
       const langJa = document.getElementById('langJa');
@@ -431,6 +434,7 @@
           elSendBtn.textContent = '送信';
           elMyLangHint.textContent = '受信: 日本語表示';
           elInviteBtn.textContent = '招待リンクコピー';
+          elSwitchBtn.textContent = '名前変更';
           elNewRoomBtn.textContent = '新しい部屋';
         } else {
           document.getElementById('entryTitle').textContent = '이름만 적고 바로 시작';
@@ -441,6 +445,7 @@
           elSendBtn.textContent = '전송';
           elMyLangHint.textContent = '수신: 한국어 표시';
           elInviteBtn.textContent = '초대 링크 복사';
+          elSwitchBtn.textContent = '이름 바꾸기';
           elNewRoomBtn.textContent = '새 방';
         }
         renderMessages(false);
@@ -622,15 +627,28 @@
 
       function enterChat() {
         myName = (elNameField.value.trim() || (myLang === 'ja' ? 'ゲスト' : '손님')).slice(0, 20);
-        localStorage.setItem('tr_my_name', myName);
+        sessionStorage.setItem('tr_my_name', myName);
         elEntryView.classList.add('hidden');
         elChatView.classList.remove('hidden');
         elInviteBtn.classList.remove('hidden');
+        elSwitchBtn.classList.remove('hidden');
         elNewRoomBtn.classList.remove('hidden');
         elUserLabel.textContent = (myLang === 'ja' ? '参加中: ' : '참여 중: ') + myName;
         elRoomCodeLabel.textContent = '방 코드 · ' + room.slice(-6);
         connectStream();
       }
+
+      elSwitchBtn.addEventListener('click', () => {
+        if (es) { es.close(); es = null; }
+        sessionStorage.removeItem('tr_my_name');
+        elNameField.value = myName;
+        elChatView.classList.add('hidden');
+        elInviteBtn.classList.add('hidden');
+        elSwitchBtn.classList.add('hidden');
+        elNewRoomBtn.classList.add('hidden');
+        elEntryView.classList.remove('hidden');
+        setStatus('', '입장 대기');
+      });
 
       elStartBtn.addEventListener('click', enterChat);
       elNameField.addEventListener('keydown', (e) => {
@@ -651,8 +669,8 @@
       });
       elSendBtn.addEventListener('click', sendMessage);
 
-      langKo.addEventListener('click', () => { myLang = 'ko'; localStorage.setItem('tr_my_lang', 'ko'); updateLangUI(); });
-      langJa.addEventListener('click', () => { myLang = 'ja'; localStorage.setItem('tr_my_lang', 'ja'); updateLangUI(); });
+      langKo.addEventListener('click', () => { myLang = 'ko'; sessionStorage.setItem('tr_my_lang', 'ko'); localStorage.setItem('tr_my_lang', 'ko'); updateLangUI(); });
+      langJa.addEventListener('click', () => { myLang = 'ja'; sessionStorage.setItem('tr_my_lang', 'ja'); localStorage.setItem('tr_my_lang', 'ja'); updateLangUI(); });
 
       elInviteBtn.addEventListener('click', async () => {
         const shareUrl = location.origin + location.pathname + '?room=' + encodeURIComponent(room);

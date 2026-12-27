@@ -358,7 +358,7 @@
 
   <script>
     (function () {
-      const RELAY = 'https://ntfy.sh';
+      const STORE = 'https://textdb.dev/api/data';
 
       // Create or read a hard-to-guess private room code from URL
       const params = new URLSearchParams(location.search);
@@ -367,7 +367,8 @@
         room = 'koja_' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 8);
         history.replaceState(null, '', location.pathname + '?room=' + encodeURIComponent(room));
       }
-      const topic = 'leon_tr_' + room;
+      const roomKey = 'leon_tr_' + room;
+      const roomUrl = STORE + '/' + encodeURIComponent(roomKey);
 
       // Use sessionStorage so even two tabs on the same phone/PC act as two separate people
       let uid = sessionStorage.getItem('tr_uid');
@@ -380,7 +381,7 @@
       let myName = sessionStorage.getItem('tr_my_name') || '';
       let messages = [];
       let seenIds = new Set();
-      let es = null;
+      let pollTimer = null;
       let sending = false;
 
       const elDot = document.getElementById('dot');
@@ -540,48 +541,62 @@
         if (scrollBottom || nearBottom) elMsgs.scrollTop = elMsgs.scrollHeight;
       }
 
-      function addIncoming(rawEvent) {
-        if (!rawEvent || rawEvent.event !== 'message' || !rawEvent.message) return;
-        let payload;
-        try {
-          payload = JSON.parse(rawEvent.message);
-        } catch (_) {
-          return;
+      function mergeMessages(list) {
+        if (!Array.isArray(list)) return false;
+        let changed = false;
+        list.forEach(item => {
+          if (!item || !item.id || seenIds.has(item.id)) return;
+          seenIds.add(item.id);
+          messages.push(item);
+          changed = true;
+        });
+        if (changed) {
+          messages.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+          if (messages.length > 100) messages = messages.slice(-100);
+          renderMessages(true);
         }
-        const id = payload.id || rawEvent.id;
-        if (!id || seenIds.has(id)) return;
-        seenIds.add(id);
-        messages.push({ id, ...payload });
-        messages.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-        renderMessages(true);
+        return changed;
+      }
+
+      function parseStore(data) {
+        if (!data) return [];
+        if (Array.isArray(data)) return data;
+        if (Array.isArray(data.messages)) return data.messages;
+        if (Array.isArray(data._json)) return data._json;
+        return [];
+      }
+
+      async function fetchRemoteMessages() {
+        const res = await fetch(roomUrl + '?t=' + Date.now(), { cache: 'no-store' });
+        if (res.status === 404 || res.status === 204) return [];
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        if (!text || !text.trim()) return [];
+        const data = JSON.parse(text);
+        return parseStore(data);
+      }
+
+      async function pollOnce(isInitial) {
+        try {
+          const remote = await fetchRemoteMessages();
+          mergeMessages(remote);
+          if (isInitial) renderMessages(true);
+          setStatus('', myLang === 'ja' ? 'リアルタイム接続' : '실시간 연결됨');
+          showBanner('');
+        } catch (err) {
+          if (!sending) {
+            setStatus('busy', myLang === 'ja' ? '再接続中…' : '재연결 중…');
+          }
+        }
       }
 
       async function connectStream() {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
         setStatus('busy', myLang === 'ja' ? '接続中…' : '연결 중…');
-        // Load recent history first
-        try {
-          const res = await fetch(`${RELAY}/${topic}/json?poll=1&since=24h`);
-          if (res.ok) {
-            const text = await res.text();
-            text.split('\n').forEach(line => {
-              if (!line.trim()) return;
-              try { addIncoming(JSON.parse(line)); } catch (_) {}
-            });
-          }
-        } catch (_) {}
-
-        if (es) es.close();
-        es = new EventSource(`${RELAY}/${topic}/sse?since=10m`);
-        es.onopen = () => {
-          setStatus('', myLang === 'ja' ? 'リアルタイム接続' : '실시간 연결됨');
-          showBanner('');
-        };
-        es.onmessage = (ev) => {
-          try { addIncoming(JSON.parse(ev.data)); } catch (_) {}
-        };
-        es.onerror = () => {
-          setStatus('busy', myLang === 'ja' ? '再接続中…' : '재연결 중…');
-        };
+        await pollOnce(true);
+        pollTimer = setInterval(() => {
+          if (!document.hidden && !sending) pollOnce(false);
+        }, 1500);
       }
 
       async function sendMessage() {
@@ -604,20 +619,32 @@
             transText,
             ts: Date.now()
           };
-          const res = await fetch(`${RELAY}/${topic}`, {
+          // Merge with latest remote messages before saving
+          let remote = [];
+          try { remote = await fetchRemoteMessages(); } catch (_) {}
+          const map = new Map();
+          remote.concat(messages).concat([payload]).forEach(m => {
+            if (m && m.id) map.set(m.id, m);
+          });
+          const merged = Array.from(map.values())
+            .sort((a, b) => (a.ts || 0) - (b.ts || 0))
+            .slice(-100);
+
+          const res = await fetch(roomUrl, {
             method: 'POST',
-            body: JSON.stringify(payload)
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: merged })
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          // Show immediately on sender screen
-          addIncoming({ event: 'message', message: JSON.stringify(payload) });
+
+          mergeMessages(merged);
           elMsgInput.value = '';
           elMsgInput.style.height = 'auto';
           updateDirHint();
           setStatus('', myLang === 'ja' ? 'リアルタイム接続' : '실시간 연결됨');
           showBanner('');
         } catch (err) {
-          showBanner('전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
+          showBanner('전송에 실패했어요: ' + (err && err.message ? err.message : '네트워크 오류'));
           setStatus('err', '전송 오류');
         } finally {
           sending = false;
@@ -639,7 +666,7 @@
       }
 
       elSwitchBtn.addEventListener('click', () => {
-        if (es) { es.close(); es = null; }
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
         sessionStorage.removeItem('tr_my_name');
         elNameField.value = myName;
         elChatView.classList.add('hidden');
